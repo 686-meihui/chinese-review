@@ -396,7 +396,9 @@ function makeQ(container,i,stemHTML,options,answer,explain,quiz){
   d.innerHTML=`<div class="stem"><span class="num">${i}</span>${stemHTML}</div><div class="opts"></div><div class="fb"></div>`;
   const box=d.querySelector('.opts'),fb=d.querySelector('.fb'),hole=d.querySelector('.hole');
   const q={el:d,sel:undefined,answered:false,correct:false};
-  let rightOpt;
+  let rightOpt;const hole0=hole?hole.textContent:'';
+  q.reset=()=>{q.sel=undefined;q.answered=false;q.correct=false;d.classList.remove('ok','no','need');fb.className='fb';fb.innerHTML='';if(hole)hole.textContent=hole0;
+    box.querySelectorAll('.opt').forEach(x=>{x.disabled=false;x.classList.remove('sel','right','wrong');});};
   options.forEach(o=>{
     const b=document.createElement('button');b.className='opt'+(String(o.label??o).replace(/<[^>]*>/g,'').length>12?' long':'');b.innerHTML=o.label??o;
     const val=o.value??o, fill=o.fill??val;
@@ -433,33 +435,64 @@ function scorer(scope,total,rebuild){
   let bar=sec.querySelector('.submitbar');
   if(!bar){bar=document.createElement('div');bar.className='submitbar';dn.before(bar);}
   bar.innerHTML=`<button class="btn main big-btn">📮 繳交</button><div class="msg"></div>`;
-  const msg=bar.querySelector('.msg');
+  const msg=bar.querySelector('.msg'),sbtn=bar.querySelector('button');
+  let active=null,round=0; // active=null 表示整份；否則是「只練錯題」這一輪的題目
+  const cur=()=>active||qs;
   const quiz={submitted:false,add:q=>qs.push(q),
-    changed(){const n=qs.filter(q=>q.answered).length;s.textContent=`已作答 ${n} / ${total} 題`;msg.textContent='';}};
+    changed(){const A=cur(),n=A.filter(q=>q.answered).length;
+      s.textContent=(active?`🔁 錯題重做：已作答 ${n} / ${A.length} 題`:`已作答 ${n} / ${total} 題`);msg.textContent='';}};
   dn.style.display='none';quiz.changed();
-  bar.querySelector('button').onclick=()=>{
-    const left=qs.filter(q=>!q.answered);
+  const closeAll=()=>{if(typeof closeKp==='function')closeKp();if(typeof closeCp==='function')closeCp();};
+  function startRetry(){
+    const W=qs.filter(q=>!q.correct);if(!W.length)return;
+    active=W;round++;quiz.submitted=false;closeAll();
+    W.forEach(q=>q.reset&&q.reset());
+    sec.classList.add('onlywrong');
+    dn.style.display='none';bar.style.display='';sbtn.textContent='📮 繳交錯題';
+    quiz.changed();
+    W[0].el.scrollIntoView({behavior:'smooth',block:'center'});
+  }
+  function wrongBtn(n){return n?`<button class="btn main" data-a="t">🔁 只練錯題（${n} 題）</button>`:'';}
+  function wireButtons(){
+    const w=dn.querySelector('[data-a=w]');
+    if(w)w.onclick=()=>{const on=sec.classList.toggle('onlywrong');w.textContent=on?'📋 顯示全部題目':'👀 只看答錯的題目';};
+    const t=dn.querySelector('[data-a=t]');if(t)t.onclick=startRetry;
+    dn.querySelector('[data-a=r]').onclick=()=>{rebuild();scope.scrollIntoView({behavior:'smooth'});};
+  }
+  sbtn.onclick=()=>{
+    const A=cur(),left=A.filter(q=>!q.answered);
     if(left.length){
-      qs.forEach(q=>q.el.classList.toggle('need',!q.answered));
+      A.forEach(q=>q.el.classList.toggle('need',!q.answered));
       msg.textContent=`還有 ${left.length} 題還沒寫喔！（紅框的題目）寫完再繳交。`;
       left[0].el.scrollIntoView({behavior:'smooth',block:'center'});return;
     }
-    quiz.submitted=true;if(typeof closeKp==='function')closeKp();if(typeof closeCp==='function')closeCp();qs.forEach(q=>q.grade());
+    quiz.submitted=true;closeAll();A.forEach(q=>q.grade());
+    bar.style.display='none';dn.style.display='block';
+    if(active){ // ---- 錯題重做的結果（不算獎盃）----
+      const ok=A.filter(q=>q.correct).length,still=A.length-ok;
+      s.textContent=`🔁 錯題重做：答對 ${ok} / ${A.length} 題`;
+      dn.innerHTML=(still?`🔁 錯題重做：訂正對 <b>${ok}</b> 題，還有 <b style="color:var(--red)">${still}</b> 題要再想想`:'🎉 錯題全部訂正完成！你好棒！')+
+        `<div class="tip" style="font-size:16px;color:var(--muted)">錯題重做是練習用的，不算獎盃；想拿獎盃要「整份再做一次」喔！</div>`+
+        `<div style="margin-top:10px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap">`+
+        wrongBtn(still)+`<button class="btn" data-a="r">🔀 整份再做一次</button></div>`;
+      wireButtons();
+      openModal(still?`<div style="font-size:60px">💪</div><div class="m-title">訂正對 ${ok} 題！</div><div class="m-sub">還有 ${still} 題，再練一次就會了！</div>`
+                     :`<div style="font-size:60px">🎉</div><div class="m-title">錯題全部訂正完成！</div><div class="m-sub">把錯的地方都學會了，真棒！</div>`);
+      chime(still?1:3);if(!still)confetti();
+      dn.scrollIntoView({behavior:'smooth',block:'center'});return;
+    }
+    // ---- 整份測驗的結果 ----
     const ok=qs.filter(q=>q.correct).length,wrong=total-ok;
-    bar.style.display='none';
     s.textContent=`答對 ${ok} / ${total} 題`;
-    dn.style.display='block';
     const pct=Math.round(ok/total*100),st=starsFor(pct),best=recordAttempt(scope.id,pct,st);
     dn.innerHTML=`<div class="stars-line">${starHTML(st)}</div>`+
       (ok===total?'💯 全部答對！你是國王新衣小達人！':`答對 <b>${ok}</b> 題，答錯 <b style="color:var(--red)">${wrong}</b> 題　得分 <b>${pct}</b> 分`)+
       `<div class="tip" style="font-size:16px;color:var(--muted)">${best.pass?`🏆 第 ${best.passCount} 次達標！`:'90 分以上就能達標、拿到獎盃喔！'}${best.improved?'　✨ 打破自己的紀錄！':''}</div>`+
       `<div style="margin-top:10px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap">`+
-      (wrong?`<button class="btn" data-a="w">👀 只看答錯的題目</button>`:'')+
-      `<button class="btn main" data-a="r">🔀 再做一次</button></div>`;
+      (wrong?`<button class="btn" data-a="w">👀 只看答錯的題目</button>`:'')+wrongBtn(wrong)+
+      `<button class="btn" data-a="r">🔀 再做一次</button></div>`;
     celebrate(st,ok===total,pct,scope.id,best);
-    const w=dn.querySelector('[data-a=w]');
-    if(w)w.onclick=()=>{const on=sec.classList.toggle('onlywrong');w.textContent=on?'📋 顯示全部題目':'👀 只看答錯的題目';};
-    dn.querySelector('[data-a=r]').onclick=()=>{rebuild();scope.scrollIntoView({behavior:'smooth'});};
+    wireButtons();
     dn.scrollIntoView({behavior:'smooth',block:'center'});
   };
   bar.style.display='';
@@ -485,11 +518,12 @@ function buildMapChallenge(){
   const done=scorer(u,blanks.length,buildMapChallenge);
   const answers=[...new Set(blanks.map(b=>b.dataset.a))];
   blanks.forEach(b=>{
-    clearBlank(b);b.textContent='';const ans=b.dataset.a;
+    clearBlank(b);b.textContent='　';const ans=b.dataset.a;
     const q={el:b,answered:false,correct:false};
     const opts=shuffle([ans,...shuffle(answers.filter(x=>x!==ans)).slice(0,3)]);
-    b.onclick=()=>{ if(done.submitted)return;
+    b.onclick=()=>{ if(done.submitted||b.classList.contains('gok'))return;
       openCp(b,opts,'選出正確的詞',o=>{b.textContent=o;b.classList.add('picked');b.classList.remove('need');q.answered=true;q.correct=(o===ans);done.changed();});};
+    q.reset=()=>{q.answered=false;q.correct=false;b.textContent='　';b.classList.remove('gok','gno','picked','need');const f=b.nextElementSibling;if(f&&f.classList.contains('mfix'))f.remove();};
     q.grade=()=>{b.classList.add(q.correct?'gok':'gno');
       if(!q.correct)b.insertAdjacentHTML('afterend',`<span class="mfix">${ans}</span>`);};
     done.add(q);
@@ -644,7 +678,9 @@ function makeWordQ(container,i,str,quiz){
   const stem=parts.map(p=>p.blank?zc(`<span class="hole2">${multi?'①②③'[bi++]:'？'}</span>`,p.zy,'blankc'):zc(p.ch,p.zy)).join('');
   d.innerHTML=`<div class="stem"><span class="num">${i}</span><span class="word">${stem}</span></div><div class="rows"></div><div class="fb"></div>`;
   const holes=d.querySelectorAll('.hole2'),rows=d.querySelector('.rows'),fb=d.querySelector('.fb');
-  const q={el:d,answered:false,correct:false};
+  const q={el:d,answered:false,correct:false};const holes0=[...holes].map(h=>h.textContent);
+  q.reset=()=>{q.answered=false;q.correct=false;d.classList.remove('ok','no','need');fb.className='fb';fb.innerHTML='';
+    blanks.forEach((p,j)=>{p.sel=null;holes[j].textContent=holes0[j];holes[j].className='hole2';p.row.querySelectorAll('.opt').forEach(x=>{x.disabled=false;x.classList.remove('sel','right','wrong');});});};
   blanks.forEach((p,j)=>{
     p.sel=null;
     const r=document.createElement('div');r.className='opts';
@@ -680,7 +716,8 @@ function makePolyQ(container,i,[str,ans,ex],quiz){
   const q={el:d,answered:false,correct:false};
   const upd=()=>{const v=fixZy(inp.value);q.answered=v.length>0;q.correct=ans.split('/').some(a=>fixZy(a)===v);if(q.answered)d.classList.remove('need');quiz.changed();};
   inp.addEventListener('input',upd);inp._upd=upd;
-  inp.addEventListener('focus',()=>{ if(quiz.submitted){inp.blur();return;} openKp(inp,target,str); });
+  q.reset=()=>{q.answered=false;q.correct=false;inp.value='';inp.readOnly=false;inp.classList.remove('iok','ino');d.classList.remove('ok','no','need');fb.className='fb';fb.innerHTML='';};
+  inp.addEventListener('focus',()=>{ if(quiz.submitted||inp.readOnly){inp.blur();return;} openKp(inp,target,str); });
   q.grade=()=>{
     inp.readOnly=true;inp.classList.add(q.correct?'iok':'ino');
     d.classList.add(q.correct?'ok':'no');fb.className='fb '+(q.correct?'ok':'no');
@@ -963,6 +1000,7 @@ function build0(){
         q.val=o;b.textContent=o;b.classList.add('filled');b.classList.remove('need');
         q.answered=true;q.correct=(o===ans);updStat();done.changed();});
     };
+    q.reset=()=>{q.val=null;q.answered=false;q.correct=false;b.disabled=false;b.textContent='　';b.classList.remove('tok','tno','filled','need');const f=b.nextElementSibling;if(f&&f.classList.contains('fix'))f.remove();updStat();};
     q.grade=()=>{b.disabled=true;b.classList.add(q.correct?'tok':'tno');
       if(!q.correct)b.insertAdjacentHTML('afterend',`<span class="fix">${ans}</span>`);};
     blanksQ.push(q);done.add(q);
