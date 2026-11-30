@@ -229,6 +229,13 @@ body.kpon .score{display:none}
 .fbtn.hint{background:var(--gold);border-color:#c98e12;animation:blink .5s 4}
 @keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
 #fLevels .lvb{font-size:20px}
+.traits{overflow-x:auto;margin-top:6px}
+.traits table{border-collapse:collapse;font-size:18px;min-width:520px}
+.traits th,.traits td{border:1.5px solid var(--line);padding:4px 6px;text-align:center}
+.traits th{background:#fff7e6;font-weight:400}
+.traits td:first-child{font-weight:700;white-space:nowrap}
+.traits .blank{min-width:2em}
+.chk{display:inline-flex;align-items:center;gap:2px;margin-right:10px}
 </style>
 </head>
 <body>
@@ -265,14 +272,50 @@ body.kpon .score{display:none}
 </section>
 
 <section id="u1">
-  <div class="bar"><h2>課文心智圖</h2></div>
-  <div class="lockbox" style="border-color:var(--line)">
-    <div style="font-size:64px">🗺️</div>
-    <div class="m-title">心智圖還在準備中</div>
-    <div class="m-sub">老師下禮拜會在課堂上教這一課的心智圖，<br>教完之後就會放上來，讓大家練習！</div>
-    <div class="m-sub small">現在可以先去「📖 課文」和其他單元闖關喔！</div>
+  <div class="bar">
+    <h2>課文心智圖</h2>
+    <div class="modes">
+      <button class="btn mode on" data-m="p" onclick="setMapMode('p')">📝 自我練習</button>
+      <button class="btn mode" data-m="c" onclick="setMapMode('c')">🚩 闖關挑戰</button>
+    </div>
   </div>
-  <span id="mapProg" hidden></span>
+  <div class="pmode">
+    <p class="bar tip" style="margin-top:-8px"><span>先想想看答案，再點 <b style="color:var(--persimmon)">？</b> 框框檢查。</span>　<span class="prog" id="mapProg"></span>
+      <span><button class="btn" onclick="mapAll(false)">全部遮住</button> <button class="btn" onclick="mapAll(true)">全部打開</button></span></p>
+  </div>
+  <div class="cmode"><p class="tip" style="color:var(--muted);font-size:17px;margin-top:-6px">闖關挑戰：點 <b style="color:var(--persimmon)">？</b> 框框，從下面選出正確的詞，全部填完按繳交！</p></div>
+
+  <div class="map">
+    <div class="root">國王的<br>新衣裳</div>
+    <div class="branches">
+      <div class="node" style="--c:var(--sky)">
+        <span class="tag">一、背景</span>
+        <div class="row"><span class="sub">國王的特色</span> ① <span class="blank">胖</span>　② <span class="blank">愛漂亮</span>　③ 天天穿<span class="blank">新衣</span></div>
+      </div>
+      <div class="node" style="--c:#c27ac9">
+        <span class="tag">二、開始</span>
+        <div class="row"><span class="sub">製作的人</span><span class="blank">大個子</span>、<span class="blank">小個子</span></div>
+        <div class="row"><span class="sub">他們的性格</span><span class="chk"><span class="blank" data-o="✓|✗">✓</span>狡猾</span><span class="chk"><span class="blank" data-o="✓|✗">✓</span>裝模作樣</span><span class="chk"><span class="blank" data-o="✓|✗">✗</span>勤勞</span></div>
+        <div class="row"><span class="sub">衣裳的特色</span> ① <span class="blank">神奇</span>、<span class="blank">不簡單</span>　② <span class="blank">聰明的人</span>才<span class="blank">看得到</span></div>
+      </div>
+      <div class="node" style="--c:var(--leaf)">
+        <span class="tag">三、經過：大家的反應</span>
+        <div class="row"><b>國王</b>（<span class="blank" data-o="看得到|看不到">看不到</span>）<span class="blank">慌張</span>、<span class="blank">點頭</span></div>
+        <div class="row"><b>大臣</b>（<span class="blank" data-o="看得到|看不到">看不到</span>）<span class="blank">不敢說</span>、<span class="blank">點頭</span></div>
+        <div class="row"><b>滿街的人</b>（<span class="blank" data-o="看得到|看不到">看不到</span>）<span class="blank">拍手</span>、<span class="blank">點頭</span>、<span class="blank">稱讚</span></div>
+      </div>
+      <div class="node" style="--c:var(--persimmon)">
+        <span class="tag">四、結果</span>
+        <div class="row"><b>小朋友</b>（<span class="blank" data-o="看得到|看不到">看不到</span>）<span class="blank">問大家：「你們怎麼沒看見國王沒穿衣服？」</span></div>
+      </div>
+      <div class="node" style="--c:var(--gold)">
+        <span class="tag">⑤ 性格：誰是哪一種人？（打 ✓ 或 ✗）</span>
+        <div class="traits"><table><tr><th></th><th>愚笨</th><th>愛慕虛榮</th><th>諂媚、巴結</th><th>不誠實</th><th>誠實</th><th>純真</th></tr><tr><td>國王</td><td><span class="blank" data-o="✓|✗">✓</span></td><td><span class="blank" data-o="✓|✗">✓</span></td><td><span class="blank" data-o="✓|✗">✗</span></td><td><span class="blank" data-o="✓|✗">✓</span></td><td><span class="blank" data-o="✓|✗">✗</span></td><td><span class="blank" data-o="✓|✗">✗</span></td></tr><tr><td>大臣</td><td><span class="blank" data-o="✓|✗">✓</span></td><td><span class="blank" data-o="✓|✗">✗</span></td><td><span class="blank" data-o="✓|✗">✓</span></td><td><span class="blank" data-o="✓|✗">✓</span></td><td><span class="blank" data-o="✓|✗">✗</span></td><td><span class="blank" data-o="✓|✗">✗</span></td></tr><tr><td>滿街的人</td><td><span class="blank" data-o="✓|✗">✓</span></td><td><span class="blank" data-o="✓|✗">✗</span></td><td><span class="blank" data-o="✓|✗">✓</span></td><td><span class="blank" data-o="✓|✗">✓</span></td><td><span class="blank" data-o="✓|✗">✗</span></td><td><span class="blank" data-o="✓|✗">✗</span></td></tr><tr><td>小朋友</td><td><span class="blank" data-o="✓|✗">✗</span></td><td><span class="blank" data-o="✓|✗">✗</span></td><td><span class="blank" data-o="✓|✗">✗</span></td><td><span class="blank" data-o="✓|✗">✗</span></td><td><span class="blank" data-o="✓|✗">✓</span></td><td><span class="blank" data-o="✓|✗">✓</span></td></tr></table></div>
+        <div class="row tip" style="color:var(--muted);font-size:16px">💡 諂媚、巴結＝說好聽的話討好別人。只有小朋友誠實、純真，敢說出真話！</div>
+      </div>
+    </div>
+  </div>
+  <div class="cmode"><div class="done"></div><div class="score"></div></div>
 </section>
 
 <!-- ============ 單元二 ============ -->
@@ -516,11 +559,11 @@ function setMapMode(m){
 function buildMapChallenge(){
   const u=document.getElementById('u1');u.classList.remove('onlywrong');
   const done=scorer(u,blanks.length,buildMapChallenge);
-  const answers=[...new Set(blanks.map(b=>b.dataset.a))];
+  const answers=[...new Set(blanks.filter(b=>!b.dataset.o).map(b=>b.dataset.a))];
   blanks.forEach(b=>{
     clearBlank(b);b.textContent='　';const ans=b.dataset.a;
     const q={el:b,answered:false,correct:false};
-    const opts=shuffle([ans,...shuffle(answers.filter(x=>x!==ans)).slice(0,3)]);
+    const opts=b.dataset.o?b.dataset.o.split('|'):shuffle([ans,...shuffle(answers.filter(x=>x!==ans)).slice(0,3)]);
     b.onclick=()=>{ if(done.submitted||b.classList.contains('gok'))return;
       openCp(b,opts,'選出正確的詞',o=>{b.textContent=o;b.classList.add('picked');b.classList.remove('need');q.answered=true;q.correct=(o===ans);done.changed();});};
     q.reset=()=>{q.answered=false;q.correct=false;b.textContent='　';b.classList.remove('gok','gno','picked','need');const f=b.nextElementSibling;if(f&&f.classList.contains('mfix'))f.remove();};
@@ -545,6 +588,8 @@ const shape=[
  ['只有一個小（　）友，張大雙眼看哪看。',['朋','明','服'],'朋'],
  ['小朋友左（　）右想大聲問。',['思','恩'],'思'],
  ['國王（　）明沒穿衣，大家怎麼看不見？',['明','朋','月'],'明'],
+ ['只有一個小朋友，張大雙（　）看哪看。',['跟','根','很','眼'],'眼'],
+ ['大家（　）著國王一起走在大街上。',['跟','根','很','眼'],'跟'],
  ['明明看不見，卻說看得見，這是在說（　）話。',['荒','謊','慌'],'謊'],
 ];
 // 詞語選字：(選項)[注音] = 空格；字[注音] = 一般字；| 後面是答案（多格用逗號）
@@ -632,6 +677,18 @@ const words=[
 '感[ㄍㄢˇ](思恩)[]|恩',
 '房[ㄈㄤˊ](間簡)[]|間',
 '(早單車)[]上[ㄕㄤˋ]|早',
+'(跟根很眼)[]隨[ㄙㄨㄟˊ]|跟',
+'腳[ㄐㄧㄠˇ](跟根很眼)[]|跟',
+'(跟根很眼)[]著[ㄓㄜ˙]|跟',
+'樹[ㄕㄨˋ](跟根很眼)[]|根',
+'(跟根很眼)[]本[ㄅㄣˇ]|根',
+'(跟根很眼)[]據[ㄐㄩˋ]|根',
+'(跟根很眼)[]好[ㄏㄠˇ]|很',
+'(跟根很眼)[]多[ㄉㄨㄛ]|很',
+'(跟根很眼)[]快[ㄎㄨㄞˋ]|很',
+'雙[ㄕㄨㄤ](跟根很眼)[]|眼',
+'(跟根很眼)[]淚[ㄌㄟˋ]|眼',
+'(跟根很眼)[]鏡[ㄐㄧㄥˋ]|眼',
 ];
 // 多音字：要打注音的字用 {字}
 const poly=[
