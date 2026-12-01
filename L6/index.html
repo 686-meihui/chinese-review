@@ -229,6 +229,22 @@ body.kpon .score{display:none}
 .fbtn.hint{background:var(--gold);border-color:#c98e12;animation:blink .5s 4}
 @keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
 #fLevels .lvb{font-size:20px}
+.traits{overflow-x:auto;margin-top:6px}
+.traits table{border-collapse:collapse;font-size:18px;min-width:520px}
+.traits th,.traits td{border:1.5px solid var(--line);padding:4px 6px;text-align:center}
+.traits th{background:#fff7e6;font-weight:400}
+.traits td:first-child{font-weight:700;white-space:nowrap}
+.traits .blank{min-width:2em}
+.chk{display:inline-flex;align-items:center;gap:2px;margin-right:10px}
+.nbtab{border-color:#d64545!important;color:#d64545!important}
+.nbtab.has{background:#fdeaea!important}
+.nbbox{display:flex;gap:10px;max-width:420px}
+.nbbox div{flex:1;background:#fff;border:2px solid var(--line);border-radius:14px;padding:6px;text-align:center;display:flex;flex-direction:column}
+.nbbox b{font-size:30px;color:var(--persimmon);line-height:1.1}.nbbox small{font-size:15px;color:var(--muted)}
+.nbmeta{font-size:14px;color:var(--red);margin:-2px 0 4px}
+.nbchips{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0 2px}
+.nbchips span{color:var(--muted);font-size:16px}
+.nbchips .lvb{height:auto;padding:4px 10px;font-size:16px}
 </style>
 </head>
 <body>
@@ -243,6 +259,7 @@ body.kpon .score{display:none}
   <button data-t="u2">② 形近字・多音字</button>
   <button data-t="u3">③ 成語</button>
   <button data-t="u4">④ 詞語替換</button>
+  <button data-t="unb" class="nbtab">📒 錯題本 <small id="nbCount"></small></button>
   <button data-t="ug" class="gametab">🎮 益智遊戲</button>
   <button id="rewardBtn" class="reward-btn" onclick="showShelf()">🏅 我的獎勵 🏆<b id="trophyTotal">0</b></button>
 </nav>
@@ -273,7 +290,7 @@ body.kpon .score{display:none}
     </div>
   </div>
   <div class="pmode">
-    <p class="bar tip" style="margin-top:-8px">先想想看答案，再點 <b style="color:var(--persimmon)">？</b> 框框檢查。　<span class="prog" id="mapProg"></span>
+    <p class="bar tip" style="margin-top:-8px"><span>先想想看答案，再點 <b style="color:var(--persimmon)">？</b> 框框檢查。</span>　<span class="prog" id="mapProg"></span>
       <span><button class="btn" onclick="mapAll(false)">全部遮住</button> <button class="btn" onclick="mapAll(true)">全部打開</button></span></p>
   </div>
   <div class="cmode"><p class="tip" style="color:var(--muted);font-size:17px;margin-top:-6px">闖關挑戰：點 <b style="color:var(--persimmon)">？</b> 框框，從下面選出正確的詞，全部填完按繳交！</p></div>
@@ -377,6 +394,14 @@ body.kpon .score{display:none}
   <div class="score" id="score4"></div>
 </section>
 
+<section id="unb">
+  <div class="bar"><h2>📒 錯題本</h2><button class="btn" onclick="buildNB()">🔀 重新整理</button></div>
+  <div class="nbstat" id="nbStat"></div>
+  <div id="nbq"></div>
+  <div class="done"></div>
+  <div class="score"></div>
+</section>
+
 <section id="ug">
   <div class="bar"><h2>🎮 益智遊戲</h2><div id="gTimer" class="gtimer"></div></div>
   <div id="gLock"></div>
@@ -430,14 +455,14 @@ body.kpon .score{display:none}
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 document.querySelectorAll('#tabs button[data-t]').forEach(b=>b.onclick=()=>{
   document.querySelectorAll('#tabs button[data-t]').forEach(x=>x.classList.toggle('on',x===b));
-  document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id===b.dataset.t));if(typeof closeKp==='function')closeKp();if(typeof closeCp==='function')closeCp();if(b.dataset.t==='ug')gRender();updTotal(false);
+  document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id===b.dataset.t));if(typeof closeKp==='function')closeKp();if(typeof closeCp==='function')closeCp();if(b.dataset.t==='ug')gRender();if(b.dataset.t==='unb'&&nbDirty)buildNB();updTotal(false);
   window.scrollTo({top:0});
 });
 function makeQ(container,i,stemHTML,options,answer,explain,quiz){
   const d=document.createElement('div');d.className='q';
   d.innerHTML=`<div class="stem"><span class="num">${i}</span>${stemHTML}</div><div class="opts"></div><div class="fb"></div>`;
   const box=d.querySelector('.opts'),fb=d.querySelector('.fb'),hole=d.querySelector('.hole');
-  const q={el:d,sel:undefined,answered:false,correct:false};
+  const q={el:d,sel:undefined,answered:false,correct:false,spec:{t:'q',stem:stemHTML,opts:options,ans:answer,ex:explain||''}};
   let rightOpt;const hole0=hole?hole.textContent:'';
   q.reset=()=>{q.sel=undefined;q.answered=false;q.correct=false;d.classList.remove('ok','no','need');fb.className='fb';fb.innerHTML='';if(hole)hole.textContent=hole0;
     box.querySelectorAll('.opt').forEach(x=>{x.disabled=false;x.classList.remove('sel','right','wrong');});};
@@ -471,7 +496,7 @@ function makeQ(container,i,stemHTML,options,answer,explain,quiz){
   quiz.add(q);
   container.appendChild(d);
 }
-function scorer(scope,total,rebuild){
+function scorer(scope,total,rebuild,opt={}){
   const qs=[];const s=scope.querySelector('.score'),dn=scope.querySelector('.done');
   const sec=scope;sec.classList.remove('onlywrong');
   let bar=sec.querySelector('.submitbar');
@@ -526,6 +551,8 @@ function scorer(scope,total,rebuild){
     // ---- 整份測驗的結果 ----
     const ok=qs.filter(q=>q.correct).length,wrong=total-ok;
     s.textContent=`答對 ${ok} / ${total} 題`;
+    if(opt.practice){opt.onGraded(qs,dn,wireButtons,wrongBtn);dn.scrollIntoView({behavior:'smooth',block:'center'});return;}
+    nbCollect(scope.id,qs);
     const pct=Math.round(ok/total*100),st=starsFor(pct),best=recordAttempt(scope.id,pct,st);
     dn.innerHTML=`<div class="stars-line">${starHTML(st)}</div>`+
       (ok===total?'💯 全部答對！你是柿餅節小達人！':`答對 <b>${ok}</b> 題，答錯 <b style="color:var(--red)">${wrong}</b> 題　得分 <b>${pct}</b> 分`)+
@@ -555,14 +582,26 @@ function setMapMode(m){
   if(m==='p'){blanks.forEach(b=>{clearBlank(b);b.onclick=()=>{b.classList.toggle('open');mapProg();};});mapProg();}
   else buildMapChallenge();
 }
+function mapStem(b){ // 錯題本用：把這一格所在的那一行做成題目
+  const td=b.closest('td');
+  if(td){const tr=td.parentNode,tbl=tr.closest('table'),col=[...tr.children].indexOf(td);
+    return `心智圖：<b>${tr.children[0].textContent}</b> 是「<b>${tbl.rows[0].children[col].textContent}</b>」的人嗎？（打 ✓ 或 ✗）`;}
+  const row=b.closest('.row')||b.closest('.node');const node=b.closest('.node');
+  const c=row.cloneNode(true);const bs=[...row.querySelectorAll('.blank')],cs=[...c.querySelectorAll('.blank')];
+  cs.forEach((x,k)=>{x.outerHTML=bs[k]===b?'<span class="hole">　</span>':bs[k].dataset.a;});
+  c.querySelectorAll('.mfix').forEach(x=>x.remove());
+  const tag=node&&row!==node&&node.querySelector('.tag')?`<span class="sub">${node.querySelector('.tag').textContent}</span>`:'';
+  return `心智圖：${tag}${c.innerHTML}`;
+}
 function buildMapChallenge(){
   const u=document.getElementById('u1');u.classList.remove('onlywrong');
   const done=scorer(u,blanks.length,buildMapChallenge);
-  const answers=[...new Set(blanks.map(b=>b.dataset.a))];
+  const answers=[...new Set(blanks.filter(b=>!b.dataset.o).map(b=>b.dataset.a))];
   blanks.forEach(b=>{
     clearBlank(b);b.textContent='　';const ans=b.dataset.a;
     const q={el:b,answered:false,correct:false};
-    const opts=shuffle([ans,...shuffle(answers.filter(x=>x!==ans)).slice(0,3)]);
+    const opts=b.dataset.o?b.dataset.o.split('|'):shuffle([ans,...shuffle(answers.filter(x=>x!==ans)).slice(0,3)]);
+    q.spec={t:'q',stem:mapStem(b),opts,ans,ex:'',keep:!!b.dataset.o};
     b.onclick=()=>{ if(done.submitted||b.classList.contains('gok'))return;
       openCp(b,opts,'選出正確的詞',o=>{b.textContent=o;b.classList.add('picked');b.classList.remove('need');q.answered=true;q.correct=(o===ans);done.changed();});};
     q.reset=()=>{q.answered=false;q.correct=false;b.textContent='　';b.classList.remove('gok','gno','picked','need');const f=b.nextElementSibling;if(f&&f.classList.contains('mfix'))f.remove();};
@@ -637,7 +676,7 @@ function makeWordQ(container,i,str,quiz){
   const stem=parts.map(p=>p.blank?zc(`<span class="hole2">${multi?'①②③'[bi++]:'？'}</span>`,p.zy,'blankc'):zc(p.ch,p.zy)).join('');
   d.innerHTML=`<div class="stem"><span class="num">${i}</span><span class="word">${stem}</span></div><div class="rows"></div><div class="fb"></div>`;
   const holes=d.querySelectorAll('.hole2'),rows=d.querySelector('.rows'),fb=d.querySelector('.fb');
-  const q={el:d,answered:false,correct:false};const holes0=[...holes].map(h=>h.textContent);
+  const q={el:d,answered:false,correct:false,spec:{t:'word',str}};const holes0=[...holes].map(h=>h.textContent);
   q.reset=()=>{q.answered=false;q.correct=false;d.classList.remove('ok','no','need');fb.className='fb';fb.innerHTML='';
     blanks.forEach((p,j)=>{p.sel=null;holes[j].textContent=holes0[j];holes[j].className='hole2';p.row.querySelectorAll('.opt').forEach(x=>{x.disabled=false;x.classList.remove('sel','right','wrong');});});};
   blanks.forEach((p,j)=>{
@@ -672,7 +711,7 @@ function makePolyQ(container,i,[str,ans,ex],quiz){
   const stem=str.replace(/\{(.)\}|(.)\[([^\]]*)\]/g,(m,t,c,z)=>{ if(t){target=t;return `<span class="zc tgt"><span class="ch big">${t}</span><input class="zyin" inputmode="none" autocomplete="off" placeholder="點我"></span>`;} return zc(c,z); });
   d.innerHTML=`<div class="stem"><span class="num">${i}</span><span class="word">${stem}</span></div><div class="fb"></div>`;
   const inp=d.querySelector('.zyin'),fb=d.querySelector('.fb');
-  const q={el:d,answered:false,correct:false};
+  const q={el:d,answered:false,correct:false,spec:{t:'poly',item:[str,ans,ex]}};
   const upd=()=>{const v=fixZy(inp.value);q.answered=v.length>0;q.correct=ans.split('/').some(a=>fixZy(a)===v);if(q.answered)d.classList.remove('need');quiz.changed();};
   inp.addEventListener('input',upd);inp._upd=upd;
   q.reset=()=>{q.answered=false;q.correct=false;inp.value='';inp.readOnly=false;inp.classList.remove('iok','ino');d.classList.remove('ok','no','need');fb.className='fb';fb.innerHTML='';};
@@ -936,14 +975,22 @@ function build0(){
   const stat=document.getElementById('u0stat');
   const blanksQ=[];
   const updStat=()=>{const f=blanksQ.filter(q=>q.answered).length;stat.textContent=`課文空格：已填 ${f} / ${blanksQ.length} 格`;};
+  const snips=[];
+  L.paras.forEach(p=>{let k=0;const n=(p.match(/\{|\[/g)||[]).length;
+    for(let t=0;t<n;t++){let idx=0;
+      const full=p.replace(/\{(.)\}|\[([^\]]+)\]/g,(m,de,pu)=>idx++===t?'⟦⟧':(de||pu));
+      const at=full.indexOf('⟦⟧');let a=Math.max(0,at-16),z=Math.min(full.length,at+18);
+      let sn=full.slice(a,z).replace(/\n/g,' ／ ');sn=(a>0?'…':'')+sn+(z<full.length?'…':'');
+      snips.push(sn.replace('⟦⟧','<span class="hole">　</span>'));}
+  });
   L.paras.forEach(p=>{
     const para=document.createElement(L.genre==='新詩'?'div':'p');para.className=L.genre==='新詩'?'stanza':'para';
     const html=p.replace(/\{(.)\}|\[([^\]]+)\]/g,(m,de,pu)=>`<button class="tb ${de?'de':'pu'}" data-a="${de||pu}">　</button>`).replace(/\n/g,'<br>');
     para.innerHTML=html;T.appendChild(para);
   });
-  T.querySelectorAll('.tb').forEach(b=>{
+  T.querySelectorAll('.tb').forEach((b,bi)=>{
     const isDe=b.classList.contains('de'),ans=b.dataset.a;
-    const q={el:b,answered:false,correct:false,val:null};
+    const q={el:b,answered:false,correct:false,val:null,spec:{t:'q',stem:`課文填空：${snips[bi]}`,opts:isDe?DE_OPTS:PUNCT_OPTS,ans,ex:'',keep:true}};
     b.onclick=()=>{ if(done.submitted)return;
       openCp(b,isDe?DE_OPTS:PUNCT_OPTS,isDe?'選「的」還是「得」？':'選出正確的標點符號',o=>{
         q.val=o;b.textContent=o;b.classList.add('filled');b.classList.remove('need');
@@ -1039,6 +1086,7 @@ function showShelf(){
   h+=`<div class="trow">${'🏆'.repeat(Math.min(t,30))}${t>30?` …共 ${t} 座`:''}${t===0?'<span class="m-sub small">還沒有獎盃，90 分以上就能得到喔！</span>':''}</div>`;
   const left=GAME_EVERY-(t%GAME_EVERY);
   h+=`<div class="m-sub small">🎮 ${GAME.left>0?`你有 <b>${Math.ceil(GAME.left/60)}</b> 分鐘遊戲時間可以玩！`:`再拿 <b>${left}</b> 座獎盃，就能玩 10 分鐘益智遊戲！`}</div>`;
+  {const S=nbGet();h+=`<div class="m-sub small">📒 ${LESSON_NAME}錯題本：還有 <b>${S.items.length}</b> 題・🎓 已學會 <b>${S.mastered}</b> 題</div>`;}
   h+=`<h4>${LESSON_NAME}各單元最好成績</h4><div class="shelf">`;
   for(const [k,v] of Object.entries(UNIT_NAMES)){const n=STARS[LESSON_ID+':'+k]||0,c=LOG.filter(r=>r.pass&&r.u===k&&(r.L||'L6')===LESSON_ID).length;
     h+=`<div class="shelf-row"><span class="sn">${v}</span><span class="ss">${starHTML(n,'sm')}</span><span class="st">${c?`🏆×${c}`:''}</span></div>`;}
@@ -1047,7 +1095,7 @@ function showShelf(){
   h+=`</div><div style="margin-top:8px"><button class="btn" style="font-size:14px" id="confirmReset">清除全部紀錄</button></div>`;
   openModal(h);
   const cr=document.getElementById('confirmReset');
-  cr.onclick=()=>{if(cr.dataset.s){STARS={};LOG=[];GAME={left:0,granted:0,level:0,solved:[],flevel:0,fsolved:[]};[K_STARS,K_LOG,K_GAME].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});updTotal(false);gRender&&gRender();showShelf();}
+  cr.onclick=()=>{if(cr.dataset.s){STARS={};LOG=[];GAME={left:0,granted:0,level:0,solved:[],flevel:0,fsolved:[]};NB={};[K_STARS,K_LOG,K_GAME,K_NB].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});updTotal(false);gRender&&gRender();showShelf();}
     else{cr.dataset.s=1;cr.textContent='再按一次，確定清除（獎盃、紀錄都會不見）';}};
 }
 function welcomeBack(){
@@ -1060,6 +1108,72 @@ function welcomeBack(){
    <div class="m-sub small">今天也來闖一關吧！💪</div>`,'<button class="btn main big-btn" onclick="closeModal()">出發！</button>');
 }
 updTotal(false);
+
+/* ---------- 📒 錯題本 ---------- */
+const K_NB='zh-wrong',NB_NEED=2; // 在錯題本連續答對 2 次就算「學會了」
+let NB=ld(K_NB,{}),nbDirty=true,nbCurId=null,nbFilter='all';
+const nbGet=()=>(NB[LESSON_ID]=NB[LESSON_ID]||{items:[],mastered:0});
+const nbSave=()=>{sv(K_NB,NB);updNbTab();nbDirty=true;};
+const nbId=sp=>sp.t==='q'?'q|'+sp.stem+'|'+sp.ans:sp.t==='word'?'w|'+sp.str:'p|'+sp.item[0];
+function nbCollect(unit,qs){ // 整份測驗繳交後：答錯的收進錯題本；錯題本裡的題目這次答對也算一次
+  const S=nbGet(),now=Date.now();let changed=false;
+  qs.forEach(q=>{if(!q.spec)return;const id=nbId(q.spec);const it=S.items.find(x=>x.id===id);
+    if(!q.correct){changed=true;if(it){it.n++;it.streak=0;it.last=now;}else S.items.push({id,u:unit,spec:q.spec,n:1,streak:0,first:now,last:now});}
+    else if(it){changed=true;it.streak++;if(it.streak>=NB_NEED){S.items=S.items.filter(x=>x!==it);S.mastered++;}}
+  });
+  if(changed)nbSave();
+}
+function updNbTab(){const n=nbGet().items.length;const c=document.getElementById('nbCount');if(c)c.textContent=n?`(${n})`:'';
+  document.querySelector('.nbtab')?.classList.toggle('has',n>0);}
+function renderSpec(C,i,sp,quiz){
+  if(sp.t==='q')makeQ(C,i,sp.stem,sp.keep?sp.opts:shuffle(sp.opts),sp.ans,sp.ex,quiz);
+  else if(sp.t==='word')makeWordQ(C,i,sp.str,quiz);
+  else makePolyQ(C,i,sp.item,quiz);
+}
+function buildNB(){
+  nbDirty=false;closeKp();closeCp();
+  const sec=document.getElementById('unb'),Q=document.getElementById('nbq'),S=nbGet();
+  if(nbFilter!=='all'&&!S.items.some(x=>x.u===nbFilter))nbFilter='all';
+  const items=nbFilter==='all'?S.items:S.items.filter(x=>x.u===nbFilter);
+  Q.innerHTML='';sec.classList.remove('onlywrong');
+  document.getElementById('nbStat').innerHTML=`<div class="nbbox"><div><b>${S.items.length}</b><small>題要練習</small></div><div><b>${S.mastered}</b><small>題已學會 🎓</small></div></div>`+
+    (S.items.length?`<div class="nbchips"><span>要練哪一部分？</span><button class="lvb ${nbFilter==='all'?'on':''}" data-f="all">全部（${S.items.length}）</button>`+
+      Object.keys(UNIT_NAMES).concat([...new Set(S.items.map(x=>x.u))].filter(u=>!(u in UNIT_NAMES))).map(u=>{const n=S.items.filter(x=>x.u===u).length;return n?`<button class="lvb ${nbFilter===u?'on':''}" data-f="${u}">${UNIT_NAMES[u]||u}（${n}）</button>`:'';}).join('')+`</div>`:'')+
+    `<p class="tip" style="color:var(--muted);font-size:16px;margin:6px 0">每次整份測驗答錯的題目，都會自動收進這裡。在錯題本<b>連續答對 ${NB_NEED} 次</b>，就算學會了，會從錯題本畢業 🎓</p>`;
+  document.querySelectorAll('#nbStat .nbchips button').forEach(b=>b.onclick=()=>{nbFilter=b.dataset.f;buildNB();});
+  const bar=sec.querySelector('.submitbar');
+  if(!items.length){if(bar)bar.remove();sec.querySelector('.done').style.display='none';sec.querySelector('.score').textContent='';
+    Q.innerHTML='<div class="lockbox" style="border-color:var(--line)"><div style="font-size:60px">🌈</div><div class="m-title">錯題本是空的！</div><div class="m-sub">現在沒有要練習的錯題，太棒了！<br>去做其他單元的測驗，答錯的題目會自動收集到這裡。</div></div>';return;}
+  const done=scorer(sec,items.length,buildNB,{practice:true,onGraded:nbGraded});
+  const add=done.add;done.add=q=>{q.nbId=nbCurId;add(q);};
+  const order=Object.keys(UNIT_NAMES);let i=1;
+  order.concat([...new Set(items.map(x=>x.u))].filter(u=>!order.includes(u))).forEach(u=>{
+    const grp=items.filter(x=>x.u===u);if(!grp.length)return;
+    const h=document.createElement('h4');h.className='qhead';h.textContent=`${UNIT_NAMES[u]||u}（${grp.length} 題）`;Q.appendChild(h);
+    grp.forEach(it=>{nbCurId=it.id;renderSpec(Q,i++,it.spec,done);
+      const el=Q.lastElementChild;
+      el.insertAdjacentHTML('afterbegin',`<div class="nbmeta">❗ 錯過 ${it.n} 次・最近 ${tstr(it.last)}${it.streak?`・<b style="color:var(--leaf)">再答對 ${NB_NEED-it.streak} 次就學會！</b>`:''}</div>`);});
+  });
+  nbCurId=null;
+}
+function nbGraded(qs,dn,wire,wrongBtn){
+  const S=nbGet(),now=Date.now();let learned=0,ok=0;
+  qs.forEach(q=>{const it=S.items.find(x=>x.id===q.nbId);if(!it)return;
+    if(q.correct){ok++;it.streak++;if(it.streak>=NB_NEED){S.items=S.items.filter(x=>x!==it);S.mastered++;learned++;}}
+    else{it.n++;it.streak=0;it.last=now;}});
+  nbSave();nbDirty=false;
+  const wrong=qs.length-ok;
+  dn.innerHTML=`答對 <b>${ok}</b> / ${qs.length} 題`+
+    (learned?`<div style="font-size:22px;margin-top:4px">🎓 學會了 <b>${learned}</b> 題，已經從錯題本畢業！</div>`:'')+
+    `<div class="tip" style="font-size:16px;color:var(--muted)">錯題本還有 ${S.items.length} 題。${ok-learned>0?`有 ${ok-learned} 題再答對一次就學會了！`:''}</div>`+
+    `<div style="margin-top:10px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap">`+wrongBtn(wrong)+
+    `<button class="btn" data-a="r">📒 回到錯題本</button></div>`;
+  wire();
+  openModal(learned?`<div style="font-size:64px">🎓</div><div class="m-title">學會了 ${learned} 題！</div><div class="m-sub">這些題目從錯題本畢業了，你真用心！</div>`
+    :ok?`<div style="font-size:60px">👍</div><div class="m-title">答對 ${ok} 題！</div><div class="m-sub">再答對一次，就能從錯題本畢業喔！</div>`
+       :`<div style="font-size:60px">💪</div><div class="m-title">再加油！</div><div class="m-sub">看看正確答案和說明，下次一定會！</div>`);
+  chime(learned?3:ok?2:0);if(learned)confetti();
+}
 
 /* ---------- 一筆畫遊戲 ---------- */
 const LEVELS=[
@@ -1268,6 +1382,7 @@ G.lv=Math.min(GAME.level||0,LEVELS.length-1);
 gStartTimer();
 
 setMapMode('p');build0();build2();build3();build4();
+updNbTab();
 welcomeBack();
 </script>
 </body>
