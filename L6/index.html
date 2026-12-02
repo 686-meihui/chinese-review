@@ -949,7 +949,7 @@ const LESSON={
   ],
   poem:null, // 新詩用：{rhyme:true/false, rhymeNote:'押ㄤ韻…', stanzas:4}
 };
-const DE_OPTS=['的','得'],PUNCT_OPTS=['，','。','、','；','：','？','！','「','」','——'];
+const DE_OPTS=['的','得'],PUNCT_OPTS=['，','。','、','；','：','？','！','「','」','『','』','——'];
 let cpTarget=null;
 function openCp(btn,opts,title,onPick){
   cpTarget=btn;document.querySelectorAll('.tb.active,.blank.active').forEach(x=>x.classList.remove('active'));btn.classList.add('active');
