@@ -245,6 +245,14 @@ body.kpon .score{display:none}
 .nbchips{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0 2px}
 .nbchips span{color:var(--muted);font-size:16px}
 .nbchips .lvb{height:auto;padding:4px 10px;font-size:16px}
+.zc.zs{margin:0 1px}
+.zc.zs .ch{font-size:24px;line-height:1.5}
+.zc.zs .zy{font-size:11px;letter-spacing:-1px;min-width:9px}
+.zp{font-size:24px}
+.opt .zc.zs .ch{font-size:22px}
+.swap .zc.zs .ch{font-size:20px}
+.swap .zc.zs .zy{font-size:10px}
+.q .stem{line-height:2}
 </style>
 </head>
 <body>
@@ -425,7 +433,7 @@ function makeQ(container,i,stemHTML,options,answer,explain,quiz){
   q.reset=()=>{q.sel=undefined;q.answered=false;q.correct=false;d.classList.remove('ok','no','need');fb.className='fb';fb.innerHTML='';if(hole)hole.textContent=hole0;
     box.querySelectorAll('.opt').forEach(x=>{x.disabled=false;x.classList.remove('sel','right','wrong');});};
   options.forEach(o=>{
-    const b=document.createElement('button');b.className='opt'+(String(o.label??o).replace(/<[^>]*>/g,'').length>12?' long':'');b.innerHTML=o.label??o;
+    const b=document.createElement('button');b.className='opt'+(String(o.label??o).replace(/<span class="zy">[^<]*<\/span>/g,'').replace(/<[^>]*>/g,'').length>12?' long':'');b.innerHTML=o.label??o;
     const val=o.value??o, fill=o.fill??val;
     if(val===answer)rightOpt={b,fill};
     b.onclick=()=>{
@@ -740,10 +748,12 @@ const CONFUSE=[
  {k:'ㄡㄛ',t:'ㄡ 和 ㄛ',w:[['{有}一天','ㄧㄡˇ'],['石{頭}','ㄊㄡ˙'],['一學{就}會','ㄐㄧㄡˋ'],['{口}渴','ㄎㄡˇ'],['{又}熱又渴','ㄧㄡˋ'],
    ['{多}聰明','ㄉㄨㄛ'],['動{作}','ㄗㄨㄛˋ'],['小熊{說}','ㄕㄨㄛ'],['{我}可是','ㄨㄛˇ'],['路{過}','ㄍㄨㄛˋ'],['這麼{做}','ㄗㄨㄛˋ']]},
  {k:'ㄝㄟ',t:'ㄝ 和 ㄟ',w:[['一{學}就會','ㄒㄩㄝˊ'],['{為}了','ㄨㄟˋ'],['一學就{會}','ㄏㄨㄟˋ'],['喝{水}','ㄕㄨㄟˇ']]},
- {k:'ㄔㄘ',t:'ㄔ 和 ㄘ',w:[['想{出}','ㄔㄨ'],['有一{次}','ㄘˋ'],['{聰}明','ㄘㄨㄥ']]},
- {k:'ㄘㄙ',t:'ㄘ 和 ㄙ',w:[['有一{次}','ㄘˋ'],['{聰}明','ㄘㄨㄥ'],['{森}林','ㄙㄣ']]},
+ {k:'ㄔㄘㄕ',t:'ㄔ、ㄘ 和 ㄕ',w:[['想{出}','ㄔㄨ'],['有一{次}','ㄘˋ'],['{聰}明','ㄘㄨㄥ'],
+   ['小{石}頭','ㄕˊ'],['越{升}越高','ㄕㄥ'],['半瓶{水}','ㄕㄨㄟˇ'],['真{是}聰明','ㄕˋ'],['為{什}麼','ㄕㄣˊ']]},
 ];
 const swapZy=(z,k)=>[...z].map(c=>c===k[0]?k[1]:c===k[1]?k[0]:c).join('');
+// 這一組有幾個注音，就出幾個選項（例：ㄔㄘㄕ → 三選一）
+const confOpts=(z,k)=>{const ks=[...k],hit=ks.find(c=>z.includes(c));if(!hit)return [z,swapZy(z,k)];return ks.map(c=>z.replace(hit,c));};
 function buildConf(){
   const Q=document.getElementById('u2cq');Q.innerHTML='';
   const total=CONFUSE.reduce((a,g)=>a+g.w.length,0);
@@ -752,7 +762,7 @@ function buildConf(){
     const h=document.createElement('h4');h.className='qhead';h.textContent=`🔤 ${g.t}`;Q.appendChild(h);
     shuffle(g.w).forEach(([w,z])=>{
       const stem=`<span class="cw">${w.replace(/\{(.)\}/,'<span class="dot big">$1</span>')}</span>`;
-      const opts=shuffle([z,swapZy(z,g.k)]).map(x=>({label:`<span class="zy">${x}</span>`,value:x}));
+      const opts=shuffle(confOpts(z,g.k)).map(x=>({label:`<span class="zy">${x}</span>`,value:x}));
       makeQ(Q,i++,stem,opts,z,'',done);
     });
   });
@@ -763,6 +773,58 @@ document.querySelectorAll('#u2 .subtabs button').forEach(b=>b.onclick=()=>{
   document.querySelectorAll('#u2 .subtabs button').forEach(x=>x.classList.toggle('on',x===b));
   document.querySelectorAll('#u2 .blk').forEach(x=>x.classList.toggle('on',x.id===b.dataset.b));
 });
+
+/* ---------- 注音（成語、詞語替換用）---------- */
+// 注音字表（預設讀音）＋ 詞語讀音（多音字、輕聲）
+const ZY_RAW=`節ㄐㄧㄝˊ 外ㄨㄞˋ 生ㄕㄥ 枝ㄓ 平ㄆㄧㄥˊ 分ㄈㄣ 秋ㄑㄧㄡ 色ㄙㄜˋ 一ㄧ 見ㄐㄧㄢˋ 如ㄖㄨˊ 故ㄍㄨˋ 回ㄏㄨㄟˊ 心ㄒㄧㄣ 轉ㄓㄨㄢˇ 意ㄧˋ
+改ㄍㄞˇ 變ㄅㄧㄢˋ 原ㄩㄢˊ 來ㄌㄞˊ 的˙ㄉㄜ 和ㄏㄢˋ 態ㄊㄞˋ 度ㄉㄨˋ 比ㄅㄧˇ 喻ㄩˋ 在ㄗㄞˋ 事ㄕˋ 件ㄐㄧㄢˋ 又ㄧㄡˋ 另ㄌㄧㄥˋ 產ㄔㄢˇ 端ㄉㄨㄢ 第ㄉㄧˋ 次ㄘˋ 面ㄇㄧㄢˋ
+就ㄐㄧㄡˋ 相ㄒㄧㄤ 處ㄔㄨˋ 融ㄖㄨㄥˊ 洽ㄑㄧㄚˋ 像ㄒㄧㄤˋ 老ㄌㄠˇ 朋ㄆㄥˊ 友ㄧㄡˇ 樣ㄧㄤˋ 形ㄒㄧㄥˊ 容ㄖㄨㄥˊ 兩ㄌㄧㄤˇ 者ㄓㄜˇ 出ㄔㄨ 不ㄅㄨˋ 高ㄍㄠ 下ㄒㄧㄚˋ
+姊ㄐㄧㄝˇ 聽ㄊㄧㄥ 了˙ㄌㄜ 媽ㄇㄚ 勸ㄑㄩㄢˋ 告ㄍㄠˋ 之ㄓ 後ㄏㄡˋ 終ㄓㄨㄥ 於ㄩˊ 認ㄖㄣˋ 真ㄓㄣ 準ㄓㄨㄣˇ 備ㄅㄟˋ 考ㄎㄠˇ 試ㄕˋ 這ㄓㄜˋ 篇ㄆㄧㄢ 文ㄨㄣˊ 章ㄓㄤ
+因ㄧㄣ 此ㄘˇ 並ㄅㄧㄥˋ 列ㄌㄧㄝˋ 他ㄊㄚ 們˙ㄇㄣ 人ㄖㄣˊ 都ㄉㄡ 喜ㄒㄧˇ 愛ㄞˋ 電ㄉㄧㄢˋ 影ㄧㄥˇ 才ㄘㄞˊ 剛ㄍㄤ 識ㄕˋ 聊ㄌㄧㄠˊ 個ㄍㄜˋ 停ㄊㄧㄥˊ 消ㄒㄧㄠ 息ㄒㄧˊ
+越ㄩㄝˋ 多ㄉㄨㄛ 知ㄓ 道ㄉㄠˋ 會ㄏㄨㄟˋ 哥ㄍㄜ 弟ㄉㄧˋ 歌ㄍㄜ 唱ㄔㄤˋ 賽ㄙㄞˋ 中ㄓㄨㄥ 表ㄅㄧㄠˇ 現ㄒㄧㄢˋ 可ㄎㄜˇ 說ㄕㄨㄛ 是ㄕˋ 最ㄗㄨㄟˋ 雙ㄕㄨㄤ 獲ㄏㄨㄛˋ 得˙ㄉㄜ
+特ㄊㄜˋ 優ㄧㄡ 獎ㄐㄧㄤˇ 情ㄑㄧㄥˊ 本ㄅㄣˇ 進ㄐㄧㄣˋ 行ㄒㄧㄥˊ 很ㄏㄣˇ 順ㄕㄨㄣˋ 利ㄌㄧˋ 沒ㄇㄟˊ 想ㄒㄧㄤˇ 到ㄉㄠˋ 突ㄊㄨˊ 發ㄈㄚ 讓ㄖㄤˋ 過ㄍㄨㄛˋ 程ㄔㄥˊ
+看ㄎㄢˋ 大ㄉㄚˋ 家ㄐㄧㄚ 誠ㄔㄥˊ 邀ㄧㄠ 請ㄑㄧㄥˇ 決ㄐㄩㄝˊ 定ㄉㄧㄥˋ 重ㄓㄨㄥˋ 新ㄒㄧㄣ 加ㄐㄧㄚ 入ㄖㄨˋ 球ㄑㄧㄡˊ 隊ㄉㄨㄟˋ 起ㄑㄧˇ 訓ㄒㄩㄣˋ 練ㄌㄧㄢˋ
+我ㄨㄛˇ 學ㄒㄩㄝˊ 談ㄊㄢˊ 甚ㄕㄣˋ 歡ㄏㄨㄢ 成ㄔㄥˊ 好ㄏㄠˇ 公ㄍㄨㄥ 司ㄙ 品ㄆㄧㄣˇ 市ㄕˋ 場ㄔㄤˇ 上ㄕㄤˋ 占ㄓㄢˋ 有ㄧㄡˇ 率ㄌㄩˋ 競ㄐㄧㄥˋ 爭ㄓㄥ 十ㄕˊ
+激ㄐㄧ 烈ㄌㄧㄝˋ 位ㄨㄟˋ 雖ㄙㄨㄟ 然ㄖㄢˊ 初ㄔㄨ 合ㄏㄜˊ 作ㄗㄨㄛˋ 但ㄉㄢˋ 由ㄧㄡˊ 理ㄌㄧˇ 念ㄋㄧㄢˋ 同ㄊㄨㄥˊ 感ㄍㄢˇ 前ㄑㄧㄢˊ 堅ㄐㄧㄢ 放ㄈㄤˋ 棄ㄑㄧˋ
+努ㄋㄨˇ 力ㄌㄧˋ 希ㄒㄧ 望ㄨㄤˋ 能ㄋㄥˊ 參ㄘㄢ 計ㄐㄧˋ 畫ㄏㄨㄚˋ 為ㄨㄟˋ 避ㄅㄧˋ 免ㄇㄧㄢˇ 必ㄅㄧˋ 須ㄒㄩ 簽ㄑㄧㄢ 約ㄩㄝ 把ㄅㄚˇ 所ㄙㄨㄛˇ 細ㄒㄧˋ 確ㄑㄩㄝˋ
+清ㄑㄧㄥ 楚ㄔㄨˇ 只ㄓˇ 小ㄒㄧㄠˇ 經ㄐㄧㄥ 傳ㄔㄨㄢˊ 播ㄅㄛˋ 卻ㄑㄩㄝˋ 演ㄧㄢˇ 嚴ㄧㄢˊ 誤ㄨˋ 導ㄉㄠˇ 氣ㄑㄧˋ 離ㄌㄧˊ 向ㄒㄧㄤˋ 歉ㄑㄧㄢˋ 共ㄍㄨㄥˋ 興ㄒㄧㄥˋ
+趣ㄑㄩˋ 而ㄦˊ 結ㄐㄧㄝˊ 彼ㄅㄧˇ 交ㄐㄧㄠ 流ㄌㄧㄡˊ 選ㄒㄩㄢˇ 手ㄕㄡˇ 實ㄕˊ 當ㄉㄤ 難ㄋㄢˊ 以ㄧˇ 冷ㄌㄥˇ 討ㄊㄠˇ 近ㄐㄧㄣˋ 快ㄎㄨㄞˋ 旅ㄌㄩˇ 客ㄎㄜˋ 房ㄈㄤˊ
+顧ㄍㄨˋ 親ㄑㄧㄣ 戚ㄑㄧ 萬ㄨㄢˋ 走ㄗㄡˇ 許ㄒㄩˇ 陣ㄓㄣˋ 今ㄐㄧㄣ 年ㄋㄧㄢˊ 春ㄔㄨㄣ 天ㄊㄧㄢ 安ㄢ 靜ㄐㄧㄥˋ 步ㄅㄨˋ 遠ㄩㄢˇ 任ㄖㄣˋ 風ㄈㄥ 吹ㄔㄨㄟ 乾ㄍㄢ
+用ㄩㄥˋ 火ㄏㄨㄛˇ 烤ㄎㄠˇ 甜ㄊㄧㄢˊ 苦ㄎㄨˇ 金ㄐㄧㄣ 錢ㄑㄧㄢˊ 購ㄍㄡˋ 東ㄉㄨㄥ 西ㄒㄧ 換ㄏㄨㄢˋ 稱ㄔㄣˋ 符ㄈㄨˊ 願ㄩㄢˋ 明ㄇㄧㄥˊ 犯ㄈㄢˋ 直ㄓˊ 口ㄎㄡˇ
+眉ㄇㄟˊ 開ㄎㄞ 眼ㄧㄢˇ 笑ㄒㄧㄠˋ 三ㄙㄢ 思ㄙ 慮ㄌㄩˋ 再ㄗㄞˋ 動ㄉㄨㄥˋ 對ㄉㄨㄟˋ 去ㄑㄩˋ 做ㄗㄨㄛˋ 頭ㄊㄡˊ 舒ㄕㄨ 展ㄓㄢˇ 含ㄏㄢˊ 愉ㄩˊ 欣ㄒㄧㄣ 神ㄕㄣˊ
+性ㄒㄧㄥˋ 話ㄏㄨㄚˋ 接ㄐㄧㄝ 顯ㄒㄧㄢˇ 教ㄐㄧㄠˋ 更ㄍㄥˋ 懂ㄉㄨㄥˇ 凡ㄈㄢˊ 要ㄧㄠˋ 造ㄗㄠˋ 常ㄔㄤˊ 罪ㄗㄨㄟˋ 別ㄅㄧㄝˊ 逗ㄉㄡˋ 師ㄕ 已ㄧˇ 提ㄊㄧˊ 醒ㄒㄧㄥˇ
+廊ㄌㄤˊ 奔ㄅㄣ 跑ㄆㄠˇ 跌ㄉㄧㄝ 倒ㄉㄠˇ 受ㄕㄡˋ 傷ㄕㄤ 那ㄋㄚˋ 些ㄒㄧㄝ 還ㄏㄞˊ 害ㄏㄞˋ 自ㄗˋ 尊ㄗㄨㄣ 己ㄐㄧˇ 名ㄇㄧㄥˊ 績ㄐㄧ 校ㄒㄧㄠˋ 宣ㄒㄩㄢ 果ㄍㄨㄛˇ
+撞ㄓㄨㄤˋ 署ㄕㄨˇ 份ㄈㄣˋ 務ㄨˋ 仔ㄗˇ 閱ㄩㄝˋ 讀ㄉㄨˊ 裡ㄌㄧˇ 每ㄇㄟˇ 條ㄊㄧㄠˊ 款ㄎㄨㄢˇ 遵ㄗㄨㄣ 守ㄕㄡˇ 通ㄊㄨㄥ 規ㄍㄨㄟ 則ㄗㄜˊ 責ㄗㄜˊ 酒ㄐㄧㄡˇ 駕ㄐㄧㄚˋ
+危ㄨㄟˊ 險ㄒㄧㄢˇ 太ㄊㄞˋ 應ㄧㄥ 該ㄍㄞ 孫ㄙㄨㄣ 子˙ㄗ 探ㄊㄢˋ 奶ㄋㄞˇ 頓ㄉㄨㄣˋ 時ㄕˊ 連ㄌㄧㄢˊ 忙ㄇㄤˊ 吃ㄔ 零ㄌㄧㄥˊ 食ㄕˊ 妹ㄇㄟˋ 什ㄕㄣˊ 麼˙ㄇㄜ 脫ㄊㄨㄛ
+辦ㄅㄢˋ 謹ㄐㄧㄣˇ 慎ㄕㄣˋ 遇ㄩˋ 複ㄈㄨˋ 雜ㄗㄚˊ 問ㄨㄣˋ 題ㄊㄧˊ 總ㄗㄨㄥˇ 評ㄆㄧㄥˊ 估ㄍㄨ 各ㄍㄜˋ 種ㄓㄨㄥˇ 收ㄕㄡ 期ㄑㄧˊ 待ㄉㄞˋ 久ㄐㄧㄡˇ 日ㄖˋ 禮ㄌㄧˇ 物ㄨˋ
+忍ㄖㄣˇ 住ㄓㄨˋ 地ㄉㄧˋ 跳ㄊㄧㄠˋ 錯ㄘㄨㄛˋ 怕ㄆㄚˋ 且ㄑㄧㄝˇ 悔ㄏㄨㄟˇ 切ㄑㄧㄝˋ 莫ㄇㄛˋ 衝ㄔㄨㄥ 致ㄓˋ 及ㄐㄧˊ 格ㄍㄜˊ 絕ㄐㄩㄝˊ 無ㄨˊ 惡ㄜˋ 閒ㄒㄧㄢˊ 奇ㄑㄧˊ 妙ㄇㄧㄠˋ
+困ㄎㄨㄣˋ 愚ㄩˊ 笨ㄅㄣˋ 緊ㄐㄧㄣˇ 張ㄓㄤ 樂ㄌㄜˋ 美ㄇㄟˇ 麗ㄌㄧˋ 睜ㄓㄥ 衣ㄧ 服ㄈㄨˊ 搶ㄑㄧㄤˇ 普ㄆㄨˇ 資ㄗ 靈ㄌㄧㄥˊ 敏ㄇㄧㄣˇ 官ㄍㄨㄢ 吏ㄌㄧˋ 慌ㄏㄨㄤ
+簡ㄐㄧㄢˇ 易ㄧˋ 胖ㄆㄤˋ 瘦ㄕㄡˋ 縫ㄈㄥˊ 紉ㄖㄣˋ 工ㄍㄨㄥ 具ㄐㄩˋ 寫ㄒㄧㄝˇ 字ㄗˋ 膽ㄉㄢˇ 量ㄌㄧㄤˋ 方ㄈㄤ 續ㄒㄩˋ 斷ㄉㄨㄢˋ 偶ㄡˇ 爾ㄦˇ 強ㄑㄧㄤˊ 巷ㄒㄧㄤˋ
+寬ㄎㄨㄢ 敞ㄔㄤˇ 街ㄐㄧㄝ 整ㄓㄥˇ 反ㄈㄢˇ 覆ㄈㄨˋ 引ㄧㄣˇ 注ㄓㄨˋ 睛ㄐㄧㄥ 亮ㄌㄧㄤˋ 目ㄇㄨˋ 梅ㄇㄟˊ 止ㄓˇ 渴ㄎㄜˇ 瓶ㄆㄧㄥˊ 水ㄕㄨㄟˇ 落ㄌㄨㄛˋ 石ㄕˊ
+忘ㄨㄤˋ 返ㄈㄢˇ 澄ㄔㄥˊ 白ㄅㄞˊ 貪ㄊㄢ 戀ㄌㄧㄢˋ 沉ㄔㄣˊ 迷ㄇㄧˊ 秘ㄇㄧˋ 密ㄇㄧˋ 空ㄎㄨㄥ 慰ㄨㄟˋ 座ㄗㄨㄛˋ 鎮ㄓㄣˋ 光ㄍㄨㄤ 數ㄕㄨˋ 遊ㄧㄡˊ 給ㄍㄟˇ
+爸ㄅㄚˋ 驚ㄐㄧㄥ 洩ㄒㄧㄝˋ 漏ㄌㄡˋ 點ㄉㄧㄢˇ 兒ㄦˊ 課ㄎㄜˋ 觀ㄍㄨㄢ 賞ㄕㄤˇ 視ㄕˋ 警ㄐㄧㄥˇ 調ㄉㄧㄠˋ 查ㄔㄚˊ 算ㄙㄨㄢˋ 壽ㄕㄡˋ 星ㄒㄧㄥ 員ㄩㄢˊ 透ㄊㄡˋ
+露ㄌㄨˋ 聲ㄕㄥ 沙ㄕㄚ 漠ㄇㄛˋ 徒ㄊㄨˊ 靠ㄎㄠˋ 冰ㄅㄧㄥ 飲ㄧㄣˇ 主ㄓㄨˇ 園ㄩㄢˊ 刺ㄘˋ 玩ㄨㄢˊ 設ㄕㄜˋ 施ㄕ 捨ㄕㄜˇ 月ㄩㄝˋ 縝ㄓㄣˇ 懸ㄒㄩㄢˊ 案ㄢˋ 正ㄓㄥˋ
+式ㄕˋ 假ㄐㄧㄚˋ 幾ㄐㄧˇ 先ㄒㄧㄢ 翻ㄈㄢ 誌ㄓˋ 論ㄌㄨㄣˋ 謠ㄧㄠˊ 言ㄧㄢˊ 何ㄏㄜˊ 非ㄈㄟ 值ㄓˊ 信ㄒㄧㄣˋ 賴ㄌㄞˋ 託ㄊㄨㄛ 付ㄈㄨˋ 機ㄐㄧ 書ㄕㄨ 局ㄐㄩˊ 豐ㄈㄥ
+富ㄈㄨˋ 藏ㄘㄤˊ 覺ㄐㄩㄝˊ 間ㄐㄧㄢ 祕ㄇㄧˋ 你ㄋㄧˇ 千ㄑㄧㄢ 訴ㄙㄨˋ 其ㄑㄧˊ 眾ㄓㄨㄥˋ 質ㄓˊ 疑ㄧˊ 關ㄍㄨㄢ 部ㄅㄨˋ 門ㄇㄣˊ 立ㄌㄧˋ 組ㄗㄨˇ 委ㄨㄟˇ 島ㄉㄠˇ
+與ㄩˇ 宜ㄧˊ 候ㄏㄡˋ 世ㄕˋ 界ㄐㄧㄝˋ 著˙ㄓㄜ 精ㄐㄧㄥ 緻ㄓˋ 料ㄌㄧㄠˋ 根ㄍㄣ 法ㄈㄚˇ 解ㄐㄧㄝˇ 飽ㄅㄠˇ 罷ㄅㄚˋ 午ㄨˇ 找ㄓㄠˇ 刻ㄎㄜˋ 降ㄐㄧㄤˋ 低ㄉㄧ
+喝ㄏㄜ 肚ㄉㄨˋ 餓ㄜˋ 驟ㄗㄡˋ 樹ㄕㄨˋ 木ㄇㄨˋ 長ㄔㄤˊ 廣ㄍㄨㄤˇ 城ㄔㄥˊ 二ㄦˋ 左ㄗㄨㄛˇ 右ㄧㄡˋ 晚ㄨㄢˇ 睡ㄕㄨㄟˋ 硬ㄧㄥˋ 塊ㄎㄨㄞˋ 狀ㄓㄨㄤˋ`;
+// 詞語讀音：詞語＋每個字的注音（空白分開）
+const ZYW_RAW=`獲得:ㄏㄨㄛˋ ㄉㄜˊ|得罪:ㄉㄜˊ ㄗㄨㄟˋ|住地:ㄓㄨˋ ˙ㄉㄜ|覆地:ㄈㄨˋ ˙ㄉㄜ|地方:ㄉㄧˋ ˙ㄈㄤ|
+重新:ㄔㄨㄥˊ ㄒㄧㄣ|重播:ㄔㄨㄥˊ ㄅㄛˋ|長得:ㄓㄤˇ ˙ㄉㄜ|相處:ㄒㄧㄤ ㄔㄨˇ|真相:ㄓㄣ ㄒㄧㄤˋ|睡覺:ㄕㄨㄟˋ ㄐㄧㄠˋ|
+爸爸:ㄅㄚˋ ˙ㄅㄚ|媽媽:ㄇㄚ ˙ㄇㄚ|哥哥:ㄍㄜ ˙ㄍㄜ|弟弟:ㄉㄧˋ ˙ㄉㄧ|姊姊:ㄐㄧㄝˇ ˙ㄐㄧㄝ|妹妹:ㄇㄟˋ ˙ㄇㄟ|奶奶:ㄋㄞˇ ˙ㄋㄞ|
+朋友:ㄆㄥˊ ˙ㄧㄡ|消息:ㄒㄧㄠ ˙ㄒㄧ|東西:ㄉㄨㄥ ˙ㄒㄧ|衣服:ㄧ ˙ㄈㄨ|事情:ㄕˋ ˙ㄑㄧㄥ|清楚:ㄑㄧㄥ ˙ㄔㄨ|點兒:ㄉㄧㄢˇ ㄦ|
+認識:ㄖㄣˋ ˙ㄕ|眼睛:ㄧㄢˇ ˙ㄐㄧㄥ`;
+const ZY={};ZY_RAW.split(/\s+/).filter(Boolean).forEach(t=>{ZY[t[0]]=t.slice(1);});
+const ZYW=ZYW_RAW.split('|').map(x=>x.trim()).filter(Boolean).map(x=>{const [w,z]=x.split(':');return [w,z.split(' ')];}).sort((a,b)=>b[0].length-a[0].length);
+
+
+function zyText(t){let out='',i=0;const a=[...t];
+  while(i<a.length){let hit=null;
+    for(const [w,z] of ZYW){const wl=[...w];if(a.slice(i,i+wl.length).join('')===w){hit=[wl,z];break;}}
+    if(hit){hit[0].forEach((c,k)=>out+=zc(c,hit[1][k],'zs'));i+=hit[0].length;continue;}
+    const c=a[i];out+=ZY[c]?zc(c,ZY[c],'zs'):`<span class="zp">${c}</span>`;i++;}
+  return out;}
+const zyQuote=q=>q.replace(/「([^」]+)」/g,(m,x)=>'「'+zyText(x)+'」');
 
 /* ---------- 單元三：成語 ---------- */
 const ID={A:'望梅止渴',B:'守口如瓶',C:'水落石出',D:'流連忘返'};
@@ -789,9 +851,9 @@ document.getElementById('idiomChips').innerHTML=Object.values(ID).map(v=>`<span 
 function build3(){
   const A=document.getElementById('u3a'),B=document.getElementById('u3b');A.innerHTML='';B.innerHTML='';
   const done=scorer(document.getElementById('u3'),meanings.length+sents.length,build3);let i=1;
-  const opts=()=>shuffle(Object.keys(ID)).map(k=>({label:ID[k],value:k,fill:ID[k]}));
-  shuffle(meanings).forEach(([m,a])=>makeQ(A,i++,m,opts(),a,'',done));
-  shuffle(sents).forEach(([s,a])=>makeQ(B,i++,s.replace('（　）','<span class="hole">　　</span>'),opts(),a,'',done));
+  const opts=()=>shuffle(Object.keys(ID)).map(k=>({label:zyText(ID[k]),value:k,fill:ID[k]}));
+  shuffle(meanings).forEach(([m,a])=>makeQ(A,i++,zyText(m),opts(),a,'',done));
+  shuffle(sents).forEach(([s,a])=>makeQ(B,i++,s.split('（　）').map(zyText).join('<span class="hole">　　</span>'),opts(),a,'',done));
 }
 
 /* ---------- 單元四：詞語替換 ---------- */
@@ -842,13 +904,13 @@ function build4(){
   const done=scorer(document.getElementById('u4'),subs.length+means.length,build4);let i=1;
   if(means.length){const h=document.createElement('h4');h.className='qhead';h.textContent='🔁 換一換，意思一樣嗎？';A.appendChild(h);}
   shuffle(subs).forEach(([pre,w,post,r,same,ex])=>{
-    const stem=`${pre}<span class="dot">${w}</span>${post}<br><span style="font-size:18px;color:var(--muted)">「${w}」換成 <span class="swap">${r}</span></span>`;
+    const stem=`${pre}<span class="dot">${w}</span>${post}<br><span style="font-size:18px;color:var(--muted)">「${w}」換成 <span class="swap">${zyText(r)}</span></span>`;
     makeQ(A,i++,stem,[{label:'⭕ 意思一樣',value:true},{label:'❌ 意思不一樣',value:false}],same,ex,done);
   });
   if(means.length){
     const h=document.createElement('h4');h.className='qhead';h.textContent='📘 詞語的意思：說得對不對？';A.appendChild(h);
     shuffle(means).forEach(([w,q,ok,ex])=>{
-      makeQ(A,i++,`${w}<br><span style="font-size:20px">${q}</span>`,[{label:'⭕ 對',value:true},{label:'❌ 不對',value:false}],ok,ex,done);
+      makeQ(A,i++,`${w}<br><span style="font-size:20px">${zyQuote(q)}</span>`,[{label:'⭕ 對',value:true},{label:'❌ 不對',value:false}],ok,ex,done);
     });
   }
 }
