@@ -90,7 +90,10 @@ h3{margin:18px 0 8px;font-size:21px}
 .word{display:inline-flex;align-items:center;flex-wrap:wrap;gap:2px;vertical-align:middle}
 .zc{display:inline-flex;align-items:center;margin:0 2px}
 .zc .ch{font-size:32px;line-height:1.2}
-.zc .zy{writing-mode:vertical-rl;text-orientation:upright;font-size:13px;line-height:1;letter-spacing:-1px;color:#5a4636;min-width:12px;margin-left:1px}
+.zc .zy{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;position:relative;font-size:13px;line-height:1;color:#5a4636;min-width:12px;margin-left:1px;padding-right:.5em}
+.zc .zy b{font-weight:400;display:block;line-height:1;height:1em}
+.zc .zy .zyl{height:.55em;line-height:.6;font-size:1em}
+.zc .zy .zyt{position:absolute;right:0;bottom:.45em;height:auto;font-size:.95em;line-height:1}
 .zc .zy:empty{min-width:4px}
 .hole2{display:inline-flex;width:1.25em;height:1.25em;align-items:center;justify-content:center;border:2.5px dashed var(--persimmon);border-radius:8px;background:var(--persimmon-soft);color:var(--persimmon);font-size:30px}
 .hole2.filled{border-style:solid;border-color:var(--gold);background:var(--gold-soft);color:var(--ink)}
@@ -247,7 +250,7 @@ body.kpon .score{display:none}
 .nbchips .lvb{height:auto;padding:4px 10px;font-size:16px}
 .zc.zs{margin:0 1px}
 .zc.zs .ch{font-size:24px;line-height:1.5}
-.zc.zs .zy{font-size:11px;letter-spacing:-1px;min-width:9px}
+.zc.zs .zy{font-size:11px;min-width:9px}
 .zp{font-size:24px}
 .opt .zc.zs .ch{font-size:22px}
 .swap .zc.zs .ch{font-size:20px}
@@ -670,7 +673,11 @@ const poly=[
  ['{乾}淨[ㄐㄧㄥˋ]','ㄍㄢ','乾淨：清潔、沒有髒東西'],
 ];
 const fixZy=z=>{z=(z||'').replace(/\s/g,'').replace(/一/g,'ㄧ').replace(/ˉ/g,'');if(z.includes('˙'))z='˙'+z.replace(/˙/g,'');return z;};
-const zc=(ch,zy,cls='')=>`<span class="zc ${cls}"><span class="ch">${ch}</span><span class="zy">${fixZy(zy)}</span></span>`;
+// 注音直排：符號由上往下，聲調在最後一個符號的右上方，輕聲點在最上面
+function zyHTML(z){z=fixZy(z);if(!z)return '<span class="zy"></span>';
+  const light=z.startsWith('˙'),tone=(z.match(/[ˊˇˋ]/)||[''])[0],body=[...z.replace(/[˙ˊˇˋ]/g,'')];
+  return `<span class="zy">${light?'<b class="zyl">˙</b>':''}${body.map(c=>`<b>${c}</b>`).join('')}${tone?`<b class="zyt">${tone}</b>`:''}</span>`;}
+const zc=(ch,zy,cls='')=>`<span class="zc ${cls}"><span class="ch">${ch}</span>${zyHTML(zy)}</span>`;
 function parseWord(str){
   const [body,ans]=str.split('|');const ansArr=ans.split(',');const parts=[];let k=0;
   const re=/\(([^)]*)\)\[([^\]]*)\]|([^\s(\[])\[([^\]]*)\]/g;let m;
