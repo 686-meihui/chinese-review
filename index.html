@@ -61,6 +61,7 @@ const BOOKS=[
  {id:'L10',n:'第十課',t:'新年快樂',e:'🧧',c:'#d64545'},
  {id:'L11',n:'第十一課',t:'遠方來的黑皮',e:'🐕',c:'#5d8a4f'},
  {id:'L12',n:'第十二課',t:'我愛冬天',e:'⛄',c:'#5c9ccc'},
+ {id:'LX',n:'特別練習',t:'易錯字特訓',e:'🧩',c:'#2e9e8f',ready:true},
 ];
 let LOG=[];try{LOG=JSON.parse(localStorage.getItem('zh-log'))||[];}catch(e){}
 try{if(!LOG.length){const old=JSON.parse(localStorage.getItem('l6-log')||'[]');LOG=old.map(r=>({...r,L:'L6'}));}}catch(e){}
