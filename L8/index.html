@@ -293,14 +293,48 @@ body.kpon .score{display:none}
 </section>
 
 <section id="u1">
-  <div class="bar"><h2>課文心智圖</h2></div>
-  <div class="lockbox" style="border-color:var(--line)">
-    <div style="font-size:64px">🗺️</div>
-    <div class="m-title">心智圖還在準備中</div>
-    <div class="m-sub">老師上完這一課的架構圖之後，<br>就會放上來讓大家練習！</div>
-    <div class="m-sub small">現在可以先去「📖 課文」和其他單元闖關喔！</div>
+  <div class="bar">
+    <h2>課文心智圖</h2>
+    <div class="modes">
+      <button class="btn mode on" data-m="p" onclick="setMapMode('p')">📝 自我練習</button>
+      <button class="btn mode" data-m="c" onclick="setMapMode('c')">🚩 闖關挑戰</button>
+    </div>
   </div>
-  <span id="mapProg" hidden></span>
+  <div class="pmode">
+    <p class="bar tip" style="margin-top:-8px"><span>先想想看答案，再點 <b style="color:var(--persimmon)">？</b> 框框檢查。</span>　<span class="prog" id="mapProg"></span>
+      <span><button class="btn" onclick="mapAll(false)">全部遮住</button> <button class="btn" onclick="mapAll(true)">全部打開</button></span></p>
+  </div>
+  <div class="cmode"><p class="tip" style="color:var(--muted);font-size:17px;margin-top:-6px">闖關挑戰：點 <b style="color:var(--persimmon)">？</b> 框框，從下面選出正確的詞，全部填完按繳交！</p></div>
+
+  <div class="map">
+    <div class="root">「聰明」<br>的小熊</div>
+    <div class="branches">
+      <div class="node" style="--c:var(--sky)">
+        <span class="tag">一、背景 ①</span>
+        <div class="row"><span class="sub">人物事件</span><span class="blank">烏鴉喝水</span></div>
+        <div class="row"><span class="sub">解決方法</span>想到<span class="blank">好方法</span>，喝<span class="blank">瓶子裡</span>的水</div>
+        <div class="row"><span class="sub">大家的反應</span>大家覺得<span class="blank">烏鴉聰明</span></div>
+      </div>
+      <div class="node" style="--c:#c27ac9">
+        <span class="tag">二、經過 ②</span>
+        <div class="row"><span class="sub">人物事件</span><span class="blank">小熊找水喝</span></div>
+        <div class="row"><span class="sub">解決方法</span>學<span class="blank">烏鴉</span>用<span class="blank">小石頭</span>，讓<span class="blank">瓶裡</span>的<span class="blank">水升高</span></div>
+        <div class="row"><span class="sub">小熊的反應</span>小熊覺得<span class="blank">自己聰明</span></div>
+      </div>
+      <div class="node" style="--c:var(--persimmon)">
+        <span class="tag">三、結果 ③④</span>
+        <div class="row"><span class="sub">人物事件</span><span class="blank">小馬</span>看了<span class="blank">好奇問</span></div>
+        <div class="row"><span class="sub">小馬覺得</span>① <span class="blank">可以用手拿起來喝</span></div>
+        <div class="row"><span class="sub">小馬覺得</span>② <span class="blank">小熊真「聰明」</span></div>
+      </div>
+      <div class="node" style="--c:var(--gold)">
+        <span class="tag">★ 想一想</span>
+        <div class="row">小馬說小熊真「聰明」，是用來：<span class="chk"><span class="blank" data-o="✓|✗">✗</span>稱讚小熊</span><span class="chk"><span class="blank" data-o="✓|✗">✓</span>反諷小熊</span></div>
+        <div class="row tip" style="color:var(--muted);font-size:16px">💡 反諷：故意說反話來笑別人。小熊其實不聰明，所以「聰明」要加引號！</div>
+      </div>
+    </div>
+  </div>
+  <div class="cmode"><div class="done"></div><div class="score"></div></div>
 </section>
 
 <!-- ============ 單元二 ============ -->
@@ -837,13 +871,13 @@ const ZY_RAW=`節ㄐㄧㄝˊ 外ㄨㄞˋ 生ㄕㄥ 枝ㄓ 平ㄆㄧㄥˊ 分ㄈ�
 飯ㄈㄢˋ 班ㄅㄢ 索ㄙㄨㄛˇ 暑ㄕㄨˇ 拜ㄅㄞˋ 訪ㄈㄤˇ 束ㄕㄨˋ 爺ㄧㄝˊ 遍ㄅㄧㄢˋ 貓ㄇㄠ 洗ㄒㄧˇ 花ㄏㄨㄚ 曲ㄑㄩˇ 運ㄩㄣˋ 趕ㄍㄢˇ 業ㄧㄝˋ 術ㄕㄨˋ 室ㄕˋ 藥ㄧㄠˋ 幫ㄅㄤ
 幅ㄈㄨˊ 互ㄏㄨˋ 昨ㄗㄨㄛˊ 夢ㄇㄥˋ 勞ㄌㄠˊ 卡ㄎㄚˇ 片ㄆㄧㄢˋ 八ㄅㄚ 碗ㄨㄢˇ 味ㄨㄟˋ 嗎˙ㄇㄚ 馬ㄇㄚˇ 路ㄌㄨˋ 弄ㄋㄨㄥˋ 壞ㄏㄨㄞˋ 完ㄨㄢˊ 功ㄍㄨㄥ 打ㄉㄚˇ 始ㄕˇ 臺ㄊㄞˊ
 穿ㄔㄨㄢ 紅ㄏㄨㄥˊ 雨ㄩˇ 記ㄐㄧˋ 帽ㄇㄠˋ 鏡ㄐㄧㄥˋ 紙ㄓˇ 支ㄓ 錶ㄅㄧㄠˇ 傘ㄙㄢˇ 山ㄕㄢ 河ㄏㄜˊ 橋ㄑㄧㄠˊ 草ㄘㄠˇ 隻ㄓ 雲ㄩㄣˊ 棉ㄇㄧㄢˊ 糖ㄊㄤˊ 鼻ㄅㄧˊ 狗ㄍㄡˇ
-搖ㄧㄠˊ 尾ㄨㄟˇ 巴ㄅㄚ 鉛ㄑㄧㄢ 筆ㄅㄧˇ 喵ㄇㄧㄠ 叫ㄐㄧㄠˋ 散ㄙㄢˋ`;
+搖ㄧㄠˊ 尾ㄨㄟˇ 巴ㄅㄚ 鉛ㄑㄧㄢ 筆ㄅㄧˇ 喵ㄇㄧㄠ 叫ㄐㄧㄠˋ 散ㄙㄢˋ 罵ㄇㄚˋ 喊ㄏㄢˇ 單ㄉㄢ 操ㄘㄠ 尺ㄔˇ`;
 // 詞語讀音：詞語＋每個字的注音（空白分開）
 const ZYW_RAW=`獲得:ㄏㄨㄛˋ ㄉㄜˊ|得罪:ㄉㄜˊ ㄗㄨㄟˋ|住地:ㄓㄨˋ ˙ㄉㄜ|覆地:ㄈㄨˋ ˙ㄉㄜ|地方:ㄉㄧˋ ˙ㄈㄤ|
 重新:ㄔㄨㄥˊ ㄒㄧㄣ|重播:ㄔㄨㄥˊ ㄅㄛˋ|長得:ㄓㄤˇ ˙ㄉㄜ|相處:ㄒㄧㄤ ㄔㄨˇ|真相:ㄓㄣ ㄒㄧㄤˋ|睡覺:ㄕㄨㄟˋ ㄐㄧㄠˋ|
 爸爸:ㄅㄚˋ ˙ㄅㄚ|媽媽:ㄇㄚ ˙ㄇㄚ|哥哥:ㄍㄜ ˙ㄍㄜ|弟弟:ㄉㄧˋ ˙ㄉㄧ|姊姊:ㄐㄧㄝˇ ˙ㄐㄧㄝ|妹妹:ㄇㄟˋ ˙ㄇㄟ|奶奶:ㄋㄞˇ ˙ㄋㄞ|
 朋友:ㄆㄥˊ ˙ㄧㄡ|消息:ㄒㄧㄠ ˙ㄒㄧ|東西:ㄉㄨㄥ ˙ㄒㄧ|衣服:ㄧ ˙ㄈㄨ|事情:ㄕˋ ˙ㄑㄧㄥ|清楚:ㄑㄧㄥ ˙ㄔㄨ|點兒:ㄉㄧㄢˇ ㄦ|
-認識:ㄖㄣˋ ˙ㄕ|眼睛:ㄧㄢˇ ˙ㄐㄧㄥ|石頭:ㄕˊ ˙ㄊㄡ|頭髮:ㄊㄡˊ ˙ㄈㄚ|爺爺:ㄧㄝˊ ˙ㄧㄝ|寶寶:ㄅㄠˇ ˙ㄅㄠ|尾巴:ㄨㄟˇ ˙ㄅㄚ|捨不得:ㄕㄜˇ ˙ㄅㄨ ˙ㄉㄜ|教我:ㄐㄧㄠ ㄨㄛˇ|教一:ㄐㄧㄠ ㄧ`;
+認識:ㄖㄣˋ ˙ㄕ|眼睛:ㄧㄢˇ ˙ㄐㄧㄥ|石頭:ㄕˊ ˙ㄊㄡ|頭髮:ㄊㄡˊ ˙ㄈㄚ|爺爺:ㄧㄝˊ ˙ㄧㄝ|寶寶:ㄅㄠˇ ˙ㄅㄠ|尾巴:ㄨㄟˇ ˙ㄅㄚ|捨不得:ㄕㄜˇ ˙ㄅㄨ ˙ㄉㄜ|教我:ㄐㄧㄠ ㄨㄛˇ|教一:ㄐㄧㄠ ㄧ|法子:ㄈㄚˊ ˙ㄗ|操行:ㄘㄠ ㄒㄧㄥˋ|品行:ㄆㄧㄣˇ ㄒㄧㄥˋ`;
 const ZY={};ZY_RAW.split(/\s+/).filter(Boolean).forEach(t=>{ZY[t[0]]=t.slice(1);});
 const ZYW=ZYW_RAW.split('|').map(x=>x.trim()).filter(Boolean).map(x=>{const [w,z]=x.split(':');return [w,z.split(' ')];}).sort((a,b)=>b[0].length-a[0].length);
 
@@ -877,7 +911,7 @@ const sents=[
  ['這座小島優美的自然風光與宜人的氣候，讓世界各地的遊客（　）。','D'],
  ['光是看著美食節目上的精緻料理，根本無法真正解飽，不過是（　）罷了。','A'],
 ];
-document.getElementById('idiomChips').innerHTML=Object.values(ID).map(v=>`<span class="chip">${v}</span>`).join('');
+(document.getElementById('idiomChips')||{}).innerHTML=Object.values(ID).map(v=>`<span class="chip">${v}</span>`).join('');
 function build3(){
   const A=document.getElementById('u3a'),B=document.getElementById('u3b');A.innerHTML='';B.innerHTML='';
   const done=scorer(document.getElementById('u3'),meanings.length+sents.length,build3);let i=1;
@@ -935,6 +969,13 @@ const means=[
  ['<span class="dot">但是</span>（但是，你為什麼不拿起瓶子喝水呢？）','意思是「可是」嗎？',true,'「但是」和「可是」意思一樣，都是轉折。'],
  ['<span class="dot">但是</span>（但是，你為什麼不拿起瓶子喝水呢？）','意思是「所以」嗎？',false,'「但是」是轉折；「所以」是說結果，意思不一樣。'],
  ['<span class="dot">動物</span>（森林裡的動物們）','小熊、小馬、烏鴉都是「動物」嗎？',true,'小熊、小馬、烏鴉都是動物。'],
+ ['<span class="dot">辦法</span>（想辦法）','意思是「法子」嗎？',true,'「辦法」和「法子」意思一樣。「法子」的「法」念ㄈㄚˊ。'],
+ ['<span class="dot">一公石</span>（「石」念ㄉㄢˋ）','是「重量單位」嗎？',true,'「公石」是用來表示有多重的單位，「石」念ㄉㄢˋ。'],
+ ['<span class="dot">一公石</span>（「石」念ㄉㄢˋ）','是「長度單位」嗎？',false,'「公石」是重量單位，不是長度單位；長度單位是公尺、公分。'],
+ ['<span class="dot">責難</span>（「難」念ㄋㄢˋ）','意思是「罵」嗎？',true,'「責難」就是責備、罵別人。'],
+ ['<span class="dot">品行</span>（「行」念ㄒㄧㄥˋ）','意思是「操行」嗎？',true,'「品行」和「操行」都是一個人的品德和行為表現。'],
+ ['<span class="dot">吆喝</span>（「喝」念輕聲）','意思是「大聲喊」嗎？',true,'「吆喝」就是大聲喊叫，例如賣東西的人大聲吆喝。'],
+ ['<span class="dot">吆喝</span>（「喝」念輕聲）','意思是「小聲說話」嗎？',false,'「吆喝」是大聲喊，不是小聲說話。'],
 ];
 function build4(){
   const A=document.getElementById('u4a');A.innerHTML='';
@@ -993,6 +1034,16 @@ const LESSON={
     ['小熊其實可以怎麼做，就能馬上喝到水？',
       ['直接拿起瓶子喝水','找更多石頭','請烏鴉來幫忙','把瓶子打破'],
       '直接拿起瓶子喝水','小馬說：「你為什麼不拿起瓶子喝水呢？」'],
+    '📝 學習單：根據課文回答',
+    ['動物們知道烏鴉喝水的方法後，都覺得烏鴉怎麼樣？',
+      ['真有耐心','真聰明','真勤勞'],
+      '真聰明','第一段：「森林裡的動物們知道了，都說烏鴉真是聰明！」','keep'],
+    ['小熊為什麼會用烏鴉的方法喝水？',
+      ['他很想跟烏鴉做朋友','大家都是這樣喝水的','他想得到大家的讚美'],
+      '他想得到大家的讚美','小熊說：「那烏鴉多聰明啊！看！我可是一學就會呢！」他想讓大家覺得他也很聰明。','keep'],
+    ['讀完課文後，你覺得小熊聰明嗎？哪一個想法最合理？',
+      ['不聰明，因為小熊明明有手，可以直接拿起瓶子喝水，不用把石頭丟進瓶子裡','很聰明，因為小熊會學烏鴉的方法','很聰明，因為小熊找了很多石頭','不聰明，因為小熊不喜歡喝水'],
+      '不聰明，因為小熊明明有手，可以直接拿起瓶子喝水，不用把石頭丟進瓶子裡','學別人的方法要先想一想適不適合自己。小熊有手，直接拿起瓶子就能喝。'],
     '💬 說反話',
     ['小馬說「你真『聰明』！」，是真的在稱讚小熊嗎？',
       ['不是，小馬是在說反話，笑小熊其實不聰明','是，小馬覺得小熊非常聰明','是，小馬想跟小熊學','不是，小馬在生氣'],
