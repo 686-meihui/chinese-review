@@ -120,6 +120,8 @@ body.kpon .score{display:none}
 .blk{display:none}.blk.on{display:block}
 .text{background:#fffdf8;border:2px solid var(--line);border-radius:16px;padding:16px 22px;font-size:25px;line-height:2.3}
 .text .para{text-indent:2em;margin:0 0 6px}
+.pn{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
+.pnc .ch{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
 .text .stanza{margin:0 0 1.2em}
 .tb{font:inherit;font-size:24px;min-width:1.6em;height:1.5em;line-height:1.2;padding:0 4px;margin:0 2px;vertical-align:middle;border:2.5px dashed var(--persimmon);border-radius:8px;background:var(--persimmon-soft);color:var(--ink);cursor:pointer;text-indent:0}
 .tb.de{border-color:var(--sky);background:var(--sky-soft)}
@@ -789,11 +791,36 @@ const ZY={};ZY_RAW.split(/\s+/).filter(Boolean).forEach(t=>{ZY[t[0]]=t.slice(1);
 const ZYW=ZYW_RAW.split('|').map(x=>x.trim()).filter(Boolean).map(x=>{const [w,z]=x.split(':');return [w,z.split(' ')];}).sort((a,b)=>b[0].length-a[0].length);
 
 
-function zyText(t){let out='',i=0;const a=[...t];
+/* ---------- 專名號（人名、地名、國名、族名）---------- */
+const PN=['曹操','曹沖','靜如','真真','雪梨','臺灣','新埔','客家','小明','哪吒','法國'];
+const PN_RE=new RegExp(PN.join('|'),'g');
+function pnMarks(a){const m=new Array(a.length).fill(false),s=a.join('');PN_RE.lastIndex=0;let r;
+  while((r=PN_RE.exec(s))){const st=[...s.slice(0,r.index)].length,ln=[...r[0]].length;for(let k=0;k<ln;k++)m[st+k]=true;}
+  return m;}
+function pnWrap(root){
+  if(!root)return;
+  if(root.nodeType===3){pnNode(root);return;}
+  if(root.nodeType!==1||/^(SCRIPT|STYLE|TEXTAREA|INPUT)$/.test(root.tagName)||root.closest('.pn'))return;
+  const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);const list=[];let n;
+  while((n=w.nextNode()))list.push(n);
+  list.forEach(pnNode);}
+function pnNode(n){
+  const p=n.parentNode;if(!p||p.nodeType!==1||/^(SCRIPT|STYLE|TEXTAREA)$/.test(p.tagName)||p.closest('.pn'))return;
+  const s=n.nodeValue;PN_RE.lastIndex=0;if(!PN_RE.test(s))return;PN_RE.lastIndex=0;
+  const f=document.createDocumentFragment();let last=0,r;
+  while((r=PN_RE.exec(s))){if(r.index>last)f.appendChild(document.createTextNode(s.slice(last,r.index)));
+    const sp=document.createElement('span');sp.className='pn';sp.textContent=r[0];f.appendChild(sp);last=r.index+r[0].length;}
+  if(last<s.length)f.appendChild(document.createTextNode(s.slice(last)));
+  p.replaceChild(f,n);}
+document.addEventListener('DOMContentLoaded',()=>{pnWrap(document.body);
+  new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(pnWrap))).observe(document.body,{childList:true,subtree:true});});
+if(document.readyState!=='loading'){pnWrap(document.body);new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(pnWrap))).observe(document.body,{childList:true,subtree:true});}
+
+function zyText(t){let out='',i=0;const a=[...t];const mk=pnMarks(a);
   while(i<a.length){let hit=null;
     for(const [w,z] of ZYW){const wl=[...w];if(a.slice(i,i+wl.length).join('')===w){hit=[wl,z];break;}}
-    if(hit){hit[0].forEach((c,k)=>out+=zc(c,hit[1][k],'zs'));i+=hit[0].length;continue;}
-    const c=a[i];out+=ZY[c]?zc(c,ZY[c],'zs'):`<span class="zp">${c}</span>`;i++;}
+    if(hit){hit[0].forEach((c,k)=>out+=zc(c,hit[1][k],mk[i+k]?'zs pnc':'zs'));i+=hit[0].length;continue;}
+    const c=a[i];out+=ZY[c]?zc(c,ZY[c],mk[i]?'zs pnc':'zs'):`<span class="zp${mk[i]?' pn':''}">${c}</span>`;i++;}
   return out;}
 const zyQuote=q=>q.replace(/「([^」]+)」/g,(m,x)=>'「'+zyText(x)+'」');
 
@@ -989,7 +1016,7 @@ function build0(){
   });
   L.paras.forEach(p=>{
     const para=document.createElement(L.genre==='新詩'?'div':'p');para.className=L.genre==='新詩'?'stanza':'para';
-    const html=p.replace(/\{(.)\}|\[([^\]]+)\]/g,(m,de,pu)=>`<button class="tb ${de?'de':'pu'}" data-a="${de||pu}">　</button>`).replace(/\n/g,'<br>');
+    let html=p.replace(/\{(.)\}|\[([^\]]+)\]/g,(m,de,pu)=>`<button class="tb ${de?'de':'pu'}" data-a="${de||pu}">　</button>`).replace(/\n/g,'<br>');
     para.innerHTML=html;T.appendChild(para);
   });
   T.querySelectorAll('.tb').forEach((b,bi)=>{
