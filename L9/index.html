@@ -1101,6 +1101,9 @@ const LESSON={
     ['用「沒想到……竟然……」造句，哪一句最合適？',
       ['沒想到不起眼的空瓶，竟然可以做成花瓶。','沒想到天氣很熱，竟然大家都覺得很熱。','沒想到我早上起床，竟然刷牙洗臉。','沒想到下雨了，竟然地上溼溼的。'],
       '沒想到不起眼的空瓶，竟然可以做成花瓶。','「沒想到……竟然……」要用在讓人覺得驚訝、意想不到的事。空瓶變花瓶很意外；其他句子都是本來就會這樣的事。','keep'],
+    '🔍 部首重點（老師補充）',
+    ['「陪伴」的「陪」，部首是什麼？',['阜部','邑部','立部','口部'],'阜部','「阝」在字的左邊是「阜部」。口訣：左阜右邑。','keep'],
+    ['「部長」的「部」，部首是什麼？',['邑部','阜部','立部','口部'],'邑部','「阝」在字的右邊是「邑部」。口訣：左阜右邑。','keep'],
     '📝 學習單：根據課文回答',
     ['曹操的大象是怎麼來的？',
       ['買來的','別人送的','他抓到的'],
@@ -1303,7 +1306,7 @@ function showShelf(){
   for(const [k,v] of Object.entries(UNIT_NAMES)){const n=STARS[LESSON_ID+':'+k]||0,c=LOG.filter(r=>r.pass&&r.u===k&&(r.L||'L6')===LESSON_ID).length;
     h+=`<div class="shelf-row"><span class="sn">${v}</span><span class="ss">${starHTML(n,'sm')}</span><span class="st">${c?`🏆×${c}`:''}</span></div>`;}
   h+=`</div><h4>練習紀錄</h4><div class="log">`;
-  h+=LOG.length?LOG.slice().reverse().slice(0,30).map(r=>`<div class="lrow"><span>${tstr(r.t)}</span><span>${({L6:'六',L7:'七',L8:'八',L9:'九',L10:'十'})[r.L||'L6']||''}・${UNIT_NAMES[r.u]||r.u}</span><span>${r.p} 分</span><span>${r.pass?'🏆':'★'.repeat(r.s)||'—'}</span></div>`).join(''):'<div class="m-sub small">還沒有紀錄，快去闖關吧！</div>';
+  h+=LOG.length?LOG.slice().reverse().slice(0,30).map(r=>`<div class="lrow"><span>${tstr(r.t)}</span><span>${({LX:'易錯',LB:'部首',L6:'六',L7:'七',L8:'八',L9:'九',L10:'十',L11:'十一',L12:'十二'})[r.L||'L6']||''}・${UNIT_NAMES[r.u]||r.u}</span><span>${r.p} 分</span><span>${r.pass?'🏆':'★'.repeat(r.s)||'—'}</span></div>`).join(''):'<div class="m-sub small">還沒有紀錄，快去闖關吧！</div>';
   h+=`</div><div style="margin-top:8px"><button class="btn" style="font-size:14px" id="confirmReset">清除全部紀錄</button></div>`;
   openModal(h);
   const cr=document.getElementById('confirmReset');

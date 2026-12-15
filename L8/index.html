@@ -1256,7 +1256,7 @@ function showShelf(){
   for(const [k,v] of Object.entries(UNIT_NAMES)){const n=STARS[LESSON_ID+':'+k]||0,c=LOG.filter(r=>r.pass&&r.u===k&&(r.L||'L6')===LESSON_ID).length;
     h+=`<div class="shelf-row"><span class="sn">${v}</span><span class="ss">${starHTML(n,'sm')}</span><span class="st">${c?`🏆×${c}`:''}</span></div>`;}
   h+=`</div><h4>練習紀錄</h4><div class="log">`;
-  h+=LOG.length?LOG.slice().reverse().slice(0,30).map(r=>`<div class="lrow"><span>${tstr(r.t)}</span><span>${({L6:'六',L7:'七',L8:'八',L9:'九',L10:'十'})[r.L||'L6']||''}・${UNIT_NAMES[r.u]||r.u}</span><span>${r.p} 分</span><span>${r.pass?'🏆':'★'.repeat(r.s)||'—'}</span></div>`).join(''):'<div class="m-sub small">還沒有紀錄，快去闖關吧！</div>';
+  h+=LOG.length?LOG.slice().reverse().slice(0,30).map(r=>`<div class="lrow"><span>${tstr(r.t)}</span><span>${({LX:'易錯',LB:'部首',L6:'六',L7:'七',L8:'八',L9:'九',L10:'十',L11:'十一',L12:'十二'})[r.L||'L6']||''}・${UNIT_NAMES[r.u]||r.u}</span><span>${r.p} 分</span><span>${r.pass?'🏆':'★'.repeat(r.s)||'—'}</span></div>`).join(''):'<div class="m-sub small">還沒有紀錄，快去闖關吧！</div>';
   h+=`</div><div style="margin-top:8px"><button class="btn" style="font-size:14px" id="confirmReset">清除全部紀錄</button></div>`;
   openModal(h);
   const cr=document.getElementById('confirmReset');
