@@ -295,14 +295,52 @@ body.kpon .score{display:none}
 </section>
 
 <section id="u1">
-  <div class="bar"><h2>課文心智圖</h2></div>
-  <div class="lockbox" style="border-color:var(--line)">
-    <div style="font-size:64px">🗺️</div>
-    <div class="m-title">心智圖還在準備中</div>
-    <div class="m-sub">老師上完這一課的課文整理之後，<br>就會放上來讓大家練習！</div>
-    <div class="m-sub small">現在可以先去「📖 課文」和其他單元闖關喔！</div>
+  <div class="bar">
+    <h2>課文心智圖</h2>
+    <div class="modes">
+      <button class="btn mode on" data-m="p" onclick="setMapMode('p')">📝 自我練習</button>
+      <button class="btn mode" data-m="c" onclick="setMapMode('c')">🚩 闖關挑戰</button>
+    </div>
   </div>
-  <span id="mapProg" hidden></span>
+  <div class="pmode">
+    <p class="bar tip" style="margin-top:-8px"><span>先想想看答案，再點 <b style="color:var(--persimmon)">？</b> 框框檢查。</span>　<span class="prog" id="mapProg"></span>
+      <span><button class="btn" onclick="mapAll(false)">全部遮住</button> <button class="btn" onclick="mapAll(true)">全部打開</button></span></p>
+  </div>
+  <div class="cmode"><p class="tip" style="color:var(--muted);font-size:17px;margin-top:-6px">闖關挑戰：點 <b style="color:var(--persimmon)">？</b> 框框，從下面選出正確的詞，全部填完按繳交！</p></div>
+
+  <div class="map">
+    <div class="root">大象<br>有多重？</div>
+    <div class="branches">
+      <div class="node" style="--c:var(--sky)">
+        <span class="tag">一、問題</span>
+        <div class="row">有人<span class="blank">送</span><span class="blank">曹操</span>大象</div>
+        <div class="row"><span class="sub">樣子 ①</span><span class="blank">身子</span>像<span class="blank">小山</span></div>
+        <div class="row"><span class="sub">樣子 ②</span><span class="blank">腿</span>像<span class="blank">柱子</span></div>
+        <div class="row"><span class="sub">大家想知道</span><span class="blank">有多重</span>？</div>
+      </div>
+      <div class="node" style="--c:#c27ac9">
+        <span class="tag">二、解決：其他人</span>
+        <div class="row">① <span class="blank">砍樹做秤</span></div>
+        <div class="row">② <span class="blank">把大象分成好幾部分</span></div>
+      </div>
+      <div class="node" style="--c:var(--leaf)">
+        <span class="tag">二、解決：曹沖</span>
+        <div class="row">① <span class="blank">首先</span>：牽大象<span class="blank">上船</span></div>
+        <div class="row">② <span class="blank">接著</span>：在<span class="blank">船身</span>做記號（<span class="blank">水面</span>）</div>
+        <div class="row">③ <span class="blank">然後</span>：空船<span class="blank">放石頭</span>，讓船<span class="blank">沉到</span>記號處</div>
+        <div class="row">④ <span class="blank">最後</span>：秤<span class="blank">石頭</span>的重量，就是<span class="blank">大象</span>的重量</div>
+        <div class="row">★ 曹操氣得直搖頭，是因為 <span class="blank" data-o="其他人|曹沖">其他人</span> 的方法行不通</div>
+      </div>
+      <div class="node" style="--c:var(--persimmon)">
+        <span class="tag">三、結果</span>
+        <div class="row"><span class="blank">沒想到</span>曹沖年紀<span class="blank">小</span>，<span class="blank">竟然</span>想出<span class="blank">秤大象</span>的方法</div>
+        <div class="row">★ 這句話表示出 <span class="blank" data-o="驚訝|生氣">驚訝</span> 的語氣，<span class="blank" data-o="責備|稱讚">稱讚</span> 曹沖</div>
+        <div class="row">曹沖：<span class="chk"><span class="blank" data-o="✓|✗">✓</span>遇到問題會思考</span><span class="chk"><span class="blank" data-o="✓|✗">✓</span>用智慧解決問題</span><span class="chk"><span class="blank" data-o="✓|✗">✗</span>異想天開</span></div>
+        <div class="row tip" style="color:var(--muted);font-size:16px">💡 異想天開：想法很奇怪、不實際。曹沖的方法真的做得到，所以不是異想天開！</div>
+      </div>
+    </div>
+  </div>
+  <div class="cmode"><div class="done"></div><div class="score"></div></div>
 </section>
 
 <!-- ============ 單元二 ============ -->
@@ -856,7 +894,7 @@ const ZY_RAW=`節ㄐㄧㄝˊ 外ㄨㄞˋ 生ㄕㄥ 枝ㄓ 平ㄆㄧㄥˊ 分ㄈ�
 飯ㄈㄢˋ 班ㄅㄢ 索ㄙㄨㄛˇ 暑ㄕㄨˇ 拜ㄅㄞˋ 訪ㄈㄤˇ 束ㄕㄨˋ 爺ㄧㄝˊ 遍ㄅㄧㄢˋ 貓ㄇㄠ 洗ㄒㄧˇ 花ㄏㄨㄚ 曲ㄑㄩˇ 運ㄩㄣˋ 趕ㄍㄢˇ 業ㄧㄝˋ 術ㄕㄨˋ 室ㄕˋ 藥ㄧㄠˋ 幫ㄅㄤ
 幅ㄈㄨˊ 互ㄏㄨˋ 昨ㄗㄨㄛˊ 夢ㄇㄥˋ 勞ㄌㄠˊ 卡ㄎㄚˇ 片ㄆㄧㄢˋ 八ㄅㄚ 碗ㄨㄢˇ 味ㄨㄟˋ 嗎˙ㄇㄚ 馬ㄇㄚˇ 路ㄌㄨˋ 弄ㄋㄨㄥˋ 壞ㄏㄨㄞˋ 完ㄨㄢˊ 功ㄍㄨㄥ 打ㄉㄚˇ 始ㄕˇ 臺ㄊㄞˊ
 穿ㄔㄨㄢ 紅ㄏㄨㄥˊ 雨ㄩˇ 記ㄐㄧˋ 帽ㄇㄠˋ 鏡ㄐㄧㄥˋ 紙ㄓˇ 支ㄓ 錶ㄅㄧㄠˇ 傘ㄙㄢˇ 山ㄕㄢ 河ㄏㄜˊ 橋ㄑㄧㄠˊ 草ㄘㄠˇ 隻ㄓ 雲ㄩㄣˊ 棉ㄇㄧㄢˊ 糖ㄊㄤˊ 鼻ㄅㄧˊ 狗ㄍㄡˇ
-搖ㄧㄠˊ 尾ㄨㄟˇ 巴ㄅㄚ 鉛ㄑㄧㄢ 筆ㄅㄧˇ 喵ㄇㄧㄠ 叫ㄐㄧㄠˋ 散ㄙㄢˋ 罵ㄇㄚˋ 喊ㄏㄢˇ 單ㄉㄢ 操ㄘㄠ 尺ㄔˇ 熊ㄒㄩㄥˊ 舞ㄨˇ 怎ㄗㄣˇ 呢˙ㄋㄜ 全ㄑㄩㄢˊ 劈ㄆㄧ 升ㄕㄥ 否ㄈㄡˇ 壯ㄓㄨㄤˋ 居ㄐㄩ 干ㄍㄢ 往ㄨㄤˇ 拉ㄌㄚ 某ㄇㄡˇ 測ㄘㄜˋ 短ㄉㄨㄢˇ 粗ㄘㄨ 若ㄖㄨㄛˋ 阻ㄗㄨˇ 陷ㄒㄧㄢˋ 領ㄌㄧㄥˇ 齡ㄌㄧㄥˊ 休ㄒㄧㄡ 佳ㄐㄧㄚ 僅ㄐㄧㄣˇ 判ㄆㄢˋ 勁ㄐㄧㄥˋ 匙ㄔˊ 鑰ㄧㄠˋ 厚ㄏㄡˋ 國ㄍㄨㄛˊ 域ㄩˋ 執ㄓˊ 夠ㄍㄡˋ 失ㄕ 察ㄔㄚˊ 少ㄕㄠˇ 屈ㄑㄩ 嶄ㄓㄢˇ 帶ㄉㄞˋ 廳ㄊㄧㄥ 彎ㄨㄢ 忽ㄏㄨ 恍ㄏㄨㄤˇ 悟ㄨˋ 憑ㄆㄧㄥˊ 或ㄏㄨㄛˋ 技ㄐㄧˋ 拇ㄇㄨˇ 指ㄓˇ 揭ㄐㄧㄝ 摸ㄇㄛ 撥ㄅㄛ 極ㄐㄧˊ 構ㄍㄡˋ 段ㄉㄨㄢˋ 湛ㄓㄢˋ 滿ㄇㄢˇ 猛ㄇㄥˇ 略ㄌㄩㄝˋ 番ㄈㄢ 異ㄧˋ 盲ㄇㄤˊ 瞎ㄒㄧㄚ 研ㄧㄢˊ 示ㄕˋ 秀ㄒㄧㄡˋ 科ㄎㄜ 究ㄐㄧㄡˋ 籃ㄌㄢˊ 耐ㄋㄞˋ 聞ㄨㄣˊ 虎ㄏㄨˇ 訊ㄒㄩㄣˋ 詳ㄒㄧㄤˊ 象ㄒㄧㄤˋ 貌ㄇㄠˋ 軀ㄑㄩ 醫ㄧ 鍵ㄐㄧㄢˋ 階ㄐㄧㄝ 雄ㄒㄩㄥˊ 霧ㄨˋ 項ㄒㄧㄤˋ 餐ㄘㄢ 首ㄕㄡˇ 馳ㄔˊ 驗ㄧㄢˋ 鴨ㄧㄚ 也ㄧㄝˇ 享ㄒㄧㄤˇ 似ㄙˋ 使ㄕˇ 侈ㄔˇ 內ㄋㄟˋ 刃ㄖㄣˋ 勵ㄌㄧˋ 半ㄅㄢˋ 即ㄐㄧˊ 吧˙ㄅㄚ 吵ㄔㄠˇ 吸ㄒㄧ 呼ㄏㄨ 囂ㄒㄧㄠ 基ㄐㄧ 堂ㄊㄤˊ 塵ㄔㄣˊ 夜ㄧㄝˋ 夫ㄈㄨ 奢ㄕㄜ 婦ㄈㄨˋ 存ㄘㄨㄣˊ 宿ㄙㄨˋ 將ㄐㄧㄤ 尖ㄐㄧㄢ 巧ㄑㄧㄠˇ 幸ㄒㄧㄥˋ 彩ㄘㄞˇ 從ㄘㄨㄥˊ 志ㄓˋ 拭ㄕˋ 授ㄕㄡˋ 掌ㄓㄤˇ 推ㄊㄨㄟ 握ㄨㄛˋ 據ㄐㄩˋ 擦ㄘㄚ 映ㄧㄥˋ 朗ㄌㄤˇ 林ㄌㄧㄣˊ 棋ㄑㄧˊ 概ㄍㄞˋ 模ㄇㄛˊ 樸ㄆㄨˊ 民ㄇㄧㄣˊ 活ㄏㄨㄛˊ 淡ㄉㄢˋ 漂ㄆㄧㄠˋ 照ㄓㄠˋ 留ㄌㄧㄡˊ 盛ㄕㄥˋ 盼ㄆㄢˋ 盾ㄉㄨㄣˋ 矛ㄇㄠˊ 福ㄈㄨˊ 等ㄉㄥˇ 習ㄒㄧˊ 聚ㄐㄩˋ 聰ㄘㄨㄥ 肆ㄙˋ 舉ㄐㄩˇ 茶ㄔㄚˊ 買ㄇㄞˇ 輯ㄐㄧˊ 迎ㄧㄥˊ 退ㄊㄨㄟˋ 邏ㄌㄨㄛˊ 鄰ㄌㄧㄣˊ 頂ㄉㄧㄥˇ 顛ㄉㄧㄢ 類ㄌㄟˋ 鬆ㄙㄨㄥ 鬧ㄋㄠˋ 鮮ㄒㄧㄢ 鼓ㄍㄨˇ 底ㄉㄧˇ`;
+搖ㄧㄠˊ 尾ㄨㄟˇ 巴ㄅㄚ 鉛ㄑㄧㄢ 筆ㄅㄧˇ 喵ㄇㄧㄠ 叫ㄐㄧㄠˋ 散ㄙㄢˋ 罵ㄇㄚˋ 喊ㄏㄢˇ 單ㄉㄢ 操ㄘㄠ 尺ㄔˇ 熊ㄒㄩㄥˊ 舞ㄨˇ 怎ㄗㄣˇ 呢˙ㄋㄜ 全ㄑㄩㄢˊ 劈ㄆㄧ 升ㄕㄥ 否ㄈㄡˇ 壯ㄓㄨㄤˋ 居ㄐㄩ 干ㄍㄢ 往ㄨㄤˇ 拉ㄌㄚ 某ㄇㄡˇ 測ㄘㄜˋ 短ㄉㄨㄢˇ 粗ㄘㄨ 若ㄖㄨㄛˋ 阻ㄗㄨˇ 陷ㄒㄧㄢˋ 領ㄌㄧㄥˇ 齡ㄌㄧㄥˊ 休ㄒㄧㄡ 佳ㄐㄧㄚ 僅ㄐㄧㄣˇ 判ㄆㄢˋ 勁ㄐㄧㄥˋ 匙ㄔˊ 鑰ㄧㄠˋ 厚ㄏㄡˋ 國ㄍㄨㄛˊ 域ㄩˋ 執ㄓˊ 夠ㄍㄡˋ 失ㄕ 察ㄔㄚˊ 少ㄕㄠˇ 屈ㄑㄩ 嶄ㄓㄢˇ 帶ㄉㄞˋ 廳ㄊㄧㄥ 彎ㄨㄢ 忽ㄏㄨ 恍ㄏㄨㄤˇ 悟ㄨˋ 憑ㄆㄧㄥˊ 或ㄏㄨㄛˋ 技ㄐㄧˋ 拇ㄇㄨˇ 指ㄓˇ 揭ㄐㄧㄝ 摸ㄇㄛ 撥ㄅㄛ 極ㄐㄧˊ 構ㄍㄡˋ 段ㄉㄨㄢˋ 湛ㄓㄢˋ 滿ㄇㄢˇ 猛ㄇㄥˇ 略ㄌㄩㄝˋ 番ㄈㄢ 異ㄧˋ 盲ㄇㄤˊ 瞎ㄒㄧㄚ 研ㄧㄢˊ 示ㄕˋ 秀ㄒㄧㄡˋ 科ㄎㄜ 究ㄐㄧㄡˋ 籃ㄌㄢˊ 耐ㄋㄞˋ 聞ㄨㄣˊ 虎ㄏㄨˇ 訊ㄒㄩㄣˋ 詳ㄒㄧㄤˊ 象ㄒㄧㄤˋ 貌ㄇㄠˋ 軀ㄑㄩ 醫ㄧ 鍵ㄐㄧㄢˋ 階ㄐㄧㄝ 雄ㄒㄩㄥˊ 霧ㄨˋ 項ㄒㄧㄤˋ 餐ㄘㄢ 首ㄕㄡˇ 馳ㄔˊ 驗ㄧㄢˋ 鴨ㄧㄚ 也ㄧㄝˇ 享ㄒㄧㄤˇ 似ㄙˋ 使ㄕˇ 侈ㄔˇ 內ㄋㄟˋ 刃ㄖㄣˋ 勵ㄌㄧˋ 半ㄅㄢˋ 即ㄐㄧˊ 吧˙ㄅㄚ 吵ㄔㄠˇ 吸ㄒㄧ 呼ㄏㄨ 囂ㄒㄧㄠ 基ㄐㄧ 堂ㄊㄤˊ 塵ㄔㄣˊ 夜ㄧㄝˋ 夫ㄈㄨ 奢ㄕㄜ 婦ㄈㄨˋ 存ㄘㄨㄣˊ 宿ㄙㄨˋ 將ㄐㄧㄤ 尖ㄐㄧㄢ 巧ㄑㄧㄠˇ 幸ㄒㄧㄥˋ 彩ㄘㄞˇ 從ㄘㄨㄥˊ 志ㄓˋ 拭ㄕˋ 授ㄕㄡˋ 掌ㄓㄤˇ 推ㄊㄨㄟ 握ㄨㄛˋ 據ㄐㄩˋ 擦ㄘㄚ 映ㄧㄥˋ 朗ㄌㄤˇ 林ㄌㄧㄣˊ 棋ㄑㄧˊ 概ㄍㄞˋ 模ㄇㄛˊ 樸ㄆㄨˊ 民ㄇㄧㄣˊ 活ㄏㄨㄛˊ 淡ㄉㄢˋ 漂ㄆㄧㄠˋ 照ㄓㄠˋ 留ㄌㄧㄡˊ 盛ㄕㄥˋ 盼ㄆㄢˋ 盾ㄉㄨㄣˋ 矛ㄇㄠˊ 福ㄈㄨˊ 等ㄉㄥˇ 習ㄒㄧˊ 聚ㄐㄩˋ 聰ㄘㄨㄥ 肆ㄙˋ 舉ㄐㄩˇ 茶ㄔㄚˊ 買ㄇㄞˇ 輯ㄐㄧˊ 迎ㄧㄥˊ 退ㄊㄨㄟˋ 邏ㄌㄨㄛˊ 鄰ㄌㄧㄣˊ 頂ㄉㄧㄥˇ 顛ㄉㄧㄢ 類ㄌㄟˋ 鬆ㄙㄨㄥ 鬧ㄋㄠˋ 鮮ㄒㄧㄢ 鼓ㄍㄨˇ 底ㄉㄧˇ 穩ㄨㄣˇ 腳ㄐㄧㄠˇ`;
 // 詞語讀音：詞語＋每個字的注音（空白分開）
 const ZYW_RAW=`獲得:ㄏㄨㄛˋ ㄉㄜˊ|得罪:ㄉㄜˊ ㄗㄨㄟˋ|住地:ㄓㄨˋ ˙ㄉㄜ|覆地:ㄈㄨˋ ˙ㄉㄜ|地方:ㄉㄧˋ ˙ㄈㄤ|
 重新:ㄔㄨㄥˊ ㄒㄧㄣ|重播:ㄔㄨㄥˊ ㄅㄛˋ|長得:ㄓㄤˇ ˙ㄉㄜ|相處:ㄒㄧㄤ ㄔㄨˇ|真相:ㄓㄣ ㄒㄧㄤˋ|睡覺:ㄕㄨㄟˋ ㄐㄧㄠˋ|
@@ -985,6 +1023,9 @@ const means=[
  ['<span class="dot">竟然</span>（竟然可以想出秤大象的方法）','意思是「果然」嗎？',false,'「竟然」是想不到；「果然」是跟想的一樣，意思不一樣。'],
  ['<span class="dot">秤</span>（秤一秤船上的石頭）','意思是「測量輕重」嗎？',true,'「秤」就是測量東西有多重。'],
  ['<span class="dot">秤</span>（秤一秤船上的石頭）','意思是「測量長短」嗎？',false,'「秤」是量輕重；量長短要用尺。'],
+ ['<span class="dot">沉穩</span>','意思是「穩重」嗎？',true,'「沉穩」就是穩重，做事不慌不忙。'],
+ ['<span class="dot">沉穩</span>','意思是「慌張」嗎？',false,'「沉穩」是不慌不忙，和「慌張」意思相反。'],
+ ['<span class="dot">步伐</span>','意思是「腳步」嗎？',true,'「步伐」就是腳步，走路的樣子。'],
 ];
 function build4(){
   const A=document.getElementById('u4a');A.innerHTML='';
@@ -1047,6 +1088,19 @@ const LESSON={
       '因為曹沖年紀小小，卻想出了大人都想不到的好方法','「竟然」表示事情出乎意料，讓人覺得很驚訝。'],
     '📘 字詞義及運用（評量題）',
     ['「往下陷落」是下面哪個詞語的意思？',['跌落','底下','下沉','到底'],'下沉','課文「看船身下沉多少」，「下沉」就是往下陷落。','keep'],
+    '✍️ 照樣寫短語・造句（課堂筆記）',
+    ['照樣寫：「大象（高大）的（身子）像（小山）。」哪一句寫得正確？',
+      ['長頸鹿長長的脖子像梯子。','長頸鹿像梯子的脖子長長。','梯子長長的像長頸鹿。','長長的長頸鹿脖子梯子像。'],
+      '長頸鹿長長的脖子像梯子。','照樣子：誰（長頸鹿）＋怎麼樣的（長長的）＋什麼（脖子）＋像＋什麼（梯子）。','keep'],
+    ['照樣寫：「大象有多（重）？」哪一句寫得正確？',
+      ['這座山有多高？','這座有山多高？','多高有這座山？','有多這座山高？'],
+      '這座山有多高？','照樣子：什麼（這座山）＋有多＋怎麼樣（高）＋？','keep'],
+    ['照樣寫：「（秤一秤）（船上）的（石頭）。」哪一句寫得正確？',
+      ['量一量桌上的鉛筆。','量量一桌上鉛筆的。','桌上的量一量鉛筆。','鉛筆的量一量桌上。'],
+      '量一量桌上的鉛筆。','照樣子：做什麼（量一量）＋在哪裡（桌上）＋的＋什麼東西（鉛筆）。','keep'],
+    ['用「沒想到……竟然……」造句，哪一句最合適？',
+      ['沒想到不起眼的空瓶，竟然可以做成花瓶。','沒想到天氣很熱，竟然大家都覺得很熱。','沒想到我早上起床，竟然刷牙洗臉。','沒想到下雨了，竟然地上溼溼的。'],
+      '沒想到不起眼的空瓶，竟然可以做成花瓶。','「沒想到……竟然……」要用在讓人覺得驚訝、意想不到的事。空瓶變花瓶很意外；其他句子都是本來就會這樣的事。','keep'],
     '📝 學習單：根據課文回答',
     ['曹操的大象是怎麼來的？',
       ['買來的','別人送的','他抓到的'],
