@@ -269,6 +269,9 @@ details.rule summary{cursor:pointer;font-size:19px;color:#b9770e;font-weight:700
 .btab th{background:var(--gold-soft)}
 .btab .bc{font-size:28px;color:var(--persimmon)}
 .bch{font-size:1.5em;color:var(--persimmon);font-weight:700}
+.part{border-top:3px dashed var(--line);margin-top:18px;padding-top:6px}
+.part:first-of-type{border-top:none}
+.btab{margin-bottom:8px}
 </style>
 </head>
 <body>
@@ -293,66 +296,94 @@ details.rule summary{cursor:pointer;font-size:19px;color:#b9770e;font-weight:700
 
 <!-- ============ 單元一 ============ -->
 <section id="b6" class="on">
-  <div class="bar"><h2>第六課　小鎮的柿餅節</h2><button class="btn" onclick="buildB(BGROUPS[0])">🔀 重新出題</button></div>
-  <details class="rule"><summary>📖 學一學：生字的部首和筆畫（點這裡打開／收起來）</summary><div class="rbody" id="b6r"></div></details>
-  <h3>✏️ 練一練</h3>
-  <div id="b6q"></div>
-  <div class="done"></div>
-  <div class="score"></div>
+  <div class="bar"><h2>第六課　小鎮的柿餅節</h2></div>
+  <details class="rule"><summary>📖 學一學：部首和容易數錯的筆畫（點這裡打開／收起來）</summary><div class="rbody" id="b6rb"></div></details>
+  <div class="part" id="b6a">
+    <div class="bar"><h3>🔍 第一關：判斷部首</h3><button class="btn" onclick="buildA(BGROUPS[0])">🔀 重新出題</button></div>
+    <div id="b6aq"></div><div class="done"></div><div class="score"></div>
+  </div>
+  <div class="part" id="b6c">
+    <div class="bar"><h3>🔢 第二關：總筆畫（容易數錯的字）</h3><button class="btn" onclick="buildC(BGROUPS[0])">🔀 重新出題</button></div>
+    <div id="b6cq"></div><div class="done"></div><div class="score"></div>
+  </div>
 </section>
 
 <section id="b7">
-  <div class="bar"><h2>第七課　國王的新衣裳</h2><button class="btn" onclick="buildB(BGROUPS[1])">🔀 重新出題</button></div>
-  <details class="rule"><summary>📖 學一學：生字的部首和筆畫（點這裡打開／收起來）</summary><div class="rbody" id="b7r"></div></details>
-  <h3>✏️ 練一練</h3>
-  <div id="b7q"></div>
-  <div class="done"></div>
-  <div class="score"></div>
+  <div class="bar"><h2>第七課　國王的新衣裳</h2></div>
+  <details class="rule"><summary>📖 學一學：部首和容易數錯的筆畫（點這裡打開／收起來）</summary><div class="rbody" id="b7rb"></div></details>
+  <div class="part" id="b7a">
+    <div class="bar"><h3>🔍 第一關：判斷部首</h3><button class="btn" onclick="buildA(BGROUPS[1])">🔀 重新出題</button></div>
+    <div id="b7aq"></div><div class="done"></div><div class="score"></div>
+  </div>
+  <div class="part" id="b7c">
+    <div class="bar"><h3>🔢 第二關：總筆畫（容易數錯的字）</h3><button class="btn" onclick="buildC(BGROUPS[1])">🔀 重新出題</button></div>
+    <div id="b7cq"></div><div class="done"></div><div class="score"></div>
+  </div>
 </section>
 
 <section id="b8">
-  <div class="bar"><h2>第八課　「聰明」的小熊</h2><button class="btn" onclick="buildB(BGROUPS[2])">🔀 重新出題</button></div>
-  <details class="rule"><summary>📖 學一學：生字的部首和筆畫（點這裡打開／收起來）</summary><div class="rbody" id="b8r"></div></details>
-  <h3>✏️ 練一練</h3>
-  <div id="b8q"></div>
-  <div class="done"></div>
-  <div class="score"></div>
+  <div class="bar"><h2>第八課　「聰明」的小熊</h2></div>
+  <details class="rule"><summary>📖 學一學：部首和容易數錯的筆畫（點這裡打開／收起來）</summary><div class="rbody" id="b8rb"></div></details>
+  <div class="part" id="b8a">
+    <div class="bar"><h3>🔍 第一關：判斷部首</h3><button class="btn" onclick="buildA(BGROUPS[2])">🔀 重新出題</button></div>
+    <div id="b8aq"></div><div class="done"></div><div class="score"></div>
+  </div>
+  <div class="part" id="b8c">
+    <div class="bar"><h3>🔢 第二關：總筆畫（容易數錯的字）</h3><button class="btn" onclick="buildC(BGROUPS[2])">🔀 重新出題</button></div>
+    <div id="b8cq"></div><div class="done"></div><div class="score"></div>
+  </div>
 </section>
 
 <section id="b9">
-  <div class="bar"><h2>第九課　大象有多重？</h2><button class="btn" onclick="buildB(BGROUPS[3])">🔀 重新出題</button></div>
-  <details class="rule"><summary>📖 學一學：生字的部首和筆畫（點這裡打開／收起來）</summary><div class="rbody" id="b9r"></div></details>
-  <h3>✏️ 練一練</h3>
-  <div id="b9q"></div>
-  <div class="done"></div>
-  <div class="score"></div>
+  <div class="bar"><h2>第九課　大象有多重？</h2></div>
+  <details class="rule"><summary>📖 學一學：部首和容易數錯的筆畫（點這裡打開／收起來）</summary><div class="rbody" id="b9rb"></div></details>
+  <div class="part" id="b9a">
+    <div class="bar"><h3>🔍 第一關：判斷部首</h3><button class="btn" onclick="buildA(BGROUPS[3])">🔀 重新出題</button></div>
+    <div id="b9aq"></div><div class="done"></div><div class="score"></div>
+  </div>
+  <div class="part" id="b9c">
+    <div class="bar"><h3>🔢 第二關：總筆畫（容易數錯的字）</h3><button class="btn" onclick="buildC(BGROUPS[3])">🔀 重新出題</button></div>
+    <div id="b9cq"></div><div class="done"></div><div class="score"></div>
+  </div>
 </section>
 
 <section id="b10">
-  <div class="bar"><h2>第十課　新年快樂</h2><button class="btn" onclick="buildB(BGROUPS[4])">🔀 重新出題</button></div>
-  <details class="rule"><summary>📖 學一學：生字的部首和筆畫（點這裡打開／收起來）</summary><div class="rbody" id="b10r"></div></details>
-  <h3>✏️ 練一練</h3>
-  <div id="b10q"></div>
-  <div class="done"></div>
-  <div class="score"></div>
+  <div class="bar"><h2>第十課　新年快樂</h2></div>
+  <details class="rule"><summary>📖 學一學：部首和容易數錯的筆畫（點這裡打開／收起來）</summary><div class="rbody" id="b10rb"></div></details>
+  <div class="part" id="b10a">
+    <div class="bar"><h3>🔍 第一關：判斷部首</h3><button class="btn" onclick="buildA(BGROUPS[4])">🔀 重新出題</button></div>
+    <div id="b10aq"></div><div class="done"></div><div class="score"></div>
+  </div>
+  <div class="part" id="b10c">
+    <div class="bar"><h3>🔢 第二關：總筆畫（容易數錯的字）</h3><button class="btn" onclick="buildC(BGROUPS[4])">🔀 重新出題</button></div>
+    <div id="b10cq"></div><div class="done"></div><div class="score"></div>
+  </div>
 </section>
 
 <section id="b11">
-  <div class="bar"><h2>第十一課　遠方來的黑皮</h2><button class="btn" onclick="buildB(BGROUPS[5])">🔀 重新出題</button></div>
-  <details class="rule"><summary>📖 學一學：生字的部首和筆畫（點這裡打開／收起來）</summary><div class="rbody" id="b11r"></div></details>
-  <h3>✏️ 練一練</h3>
-  <div id="b11q"></div>
-  <div class="done"></div>
-  <div class="score"></div>
+  <div class="bar"><h2>第十一課　遠方來的黑皮</h2></div>
+  <details class="rule"><summary>📖 學一學：部首和容易數錯的筆畫（點這裡打開／收起來）</summary><div class="rbody" id="b11rb"></div></details>
+  <div class="part" id="b11a">
+    <div class="bar"><h3>🔍 第一關：判斷部首</h3><button class="btn" onclick="buildA(BGROUPS[5])">🔀 重新出題</button></div>
+    <div id="b11aq"></div><div class="done"></div><div class="score"></div>
+  </div>
+  <div class="part" id="b11c">
+    <div class="bar"><h3>🔢 第二關：總筆畫（容易數錯的字）</h3><button class="btn" onclick="buildC(BGROUPS[5])">🔀 重新出題</button></div>
+    <div id="b11cq"></div><div class="done"></div><div class="score"></div>
+  </div>
 </section>
 
 <section id="b12">
-  <div class="bar"><h2>第十二課　我愛冬天</h2><button class="btn" onclick="buildB(BGROUPS[6])">🔀 重新出題</button></div>
-  <details class="rule"><summary>📖 學一學：生字的部首和筆畫（點這裡打開／收起來）</summary><div class="rbody" id="b12r"></div></details>
-  <h3>✏️ 練一練</h3>
-  <div id="b12q"></div>
-  <div class="done"></div>
-  <div class="score"></div>
+  <div class="bar"><h2>第十二課　我愛冬天</h2></div>
+  <details class="rule"><summary>📖 學一學：部首和容易數錯的筆畫（點這裡打開／收起來）</summary><div class="rbody" id="b12rb"></div></details>
+  <div class="part" id="b12a">
+    <div class="bar"><h3>🔍 第一關：判斷部首</h3><button class="btn" onclick="buildA(BGROUPS[6])">🔀 重新出題</button></div>
+    <div id="b12aq"></div><div class="done"></div><div class="score"></div>
+  </div>
+  <div class="part" id="b12c">
+    <div class="bar"><h3>🔢 第二關：總筆畫（容易數錯的字）</h3><button class="btn" onclick="buildC(BGROUPS[6])">🔀 重新出題</button></div>
+    <div id="b12cq"></div><div class="done"></div><div class="score"></div>
+  </div>
 </section>
 
 <section id="unb">
@@ -1064,7 +1095,7 @@ function build0(){
 }
 
 /* ---------- 獎勵與紀錄 ---------- */
-const UNIT_NAMES={b6:'第六課部首筆畫',b7:'第七課部首筆畫',b8:'第八課部首筆畫',b9:'第九課部首筆畫',b10:'第十課部首筆畫',b11:'第十一課部首筆畫',b12:'第十二課部首筆畫'};
+const UNIT_NAMES={b6a:'第六課部首',b6c:'第六課總筆畫',b7a:'第七課部首',b7c:'第七課總筆畫',b8a:'第八課部首',b8c:'第八課總筆畫',b9a:'第九課部首',b9c:'第九課總筆畫',b10a:'第十課部首',b10c:'第十課總筆畫',b11a:'第十一課部首',b11c:'第十一課總筆畫',b12a:'第十二課部首',b12c:'第十二課總筆畫'};
 const GAME_EVERY=3;        // 每拿到幾座獎盃，送一次遊戲時間
 const GAME_SECONDS=600;    // 一次 10 分鐘
 const LESSON_ID='LB',LESSON_NAME='部首筆畫';
@@ -1435,42 +1466,44 @@ F.lv=Math.min(GAME.flevel||0,FLEVELS.length-1);
 G.lv=Math.min(GAME.level||0,LEVELS.length-1);
 gStartTimer();
 
-const BGROUPS=[{"id": "b6", "L": "L6", "tab": "第六課", "chars": [{"c": "進", "r": "辵（辶）", "rs": 4, "t": 12, "d": ["隹", "土"]}, {"c": "遠", "r": "辵（辶）", "rs": 4, "t": 14, "d": ["土", "口"]}, {"c": "愛", "r": "心", "rs": 4, "t": 13, "d": ["爪", "夂"]}, {"c": "意", "r": "心", "rs": 4, "t": 13, "d": ["音", "立"]}, {"c": "鎮", "r": "金", "rs": 8, "t": 18, "d": ["真", "目"]}, {"c": "餅", "r": "食（飠）", "rs": 9, "t": 15, "d": ["并", "干"]}, {"c": "節", "r": "竹", "rs": 6, "t": 15, "d": ["艮", "卩"]}, {"c": "因", "r": "囗", "rs": 3, "t": 6, "d": ["大", "人"]}, {"c": "此", "r": "止", "rs": 4, "t": 6, "d": ["匕", "人"]}, {"c": "排", "r": "手（扌）", "rs": 3, "t": 11, "d": ["非", "木"]}, {"c": "色", "r": "色", "rs": 6, "t": 6, "d": ["巴", "刀"]}, {"c": "月", "r": "月", "rs": 4, "t": 4, "d": ["肉", "日"]}, {"c": "乾", "r": "乙", "rs": 1, "t": 11, "d": ["十", "日"]}, {"c": "甜", "r": "甘", "rs": 5, "t": 11, "d": ["舌", "口"]}, {"c": "客", "r": "宀", "rs": 3, "t": 9, "d": ["各", "口"]}, {"c": "買", "r": "貝", "rs": 7, "t": 12, "d": ["目", "网（罒）"]}, {"c": "親", "r": "見", "rs": 7, "t": 16, "d": ["立", "木"]}, {"c": "如", "r": "女", "rs": 3, "t": 6, "d": ["口", "人"]}], "extra": [], "title": "小鎮的柿餅節"}, {"id": "b7", "L": "L7", "tab": "第七課", "chars": [{"c": "單", "r": "口", "rs": 3, "t": 12, "d": ["田", "十"]}, {"c": "哪", "r": "口", "rs": 3, "t": 10, "d": ["邑（阝）", "二"]}, {"c": "東", "r": "木", "rs": 4, "t": 8, "d": ["日", "十"]}, {"c": "棒", "r": "木", "rs": 4, "t": 12, "d": ["奉", "手"]}, {"c": "直", "r": "目", "rs": 5, "t": 8, "d": ["十", "一"]}, {"c": "眼", "r": "目", "rs": 5, "t": 11, "d": ["艮", "日"]}, {"c": "衣", "r": "衣", "rs": 6, "t": 6, "d": ["亠", "人"]}, {"c": "思", "r": "心", "rs": 4, "t": 9, "d": ["田", "口"]}, {"c": "胖", "r": "肉（月）", "rs": 4, "t": 9, "d": ["半", "十"]}, {"c": "針", "r": "金", "rs": 8, "t": 10, "d": ["十", "土"]}, {"c": "簡", "r": "竹", "rs": 6, "t": 18, "d": ["門", "日"]}, {"c": "聰", "r": "耳", "rs": 6, "t": 17, "d": ["心", "口"]}, {"c": "明", "r": "日", "rs": 4, "t": 8, "d": ["月", "目"]}, {"c": "臣", "r": "臣", "rs": 6, "t": 6, "d": ["口", "一"]}, {"c": "敢", "r": "攴（攵）", "rs": 4, "t": 12, "d": ["耳", "口"]}, {"c": "西", "r": "襾", "rs": 6, "t": 6, "d": ["口", "一"]}, {"c": "街", "r": "行", "rs": 6, "t": 12, "d": ["土", "彳"]}, {"c": "滿", "r": "水（氵）", "rs": 3, "t": 14, "d": ["艸（艹）", "山"]}], "extra": [], "title": "國王的新衣裳"}, {"id": "b8", "L": "L8", "tab": "第八課", "chars": [{"c": "渴", "r": "水（氵）", "rs": 3, "t": 12, "d": ["日", "口"]}, {"c": "法", "r": "水（氵）", "rs": 3, "t": 8, "d": ["土", "厶"]}, {"c": "喝", "r": "口", "rs": 3, "t": 12, "d": ["日", "勹"]}, {"c": "哈", "r": "口", "rs": 3, "t": 9, "d": ["人", "合"]}, {"c": "森", "r": "木", "rs": 4, "t": 12, "d": ["林", "十"]}, {"c": "林", "r": "木", "rs": 4, "t": 8, "d": ["大", "十"]}, {"c": "烏", "r": "火（灬）", "rs": 4, "t": 10, "d": ["鳥", "白"]}, {"c": "瓶", "r": "瓦", "rs": 5, "t": 11, "d": ["并", "干"]}, {"c": "物", "r": "牛", "rs": 4, "t": 8, "d": ["勿", "刀"]}, {"c": "旅", "r": "方", "rs": 4, "t": 10, "d": ["人", "衣"]}, {"c": "行", "r": "行", "rs": 6, "t": 6, "d": ["彳", "二"]}, {"c": "午", "r": "十", "rs": 2, "t": 4, "d": ["干", "牛"]}, {"c": "裝", "r": "衣", "rs": 6, "t": 13, "d": ["士", "爿"]}, {"c": "許", "r": "言", "rs": 7, "t": 11, "d": ["午", "十"]}, {"c": "石", "r": "石", "rs": 5, "t": 5, "d": ["口", "厂"]}, {"c": "難", "r": "隹", "rs": 8, "t": 19, "d": ["艸（艹）", "口"]}, {"c": "忘", "r": "心", "rs": 4, "t": 7, "d": ["亡", "亠"]}, {"c": "但", "r": "人（亻）", "rs": 2, "t": 7, "d": ["日", "一"]}], "extra": [], "title": "「聰明」的小熊"}, {"id": "b9", "L": "L9", "tab": "第九課", "chars": [{"c": "操", "r": "手（扌）", "rs": 3, "t": 16, "d": ["喿", "木"]}, {"c": "搖", "r": "手（扌）", "rs": 3, "t": 13, "d": ["缶", "爪"]}, {"c": "沖", "r": "水（氵）", "rs": 3, "t": 7, "d": ["中", "口"]}, {"c": "沉", "r": "水（氵）", "rs": 3, "t": 7, "d": ["冖", "儿"]}, {"c": "沿", "r": "水（氵）", "rs": 3, "t": 8, "d": ["口", "几"]}, {"c": "象", "r": "豕", "rs": 7, "t": 12, "d": ["刀", "口"]}, {"c": "粗", "r": "米", "rs": 6, "t": 11, "d": ["且", "一"]}, {"c": "腿", "r": "肉（月）", "rs": 4, "t": 14, "d": ["辵（辶）", "艮"]}, {"c": "柱", "r": "木", "rs": 4, "t": 9, "d": ["主", "王"]}, {"c": "砍", "r": "石", "rs": 5, "t": 9, "d": ["欠", "人"]}, {"c": "幾", "r": "幺", "rs": 3, "t": 12, "d": ["戈", "人"]}, {"c": "部", "r": "邑（阝）", "rs": 3, "t": 11, "d": ["阜（阝）", "立"]}, {"c": "首", "r": "首", "rs": 9, "t": 9, "d": ["自", "目"]}, {"c": "牽", "r": "牛", "rs": 4, "t": 11, "d": ["玄", "冖"]}, {"c": "少", "r": "小", "rs": 3, "t": 4, "d": ["丿", "八"]}, {"c": "然", "r": "火（灬）", "rs": 4, "t": 12, "d": ["犬", "肉（月）"]}, {"c": "紀", "r": "糸", "rs": 6, "t": 9, "d": ["己", "一"]}, {"c": "竟", "r": "立", "rs": 5, "t": 11, "d": ["音", "儿"]}], "extra": [["「陪伴」的「陪」，部首是什麼？", ["阜部", "邑部", "立部", "口部"], "阜部", "「阝」在字的左邊，是「阜部」（和山坡、土堆有關）。陪：部首阜，共11畫。"], ["「部長」的「部」，部首是什麼？", ["邑部", "阜部", "立部", "口部"], "邑部", "「阝」在字的右邊，是「邑部」（和城市、地方有關）。部：部首邑，共11畫。"], ["「阝」寫在字的左邊，是什麼部首？", ["阜部", "邑部", "耳部", "卩部"], "阜部", "口訣：左阜右邑。左邊的「阝」是阜部，例如：陪、院、陽。"], ["「阝」寫在字的右邊，是什麼部首？", ["邑部", "阜部", "耳部", "卩部"], "邑部", "口訣：左阜右邑。右邊的「阝」是邑部，例如：部、都、那。"]], "title": "大象有多重？"}, {"id": "b10", "L": "L10", "tab": "第十課", "chars": [{"c": "冷", "r": "冫", "rs": 2, "t": 7, "d": ["令", "人"]}, {"c": "冬", "r": "冫", "rs": 2, "t": 5, "d": ["夂", "人"]}, {"c": "煙", "r": "火", "rs": 4, "t": 13, "d": ["土", "西"]}, {"c": "火", "r": "火", "rs": 4, "t": 4, "d": ["人", "八"]}, {"c": "雪", "r": "雨", "rs": 8, "t": 11, "d": ["彐", "一"]}, {"c": "梨", "r": "木", "rs": 4, "t": 11, "d": ["禾", "刀"]}, {"c": "夜", "r": "夕", "rs": 3, "t": 8, "d": ["亠", "人（亻）"]}, {"c": "卻", "r": "卩", "rs": 2, "t": 9, "d": ["谷", "口"]}, {"c": "臺", "r": "至", "rs": 6, "t": 14, "d": ["士", "口"]}, {"c": "季", "r": "子", "rs": 3, "t": 8, "d": ["禾", "木"]}, {"c": "相", "r": "目", "rs": 5, "t": 9, "d": ["木", "十"]}, {"c": "反", "r": "又", "rs": 2, "t": 4, "d": ["厂", "人"]}, {"c": "待", "r": "彳", "rs": 3, "t": 9, "d": ["寺", "土"]}, {"c": "雖", "r": "隹", "rs": 8, "t": 17, "d": ["口", "虫"]}, {"c": "春", "r": "日", "rs": 4, "t": 9, "d": ["三", "人"]}, {"c": "貨", "r": "貝", "rs": 7, "t": 11, "d": ["化", "人（亻）"]}, {"c": "期", "r": "月", "rs": 4, "t": 12, "d": ["其", "八"]}, {"c": "飯", "r": "食（飠）", "rs": 9, "t": 13, "d": ["反", "又"]}], "extra": [], "title": "新年快樂"}, {"id": "b11", "L": "L11", "tab": "第十一課", "chars": [{"c": "洋", "r": "水（氵）", "rs": 3, "t": 9, "d": ["羊", "王"]}, {"c": "沙", "r": "水（氵）", "rs": 3, "t": 7, "d": ["少", "小"]}, {"c": "急", "r": "心", "rs": 4, "t": 9, "d": ["刀", "彐"]}, {"c": "念", "r": "心", "rs": 4, "t": 8, "d": ["今", "人"]}, {"c": "皮", "r": "皮", "rs": 5, "t": 5, "d": ["又", "厂"]}, {"c": "具", "r": "八", "rs": 2, "t": 8, "d": ["目", "一"]}, {"c": "飛", "r": "飛", "rs": 9, "t": 9, "d": ["升", "乙"]}, {"c": "者", "r": "老（耂）", "rs": 4, "t": 9, "d": ["日", "土"]}, {"c": "寒", "r": "宀", "rs": 3, "t": 12, "d": ["八", "冫"]}, {"c": "北", "r": "匕", "rs": 2, "t": 5, "d": ["爿", "十"]}, {"c": "嘴", "r": "口", "rs": 3, "t": 16, "d": ["此", "角"]}, {"c": "伸", "r": "人（亻）", "rs": 2, "t": 7, "d": ["申", "田"]}, {"c": "飽", "r": "食（飠）", "rs": 9, "t": 14, "d": ["包", "勹"]}, {"c": "服", "r": "月", "rs": 4, "t": 8, "d": ["又", "卩"]}, {"c": "站", "r": "立", "rs": 5, "t": 10, "d": ["占", "口"]}, {"c": "翅", "r": "羽", "rs": 6, "t": 10, "d": ["支", "十"]}, {"c": "膀", "r": "肉（月）", "rs": 4, "t": 14, "d": ["方", "立"]}, {"c": "充", "r": "儿", "rs": 2, "t": 6, "d": ["亠", "厶"]}], "extra": [], "title": "遠方來的黑皮"}, {"id": "b12", "L": "L12", "tab": "第十二課", "chars": [{"c": "圍", "r": "囗", "rs": 3, "t": 12, "d": ["韋", "口"]}, {"c": "團", "r": "囗", "rs": 3, "t": 14, "d": ["寸", "專"]}, {"c": "聚", "r": "耳", "rs": 6, "t": 14, "d": ["又", "取"]}, {"c": "灰", "r": "火", "rs": 4, "t": 6, "d": ["厂", "一"]}, {"c": "涼", "r": "水（氵）", "rs": 3, "t": 11, "d": ["京", "口"]}, {"c": "牠", "r": "牛", "rs": 4, "t": 7, "d": ["也", "土"]}, {"c": "鼓", "r": "鼓", "rs": 13, "t": 13, "d": ["支", "士"]}, {"c": "絡", "r": "糸", "rs": 6, "t": 12, "d": ["各", "口"]}, {"c": "欣", "r": "欠", "rs": 4, "t": 8, "d": ["斤", "人"]}, {"c": "發", "r": "癶", "rs": 5, "t": 12, "d": ["弓", "殳"]}, {"c": "居", "r": "尸", "rs": 3, "t": 8, "d": ["古", "十"]}, {"c": "冒", "r": "冂", "rs": 2, "t": 9, "d": ["日", "目"]}, {"c": "冰", "r": "冫", "rs": 2, "t": 6, "d": ["水", "人"]}, {"c": "咪", "r": "口", "rs": 3, "t": 9, "d": ["米", "木"]}, {"c": "幸", "r": "干", "rs": 3, "t": 8, "d": ["土", "十"]}, {"c": "愉", "r": "心（忄）", "rs": 3, "t": 12, "d": ["俞", "月"]}, {"c": "鍋", "r": "金", "rs": 8, "t": 17, "d": ["口", "冂"]}, {"c": "妙", "r": "女", "rs": 3, "t": 7, "d": ["少", "小"]}], "extra": [], "title": "我愛冬天"}];
+const BGROUPS=[{"id": "b6", "L": "L6", "tab": "第六課", "chars": [{"c": "進", "r": "辵（辶）", "t": 12, "d": ["隹", "土"]}, {"c": "遠", "r": "辵（辶）", "t": 14, "d": ["土", "口"]}, {"c": "愛", "r": "心", "t": 13, "d": ["爪", "夂"]}, {"c": "意", "r": "心", "t": 13, "d": ["音", "立"]}, {"c": "鎮", "r": "金", "t": 18, "d": ["真", "目"]}, {"c": "餅", "r": "食（飠）", "t": 15, "d": ["并", "干"]}, {"c": "節", "r": "竹", "t": 15, "d": ["艮", "卩"]}, {"c": "因", "r": "囗", "t": 6, "d": ["大", "人"]}, {"c": "此", "r": "止", "t": 6, "d": ["匕", "人"]}, {"c": "排", "r": "手（扌）", "t": 11, "d": ["非", "木"]}, {"c": "色", "r": "色", "t": 6, "d": ["巴", "刀"]}, {"c": "月", "r": "月", "t": 4, "d": ["肉", "日"]}, {"c": "乾", "r": "乙", "t": 11, "d": ["十", "日"]}, {"c": "甜", "r": "甘", "t": 11, "d": ["舌", "口"]}, {"c": "客", "r": "宀", "t": 9, "d": ["各", "口"]}, {"c": "買", "r": "貝", "t": 12, "d": ["目", "网（罒）"]}, {"c": "親", "r": "見", "t": 16, "d": ["立", "木"]}, {"c": "如", "r": "女", "t": 6, "d": ["口", "人"]}], "extra": [], "title": "小鎮的柿餅節", "strokes": [{"c": "進", "t": 12, "tip": "「辶」是 4 畫"}, {"c": "遠", "t": 14, "tip": "「辶」是 4 畫"}, {"c": "節", "t": 15, "tip": "下面右邊的「卩」是 2 畫"}, {"c": "色", "t": 6, "tip": "下面的「巴」，最後的折筆是 1 畫"}, {"c": "乾", "t": 11, "tip": "右邊的「乙」只有 1 畫"}, {"c": "餅", "t": 15, "tip": "左邊「飠」是 9 畫"}, {"c": "此", "t": 6, "tip": "右邊的「匕」是 2 畫"}, {"c": "親", "t": 16, "tip": "右邊「見」是 7 畫"}]}, {"id": "b7", "L": "L7", "tab": "第七課", "chars": [{"c": "單", "r": "口", "t": 12, "d": ["田", "十"]}, {"c": "哪", "r": "口", "t": 10, "d": ["邑（阝）", "二"]}, {"c": "東", "r": "木", "t": 8, "d": ["日", "十"]}, {"c": "棒", "r": "木", "t": 12, "d": ["奉", "手"]}, {"c": "直", "r": "目", "t": 8, "d": ["十", "一"]}, {"c": "眼", "r": "目", "t": 11, "d": ["艮", "日"]}, {"c": "衣", "r": "衣", "t": 6, "d": ["亠", "人"]}, {"c": "思", "r": "心", "t": 9, "d": ["田", "口"]}, {"c": "胖", "r": "肉（月）", "t": 9, "d": ["半", "十"]}, {"c": "針", "r": "金", "t": 10, "d": ["十", "土"]}, {"c": "簡", "r": "竹", "t": 18, "d": ["門", "日"]}, {"c": "聰", "r": "耳", "t": 17, "d": ["心", "口"]}, {"c": "明", "r": "日", "t": 8, "d": ["月", "目"]}, {"c": "臣", "r": "臣", "t": 6, "d": ["口", "一"]}, {"c": "敢", "r": "攴（攵）", "t": 12, "d": ["耳", "口"]}, {"c": "西", "r": "襾", "t": 6, "d": ["口", "一"]}, {"c": "街", "r": "行", "t": 12, "d": ["土", "彳"]}, {"c": "滿", "r": "水（氵）", "t": 14, "d": ["艸（艹）", "山"]}], "extra": [], "title": "國王的新衣裳", "strokes": [{"c": "哪", "t": 10, "tip": "右邊的「阝」是 3 畫"}, {"c": "臣", "t": 6, "tip": "中間的折筆要一筆寫完"}, {"c": "敢", "t": 12, "tip": "右邊「攵」是 4 畫"}, {"c": "西", "t": 6, "tip": "裡面的兩豎別漏掉"}, {"c": "眼", "t": 11, "tip": "右邊「艮」是 6 畫"}, {"c": "街", "t": 12, "tip": "中間是兩個「土」"}, {"c": "聰", "t": 17, "tip": "右上「悤」要數清楚"}]}, {"id": "b8", "L": "L8", "tab": "第八課", "chars": [{"c": "渴", "r": "水（氵）", "t": 12, "d": ["日", "口"]}, {"c": "法", "r": "水（氵）", "t": 8, "d": ["土", "厶"]}, {"c": "喝", "r": "口", "t": 12, "d": ["日", "勹"]}, {"c": "哈", "r": "口", "t": 9, "d": ["人", "合"]}, {"c": "森", "r": "木", "t": 12, "d": ["林", "十"]}, {"c": "林", "r": "木", "t": 8, "d": ["大", "十"]}, {"c": "烏", "r": "火（灬）", "t": 10, "d": ["鳥", "白"]}, {"c": "瓶", "r": "瓦", "t": 11, "d": ["并", "干"]}, {"c": "物", "r": "牛", "t": 8, "d": ["勿", "刀"]}, {"c": "旅", "r": "方", "t": 10, "d": ["人", "衣"]}, {"c": "行", "r": "行", "t": 6, "d": ["彳", "二"]}, {"c": "午", "r": "十", "t": 4, "d": ["干", "牛"]}, {"c": "裝", "r": "衣", "t": 13, "d": ["士", "爿"]}, {"c": "許", "r": "言", "t": 11, "d": ["午", "十"]}, {"c": "石", "r": "石", "t": 5, "d": ["口", "厂"]}, {"c": "難", "r": "隹", "t": 19, "d": ["艸（艹）", "口"]}, {"c": "忘", "r": "心", "t": 7, "d": ["亡", "亠"]}, {"c": "但", "r": "人（亻）", "t": 7, "d": ["日", "一"]}], "extra": [], "title": "「聰明」的小熊", "strokes": [{"c": "瓶", "t": 11, "tip": "右邊「瓦」是 5 畫"}, {"c": "烏", "t": 10, "tip": "下面四點「灬」是 4 畫"}, {"c": "物", "t": 8, "tip": "右邊「勿」是 4 畫"}, {"c": "旅", "t": 10, "tip": "右下要數清楚"}, {"c": "忘", "t": 7, "tip": "上面「亡」是 3 畫"}, {"c": "裝", "t": 13, "tip": "左上「爿」是 4 畫"}, {"c": "渴", "t": 12, "tip": "右下「匃」要數清楚"}, {"c": "難", "t": 19, "tip": "右邊「隹」是 8 畫"}]}, {"id": "b9", "L": "L9", "tab": "第九課", "chars": [{"c": "操", "r": "手（扌）", "t": 16, "d": ["喿", "木"]}, {"c": "搖", "r": "手（扌）", "t": 13, "d": ["缶", "爪"]}, {"c": "沖", "r": "水（氵）", "t": 7, "d": ["中", "口"]}, {"c": "沉", "r": "水（氵）", "t": 7, "d": ["冖", "儿"]}, {"c": "沿", "r": "水（氵）", "t": 8, "d": ["口", "几"]}, {"c": "象", "r": "豕", "t": 12, "d": ["刀", "口"]}, {"c": "粗", "r": "米", "t": 11, "d": ["且", "一"]}, {"c": "腿", "r": "肉（月）", "t": 14, "d": ["辵（辶）", "艮"]}, {"c": "柱", "r": "木", "t": 9, "d": ["主", "王"]}, {"c": "砍", "r": "石", "t": 9, "d": ["欠", "人"]}, {"c": "幾", "r": "幺", "t": 12, "d": ["戈", "人"]}, {"c": "部", "r": "邑（阝）", "t": 11, "d": ["阜（阝）", "立"]}, {"c": "首", "r": "首", "t": 9, "d": ["自", "目"]}, {"c": "牽", "r": "牛", "t": 11, "d": ["玄", "冖"]}, {"c": "少", "r": "小", "t": 4, "d": ["丿", "八"]}, {"c": "然", "r": "火（灬）", "t": 12, "d": ["犬", "肉（月）"]}, {"c": "紀", "r": "糸", "t": 9, "d": ["己", "一"]}, {"c": "竟", "r": "立", "t": 11, "d": ["音", "儿"]}], "extra": [["「陪伴」的「陪」，部首是什麼？", ["阜部", "邑部", "立部", "口部"], "阜部", "「阝」在字的左邊，是「阜部」（和山坡、土堆有關）。陪：部首阜，共11畫。"], ["「部長」的「部」，部首是什麼？", ["邑部", "阜部", "立部", "口部"], "邑部", "「阝」在字的右邊，是「邑部」（和城市、地方有關）。部：部首邑，共11畫。"], ["「阝」寫在字的左邊，是什麼部首？", ["阜部", "邑部", "耳部", "卩部"], "阜部", "口訣：左阜右邑。左邊的「阝」是阜部，例如：陪、院、陽。"], ["「阝」寫在字的右邊，是什麼部首？", ["邑部", "阜部", "耳部", "卩部"], "邑部", "口訣：左阜右邑。右邊的「阝」是邑部，例如：部、都、那。"]], "title": "大象有多重？", "strokes": [{"c": "搖", "t": 13, "tip": "右邊要數清楚，左邊「扌」3 畫"}, {"c": "沿", "t": 8, "tip": "右上「几」是 2 畫"}, {"c": "象", "t": 12, "tip": "下面要數清楚"}, {"c": "腿", "t": 14, "tip": "「辶」是 4 畫"}, {"c": "幾", "t": 12, "tip": "中間兩個「幺」"}, {"c": "部", "t": 11, "tip": "右邊的「阝」是 3 畫"}, {"c": "牽", "t": 11, "tip": "中間的「冖」是 2 畫"}, {"c": "紀", "t": 9, "tip": "右邊「己」是 3 畫"}, {"c": "竟", "t": 11, "tip": "下面「儿」是 2 畫"}]}, {"id": "b10", "L": "L10", "tab": "第十課", "chars": [{"c": "冷", "r": "冫", "t": 7, "d": ["令", "人"]}, {"c": "冬", "r": "冫", "t": 5, "d": ["夂", "人"]}, {"c": "煙", "r": "火", "t": 13, "d": ["土", "西"]}, {"c": "火", "r": "火", "t": 4, "d": ["人", "八"]}, {"c": "雪", "r": "雨", "t": 11, "d": ["彐", "一"]}, {"c": "梨", "r": "木", "t": 11, "d": ["禾", "刀"]}, {"c": "夜", "r": "夕", "t": 8, "d": ["亠", "人（亻）"]}, {"c": "卻", "r": "卩", "t": 9, "d": ["谷", "口"]}, {"c": "臺", "r": "至", "t": 14, "d": ["士", "口"]}, {"c": "季", "r": "子", "t": 8, "d": ["禾", "木"]}, {"c": "相", "r": "目", "t": 9, "d": ["木", "十"]}, {"c": "反", "r": "又", "t": 4, "d": ["厂", "人"]}, {"c": "待", "r": "彳", "t": 9, "d": ["寺", "土"]}, {"c": "雖", "r": "隹", "t": 17, "d": ["口", "虫"]}, {"c": "春", "r": "日", "t": 9, "d": ["三", "人"]}, {"c": "貨", "r": "貝", "t": 11, "d": ["化", "人（亻）"]}, {"c": "期", "r": "月", "t": 12, "d": ["其", "八"]}, {"c": "飯", "r": "食（飠）", "t": 13, "d": ["反", "又"]}], "extra": [], "title": "新年快樂", "strokes": [{"c": "卻", "t": 9, "tip": "右邊的「卩」是 2 畫"}, {"c": "雪", "t": 11, "tip": "下面「彐」是 3 畫"}, {"c": "臺", "t": 14, "tip": "要數清楚"}, {"c": "季", "t": 8, "tip": "下面「子」是 3 畫"}, {"c": "雖", "t": 17, "tip": "右邊「隹」是 8 畫"}, {"c": "飯", "t": 13, "tip": "左邊「飠」是 9 畫"}, {"c": "冬", "t": 5, "tip": "下面兩點"}, {"c": "反", "t": 4, "tip": "只有 4 畫"}]}, {"id": "b11", "L": "L11", "tab": "第十一課", "chars": [{"c": "洋", "r": "水（氵）", "t": 9, "d": ["羊", "王"]}, {"c": "沙", "r": "水（氵）", "t": 7, "d": ["少", "小"]}, {"c": "急", "r": "心", "t": 9, "d": ["刀", "彐"]}, {"c": "念", "r": "心", "t": 8, "d": ["今", "人"]}, {"c": "皮", "r": "皮", "t": 5, "d": ["又", "厂"]}, {"c": "具", "r": "八", "t": 8, "d": ["目", "一"]}, {"c": "飛", "r": "飛", "t": 9, "d": ["升", "乙"]}, {"c": "者", "r": "老（耂）", "t": 9, "d": ["日", "土"]}, {"c": "寒", "r": "宀", "t": 12, "d": ["八", "冫"]}, {"c": "北", "r": "匕", "t": 5, "d": ["爿", "十"]}, {"c": "嘴", "r": "口", "t": 16, "d": ["此", "角"]}, {"c": "伸", "r": "人（亻）", "t": 7, "d": ["申", "田"]}, {"c": "飽", "r": "食（飠）", "t": 14, "d": ["包", "勹"]}, {"c": "服", "r": "月", "t": 8, "d": ["又", "卩"]}, {"c": "站", "r": "立", "t": 10, "d": ["占", "口"]}, {"c": "翅", "r": "羽", "t": 10, "d": ["支", "十"]}, {"c": "膀", "r": "肉（月）", "t": 14, "d": ["方", "立"]}, {"c": "充", "r": "儿", "t": 6, "d": ["亠", "厶"]}], "extra": [], "title": "遠方來的黑皮", "strokes": [{"c": "皮", "t": 5, "tip": "轉彎的折筆一筆寫完"}, {"c": "飛", "t": 9, "tip": "折筆要數清楚"}, {"c": "北", "t": 5, "tip": "左邊是 3 畫"}, {"c": "飽", "t": 14, "tip": "右邊「包」是 5 畫"}, {"c": "服", "t": 8, "tip": "右邊要數清楚"}, {"c": "翅", "t": 10, "tip": "左邊「支」是 4 畫"}, {"c": "具", "t": 8, "tip": "下面兩點"}, {"c": "充", "t": 6, "tip": "上面「亠」是 2 畫"}]}, {"id": "b12", "L": "L12", "tab": "第十二課", "chars": [{"c": "圍", "r": "囗", "t": 12, "d": ["韋", "口"]}, {"c": "團", "r": "囗", "t": 14, "d": ["寸", "專"]}, {"c": "聚", "r": "耳", "t": 14, "d": ["又", "取"]}, {"c": "灰", "r": "火", "t": 6, "d": ["厂", "一"]}, {"c": "涼", "r": "水（氵）", "t": 11, "d": ["京", "口"]}, {"c": "牠", "r": "牛", "t": 7, "d": ["也", "土"]}, {"c": "鼓", "r": "鼓", "t": 13, "d": ["支", "士"]}, {"c": "絡", "r": "糸", "t": 12, "d": ["各", "口"]}, {"c": "欣", "r": "欠", "t": 8, "d": ["斤", "人"]}, {"c": "發", "r": "癶", "t": 12, "d": ["弓", "殳"]}, {"c": "居", "r": "尸", "t": 8, "d": ["古", "十"]}, {"c": "冒", "r": "冂", "t": 9, "d": ["日", "目"]}, {"c": "冰", "r": "冫", "t": 6, "d": ["水", "人"]}, {"c": "咪", "r": "口", "t": 9, "d": ["米", "木"]}, {"c": "幸", "r": "干", "t": 8, "d": ["土", "十"]}, {"c": "愉", "r": "心（忄）", "t": 12, "d": ["俞", "月"]}, {"c": "鍋", "r": "金", "t": 17, "d": ["口", "冂"]}, {"c": "妙", "r": "女", "t": 7, "d": ["少", "小"]}], "extra": [], "title": "我愛冬天", "strokes": [{"c": "鼓", "t": 13, "tip": "右邊「支」是 4 畫"}, {"c": "發", "t": 12, "tip": "上面「癶」是 5 畫"}, {"c": "牠", "t": 7, "tip": "右邊「也」是 3 畫"}, {"c": "冒", "t": 9, "tip": "上面「冃」是 4 畫"}, {"c": "鍋", "t": 17, "tip": "右邊「咼」是 9 畫"}, {"c": "團", "t": 14, "tip": "外面「囗」是 3 畫"}, {"c": "冰", "t": 6, "tip": "左邊「冫」是 2 畫"}, {"c": "居", "t": 8, "tip": "「尸」是 3 畫"}]}];
 
 const RAD_ALL=['口','木','水（氵）','心','手（扌）','人（亻）','土','日','月','目','火','金','言','女','宀','艸（艹）','竹','糸','貝','辵（辶）','阜（阝）','邑（阝）','囗','十','大','雨','衣','食（飠）'];
-const TIPS=`<div class="rtip">💡 <b>部首筆畫</b>：數部首「寫在這個字裡的樣子」有幾畫。例如：「滿」的部首是水部，寫成「<span class="k">氵</span>」是 3 畫；「進」的部首是辵部，寫成「<span class="k">辶</span>」是 4 畫。<br>
-💡 <b>左阜右邑</b>：「阝」在左邊是<span class="k">阜部</span>（陪、院），在右邊是<span class="k">邑部</span>（部、都、哪的那）。<br>
-💡 <b>寫成別的樣子的部首</b>：氵＝水、扌＝手、忄＝心、亻＝人、灬＝火、辶＝辵、⺮＝竹、飠＝食、攵＝攴、月（胖）＝肉。</div>`;
-function numOpts(a){const c=[a-2,a-1,a+1,a+2,a+3].filter(x=>x>0&&x!==a);return shuffle([a,...shuffle(c).slice(0,3)]).map(x=>x+' 畫');}
-function buildB(G){
+const TIPS=`<div class="rtip">💡 <b>左阜右邑</b>：「阝」在左邊是<span class="k">阜部</span>（陪、院），在右邊是<span class="k">邑部</span>（部、都、哪）。<br>
+💡 <b>寫成別的樣子的部首</b>：氵＝水、扌＝手、忄＝心、亻＝人、灬＝火、辶＝辵、⺮＝竹、飠＝食、攵＝攴、耂＝老、月（胖、腿、膀）＝肉。<br>
+💡 <b>數筆畫</b>：轉彎的筆（ㄅ、ㄋ、乙）是一筆寫完，只算 1 畫；「辶」4 畫、「阝」3 畫。</div>`;
+function numOpts(a){const c=[a-2,a-1,a+1,a+2].filter(x=>x>0&&x!==a);return shuffle([a,...shuffle(c).slice(0,3)]).map(x=>x+' 畫');}
+function buildRule(G){
+  const R=document.getElementById(G.id+'rb');
+  R.innerHTML='<table class="btab"><tr><th>生字</th><th>部首</th><th>生字</th><th>部首</th></tr>'+
+    Array.from({length:Math.ceil(G.chars.length/2)},(_,k)=>{const a=G.chars[2*k],b=G.chars[2*k+1];
+      return `<tr><td class="bc">${a.c}</td><td>${a.r}</td>`+(b?`<td class="bc">${b.c}</td><td>${b.r}</td>`:'<td></td><td></td>')+'</tr>';}).join('')+'</table>'+
+    '<table class="btab"><tr><th>容易數錯的字</th><th>總筆畫</th><th>小提醒</th></tr>'+
+    G.strokes.map(c=>`<tr><td class="bc">${c.c}</td><td>${c.t} 畫</td><td style="text-align:left">${c.tip}</td></tr>`).join('')+'</table>'+TIPS;
+}
+function buildA(G){
   closeKp();closeCp();
-  const sec=document.getElementById(G.id),Q=document.getElementById(G.id+'q'),R=document.getElementById(G.id+'r');Q.innerHTML='';
-  if(!G.chars.length&&!G.extra.length){R.innerHTML='';
-    Q.innerHTML=`<div class="lockbox" style="border-color:var(--line)"><div style="font-size:56px">📋</div><div class="m-title">這一課的生字表還沒放上來</div><div class="m-sub">請把課本這一課的生字表拍照給我，就會放上來練習！</div></div>`;
-    sec.querySelectorAll('.done,.score').forEach(x=>x.innerHTML='');return;}
-  let tb='';
-  if(G.chars.length){
-    tb='<table class="btab"><tr><th>生字</th><th>部首</th><th>部首筆畫</th><th>總筆畫</th></tr>'+
-      G.chars.map(c=>`<tr><td class="bc">${c.c}</td><td>${c.r}</td><td>${c.rs?c.rs+' 畫':'—'}</td><td>${c.t} 畫</td></tr>`).join('')+'</table>';
-  } else tb='<div class="rnote">📋 這一課的生字表還沒放上來，先練老師補充的部首重點！</div>';
-  R.innerHTML=tb+TIPS;
-  const total=G.extra.length+G.chars.reduce((n,c)=>n+2+(c.rs?1:0),0);
-  const done=scorer(sec,total,()=>buildB(G));let i=1;
+  const sec=document.getElementById(G.id+'a'),Q=document.getElementById(G.id+'aq');Q.innerHTML='';
+  const total=G.extra.length+G.chars.length;
+  const done=scorer(sec,total,()=>buildA(G));let i=1;
   if(G.extra.length){const h=document.createElement('h4');h.className='qhead';h.textContent='📌 老師補充：部首重點';Q.appendChild(h);
-    G.extra.forEach(([st,o,a,ex])=>makeQ(Q,i++,st,shuffle(o.slice()),a,ex,done));}
-  if(!G.chars.length)return;
+    G.extra.forEach(([st,o,a,ex])=>makeQ(Q,i++,st,shuffle(o.slice()),a,ex,done));
+    const h2=document.createElement('h4');h2.className='qhead';h2.textContent='🔍 生字的部首';Q.appendChild(h2);}
   const lessonRads=[...new Set(G.chars.map(c=>c.r))];
-  const mk=(h,list)=>{const e=document.createElement('h4');e.className='qhead';e.textContent=h;Q.appendChild(e);shuffle(list).forEach(f=>f());};
-  mk('🔍 判斷部首',G.chars.map(c=>()=>{
+  shuffle(G.chars.slice()).forEach(c=>{
     let o=[c.r,...c.d.filter(x=>x!==c.r)];
     const pool=shuffle(lessonRads.concat(RAD_ALL).filter(x=>!o.includes(x)));
     while(o.length<4)o.push(pool.shift());
-    makeQ(Q,i++,`「<span class="bch">${c.c}</span>」的部首是什麼？`,shuffle(o.slice(0,4)),c.r,`「${c.c}」的部首是「${c.r}」。`,done);}));
-  mk('✋ 部首筆畫數',G.chars.filter(c=>c.rs).map(c=>()=>
-    makeQ(Q,i++,`「<span class="bch">${c.c}</span>」的部首是「${c.r}」，部首寫在這個字裡有幾畫？`,numOpts(c.rs),c.rs+' 畫',`「${c.c}」的部首「${c.r}」，寫在字裡是 ${c.rs} 畫。`,done)));
-  mk('🔢 總筆畫',G.chars.map(c=>()=>
-    makeQ(Q,i++,`「<span class="bch">${c.c}</span>」總共有幾畫？`,numOpts(c.t),c.t+' 畫',`「${c.c}」共 ${c.t} 畫（部首${c.r}${c.rs?' '+c.rs+' 畫':''}）。`,done)));
+    makeQ(Q,i++,`「<span class="bch">${c.c}</span>」的部首是什麼？`,shuffle(o.slice(0,4)),c.r,`「${c.c}」的部首是「${c.r}」。`,done);});
 }
+function buildC(G){
+  closeKp();closeCp();
+  const sec=document.getElementById(G.id+'c'),Q=document.getElementById(G.id+'cq');Q.innerHTML='';
+  const done=scorer(sec,G.strokes.length,()=>buildC(G));let i=1;
+  shuffle(G.strokes.slice()).forEach(c=>
+    makeQ(Q,i++,`「<span class="bch">${c.c}</span>」總共有幾畫？`,numOpts(c.t),c.t+' 畫',`「${c.c}」共 ${c.t} 畫。💡 ${c.tip}`,done));
+}
+function buildB(G){buildRule(G);buildA(G);buildC(G);}
 BGROUPS.forEach(buildB);
 updNbTab();
 welcomeBack();
