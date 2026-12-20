@@ -127,6 +127,8 @@ body.kpon .score{display:none}
 .text .stanza{margin:0 0 1.2em}
 .tb{font:inherit;font-size:24px;min-width:1.6em;height:1.5em;line-height:1.2;padding:0 4px;margin:0 2px;vertical-align:middle;border:2.5px dashed var(--persimmon);border-radius:8px;background:var(--persimmon-soft);color:var(--ink);cursor:pointer;text-indent:0}
 .tb.de{border-color:var(--sky);background:var(--sky-soft)}
+.tb.el{position:relative;width:3.4em;min-width:3.4em;box-sizing:border-box;padding:0 0 0 .35em;letter-spacing:.7em;text-align:left}
+.tb.el::after{content:'';position:absolute;top:12%;bottom:12%;left:50%;border-left:2px dashed currentColor;opacity:.45}
 .tb.filled{border-style:solid;background:var(--gold-soft);border-color:var(--gold);font-weight:700}
 .tb.active{outline:4px solid var(--sky);outline-offset:1px}
 .tb.tok{border:2.5px solid var(--leaf);background:var(--leaf-soft);color:var(--leaf)}
@@ -963,14 +965,14 @@ function build4(){
 // {的}{得} = 的/得 空格；[、] = 標點空格（括號內是正確答案）
 const LESSON={
   title:'十、新年快樂',
-  genre:'書信',
+  genre:'應用文（書信）',
   names:['靜如','真真'], // 人名加專名號
   paras:[
     '<親愛{的}靜如[：]',
     '你好嗎[？]',
     '再過十幾天，就是新{的}一年了。我想起去年爸爸帶我們到港口跨年，這是來到雪梨後{的}第一個新年。明明是跨年夜[，]卻不是冷冷{的}冬天，因為這裡跟臺灣{的}季節正好相反。第一次不用穿著大衣、吹著冷風跨年，真新奇[！]',
     '那晚，我們跟著遊客慢慢前進，找到一個看煙火{的}好地點[，]一邊吃著點心[，]一邊靜靜{的}等待。午夜十二點一到，七彩{的}煙火就跟著音樂朵朵綻放，點亮了夜空和河面，為新{的}一年帶來新{的}希望。我還拍了幾張美麗{的}相片，要和你分享呢[！]',
-    '雪梨跨年{的}煙火雖然美麗[，]但是我最喜歡{的}還是臺灣{的}春節。媽媽說我們到時會早點兒回去，和大家一起大掃除[、]買年貨……。我好期待全家人一起吃年夜飯{的}美好時光[！]',
+    '雪梨跨年{的}煙火雖然美麗[，]但是我最喜歡{的}還是臺灣{的}春節。媽媽說我們到時會早點兒回去，和大家一起大掃除[、]買年貨[……]。我好期待全家人一起吃年夜飯{的}美好時光[！]',
     '祝',
     '<新年快樂',
     '>真真上',
@@ -978,7 +980,7 @@ const LESSON={
   ],
   questions:[
     '✉️ 認識書信',
-    ['這一課是什麼文體？',['記敘文','新詩','說明文','書信'],'書信','課文開頭有「親愛的靜如」，最後有「祝 新年快樂」和「真真上」，是一封信。','keep'],
+    ['這一課是什麼文體？',['記敘文','新詩','說明文','應用文（書信）'],'應用文（書信）','課文開頭有「親愛的靜如」，最後有「祝 新年快樂」和「真真上」，是一封信。書信是生活中會用到的文章，屬於「應用文」。','keep'],
     ['這封信是誰寫給誰的？',['真真寫給靜如','靜如寫給真真','媽媽寫給真真','真真寫給爸爸'],'真真寫給靜如','開頭「親愛的靜如」是收信的人，最後「真真上」是寫信的人。','keep'],
     ['「親愛的靜如：」是書信的哪一個部分？',['稱謂（稱呼收信的人）','問候語','祝福語','署名'],'稱謂（稱呼收信的人）','信的開頭先稱呼收信的人，叫做「稱謂」，後面要加冒號「：」。','keep'],
     ['「你好嗎？」是書信的哪一個部分？',['稱謂','問候語','祝福語','署名'],'問候語','寫信先問候對方，叫做「問候語」。','keep'],
@@ -988,6 +990,16 @@ const LESSON={
     ['這封信主要想告訴靜如什麼？',
       ['分享在雪梨跨年看煙火的經過，也說最期待回臺灣過春節','告訴靜如雪梨的冬天很冷','請靜如寄相片給她','說她不想回臺灣了'],
       '分享在雪梨跨年看煙火的經過，也說最期待回臺灣過春節','前面說雪梨跨年看煙火，最後說最喜歡臺灣的春節。'],
+    '📝 課堂筆記：根據課文回答',
+    ['主角在雪梨參與的跨年活動，哪一項和臺灣不一樣？',
+      ['有跨年煙火秀','拍照片留作紀念','不用穿著大衣','許下新年新希望'],
+      '不用穿著大衣','雪梨跟臺灣的季節正好相反，跨年時是夏天，所以「第一次不用穿著大衣、吹著冷風跨年」。','keep'],
+    ['主角一家人在哪個地點跨年？',
+      ['住家頂樓','雪梨的港口','雪梨的山上'],
+      '雪梨的港口','課文：「爸爸帶我們到港口跨年。」','keep'],
+    ['主角為什麼期待臺灣的春節？',
+      ['可以拿紅包','可以看到美麗的煙火','可以跟家人團聚'],
+      '可以跟家人團聚','課文：「我好期待全家人一起吃年夜飯的美好時光！」美麗的煙火是在雪梨看到的。','keep'],
     '🔗 想一想「為什麼」（因果關係）',
     ['為什麼雪梨的跨年夜「不是冷冷的冬天」？',
       ['因為雪梨跟臺灣的季節正好相反','因為雪梨每天都下雪','因為那天有很多煙火','因為大家都穿大衣'],
@@ -1029,6 +1041,10 @@ const LESSON={
     ['「點亮了夜空和河面」，是什麼點亮的？',
       ['煙火','路燈','月亮','太陽'],
       '煙火','煙火又亮又美，把黑黑的夜空和河面照亮了。'],
+    '✏️ 標點符號：刪節號',
+    ['「和大家一起大掃除、買年貨……。」句子裡的「……」是什麼標點符號？',['刪節號','破折號','頓號','引號'],'刪節號','「……」叫做刪節號，表示後面還有很多事沒有全部寫出來。','keep'],
+    ['刪節號「……」要怎麼寫？',['占兩格，每一格三個點','占一格，寫三個點','占兩格，每一格一條線','占一格，寫六個點'],'占兩格，每一格三個點','刪節號要占兩格，每一格寫三個點，一共六個點。','keep'],
+    ['「和大家一起大掃除、買年貨……。」用刪節號是什麼意思？',['要做的事還有很多，沒有全部寫出來','說話的人很生氣','句子已經全部說完了','要說的話換一個話題'],'要做的事還有很多，沒有全部寫出來','過年前要做的事很多，大掃除、買年貨之外還有很多，所以用刪節號省略。','keep'],
     '🔄 句型練習',
     ['「明明是跨年夜，（　）不是冷冷的冬天」，括號裡要填什麼？',
       ['卻','所以','而且','因為'],
@@ -1052,7 +1068,7 @@ const LESSON={
   ],
   poem:null,
 };
-const DE_OPTS=['的','得'],PUNCT_OPTS=['，','。','、','；','：','？','！','「','」','『','』','——'];
+const DE_OPTS=['的','得'],PUNCT_OPTS=['，','。','、','；','：','？','！','「','」','『','』','——','……'];
 let cpTarget=null;
 function openCp(btn,opts,title,onPick){
   cpTarget=btn;document.querySelectorAll('.tb.active,.blank.active').forEach(x=>x.classList.remove('active'));btn.classList.add('active');
@@ -1089,7 +1105,7 @@ function build0(){
   L.paras.forEach(p=>{
     const para=document.createElement(L.genre==='新詩'?'div':'p');para.className=L.genre==='新詩'?'stanza':'para';
     if(p[0]==='<'){para.classList.add('noind');p=p.slice(1);} else if(p[0]==='>'){para.classList.add('right');p=p.slice(1);}
-    let html=p.replace(/\{(.)\}|\[([^\]]+)\]/g,(m,de,pu)=>`<button class="tb ${de?'de':'pu'}" data-a="${de||pu}">　</button>`).replace(/\n/g,'<br>');
+    let html=p.replace(/\{(.)\}|\[([^\]]+)\]/g,(m,de,pu)=>`<button class="tb ${de?'de':'pu'}${pu==='……'?' el':''}" data-a="${de||pu}">　</button>`).replace(/\n/g,'<br>');
     para.innerHTML=html;T.appendChild(para);
   });
   T.querySelectorAll('.tb').forEach((b,bi)=>{
