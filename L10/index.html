@@ -263,6 +263,15 @@ body.kpon .score{display:none}
 .swap .zc.zs .zy{font-size:10px}
 .q .stem{line-height:2}
 .map.hidemap{display:none}
+.map.evmap{display:block}
+.evleg{background:var(--gold-soft);border-radius:12px;padding:8px 12px;font-size:18px;line-height:1.8;margin:0 0 10px}
+.evbox{position:relative;margin:0 auto}
+.evbox img{width:100%;display:block}
+.evbox .blank{position:absolute!important;transform:translate(-50%,-50%);min-width:0;width:2.2em;height:2.2em;line-height:1.9em;padding:0;margin:0;font-size:22px;font-weight:700}
+.evtip{font-size:17px;color:var(--muted);margin:10px 0 0;line-height:1.7}
+.pickbar{font-size:18px;margin:0 0 10px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.mappick.on{background:var(--persimmon);color:#fff}
+.map.hidemap{display:none}
 </style>
 </head>
 <body>
@@ -273,7 +282,7 @@ body.kpon .score{display:none}
 </header>
 <nav id="tabs">
   <button data-t="u0" class="on">📖 課文</button>
-  <button data-t="u1">① 課文心智圖</button>
+  <button data-t="u1">① 📮 信封・心智圖</button>
   <button data-t="u2">② 形近字・多音字</button>
   <button data-t="u3">③ 成語</button>
   <button data-t="u4">④ 詞語替換</button>
@@ -300,14 +309,23 @@ body.kpon .score{display:none}
 </section>
 
 <section id="u1">
-  <div class="bar"><h2>課文心智圖</h2></div>
-  <div class="lockbox" style="border-color:var(--line)">
-    <div style="font-size:64px">🗺️</div>
-    <div class="m-title">心智圖還在準備中</div>
-    <div class="m-sub">老師上完這一課的課文整理之後，<br>就會放上來讓大家練習！</div>
-    <div class="m-sub small">現在可以先去「📖 課文」和其他單元闖關喔！</div>
+  <div class="bar">
+    <h2>📮 信封怎麼寫（段考會考）</h2>
+    <div class="modes">
+      <button class="btn mode on" data-m="p" onclick="setMapMode('p')">📝 自我練習</button>
+      <button class="btn mode" data-m="c" onclick="setMapMode('c')">🚩 闖關挑戰</button>
+    </div>
   </div>
-  <span id="mapProg" hidden></span>
+  <div class="pmode">
+    <p class="bar tip" style="margin-top:-8px"><span>先想想看答案，再點 <b style="color:var(--persimmon)">？</b> 框框檢查。</span>　<span class="prog" id="mapProg"></span>
+      <span><button class="btn" onclick="mapAll(false)">全部遮住</button> <button class="btn" onclick="mapAll(true)">全部打開</button></span></p>
+  </div>
+  <div class="cmode"><p class="tip" style="color:var(--muted);font-size:17px;margin-top:-6px">闖關挑戰：點 <b style="color:var(--persimmon)">？</b> 框框，從下面選出正確的詞，全部填完按繳交！</p></div>
+
+  <div class="pickbar">選一個：<button class="btn mappick on" data-k="ev" onclick="pickMap('ev')">📮 直式信封</button><button class="btn mappick" data-k="eh" onclick="pickMap('eh')">📮 橫式信封</button></div>
+  <div class="map evmap" data-k="ev"><div class="evleg"><b>寫代號：</b>① 寄信人姓名　② 收信人姓名　③ 寄信人地址　④ 收信人地址　⑤ 寄信人郵遞區號　⑥ 收信人郵遞區號</div><div class="evbox" style="max-width:420px"><img src="envelope_v.png" alt="直式信封"><span class="blank evb" data-o="①|②|③|④|⑤|⑥" data-stem="信封：直式信封右上方的「231-037」是什麼？（① 寄信人姓名 ② 收信人姓名 ③ 寄信人地址 ④ 收信人地址 ⑤ 寄信人郵遞區號 ⑥ 收信人郵遞區號）" style="left:93.1%;top:10.0%">⑥</span><span class="blank evb" data-o="①|②|③|④|⑤|⑥" data-stem="信封：直式信封中間的「李大明先生啟」是什麼？（① 寄信人姓名 ② 收信人姓名 ③ 寄信人地址 ④ 收信人地址 ⑤ 寄信人郵遞區號 ⑥ 收信人郵遞區號）" style="left:8.0%;top:24.0%">②</span><span class="blank evb" data-o="①|②|③|④|⑤|⑥" data-stem="信封：直式信封右邊的「新北市新店區中興路2段218巷11號」是什麼？（① 寄信人姓名 ② 收信人姓名 ③ 寄信人地址 ④ 收信人地址 ⑤ 寄信人郵遞區號 ⑥ 收信人郵遞區號）" style="left:93.1%;top:26.0%">④</span><span class="blank evb" data-o="①|②|③|④|⑤|⑥" data-stem="信封：直式信封左邊的「臺中市大雅區中山北路1號」是什麼？（① 寄信人姓名 ② 收信人姓名 ③ 寄信人地址 ④ 收信人地址 ⑤ 寄信人郵遞區號 ⑥ 收信人郵遞區號）" style="left:8.0%;top:46.3%">③</span><span class="blank evb" data-o="①|②|③|④|⑤|⑥" data-stem="信封：直式信封左下的「黃緘」是什麼？（① 寄信人姓名 ② 收信人姓名 ③ 寄信人地址 ④ 收信人地址 ⑤ 寄信人郵遞區號 ⑥ 收信人郵遞區號）" style="left:8.0%;top:75.1%">①</span></div><div class="evtip">💡 收信人姓名後面寫「啟」，寄信人只寫姓，後面寫「緘」。郵票貼在右上角（直式信封）。</div></div>
+  <div class="map evmap hidemap" data-k="eh"><div class="evleg"><b>寫代號：</b>① 寄信人姓名　② 收信人姓名　③ 寄信人地址　④ 收信人地址　⑤ 寄信人郵遞區號　⑥ 收信人郵遞區號</div><div class="evbox" style="max-width:640px"><img src="envelope_h.png" alt="橫式信封"><span class="blank evb" data-o="①|②|③|④|⑤|⑥" data-stem="信封：橫式信封左上角的「428419」是什麼？（① 寄信人姓名 ② 收信人姓名 ③ 寄信人地址 ④ 收信人地址 ⑤ 寄信人郵遞區號 ⑥ 收信人郵遞區號）" style="left:12.4%;top:9.9%">⑤</span><span class="blank evb" data-o="①|②|③|④|⑤|⑥" data-stem="信封：橫式信封左上角的「臺中市大雅區中山北路1號」是什麼？（① 寄信人姓名 ② 收信人姓名 ③ 寄信人地址 ④ 收信人地址 ⑤ 寄信人郵遞區號 ⑥ 收信人郵遞區號）" style="left:33.8%;top:9.9%">③</span><span class="blank evb" data-o="①|②|③|④|⑤|⑥" data-stem="信封：橫式信封左上角的「黃緘」是什麼？（① 寄信人姓名 ② 收信人姓名 ③ 寄信人地址 ④ 收信人地址 ⑤ 寄信人郵遞區號 ⑥ 收信人郵遞區號）" style="left:53.1%;top:9.9%">①</span><span class="blank evb" data-o="①|②|③|④|⑤|⑥" data-stem="信封：橫式信封中間的「新北市新店區中興路2段218巷11號」是什麼？（① 寄信人姓名 ② 收信人姓名 ③ 寄信人地址 ④ 收信人地址 ⑤ 寄信人郵遞區號 ⑥ 收信人郵遞區號）" style="left:12.4%;top:65.7%">④</span><span class="blank evb" data-o="①|②|③|④|⑤|⑥" data-stem="信封：橫式信封中間的「李大明先生啟」是什麼？（① 寄信人姓名 ② 收信人姓名 ③ 寄信人地址 ④ 收信人地址 ⑤ 寄信人郵遞區號 ⑥ 收信人郵遞區號）" style="left:12.4%;top:86.9%">②</span></div><div class="evtip">💡 橫式信封：寄信人的郵遞區號、地址、姓名寫在左上角；收信人的寫在中間。郵票貼在右上角。</div></div>
+  <div class="cmode"><div class="done"></div><div class="score"></div></div>
 </section>
 
 <!-- ============ 單元二 ============ -->
@@ -561,6 +579,7 @@ function setMapMode(m){
   else buildMapChallenge();
 }
 function mapStem(b){ // 錯題本用：把這一格所在的那一行做成題目
+  if(b.dataset.stem)return b.dataset.stem;
   const td=b.closest('td');
   if(td){const tr=td.parentNode,tbl=tr.closest('table'),col=[...tr.children].indexOf(td);
     return `心智圖：<b>${tr.children[0].textContent}</b> 是「<b>${tbl.rows[0].children[col].textContent}</b>」的人嗎？（打 ✓ 或 ✗）`;}
@@ -584,13 +603,15 @@ function buildMapChallenge(){
       openCp(b,opts,'選出正確的詞',o=>{b.textContent=o;b.classList.add('picked');b.classList.remove('need');q.answered=true;q.correct=(o===ans);done.changed();});};
     q.reset=()=>{q.answered=false;q.correct=false;b.textContent='　';b.classList.remove('gok','gno','picked','need');const f=b.nextElementSibling;if(f&&f.classList.contains('mfix'))f.remove();};
     q.grade=()=>{b.classList.add(q.correct?'gok':'gno');
-      if(!q.correct)b.insertAdjacentHTML('afterend',`<span class="mfix">${ans}</span>`);};
+      if(!q.correct)b.insertAdjacentHTML('afterend',`<span class="mfix"${b.closest('.evbox')?` style="position:absolute;left:${b.style.left};top:calc(${b.style.top} + 1.7em);transform:translateX(-50%);background:#fff;padding:0 4px;border-radius:6px"`:''}>${ans}</span>`);};
     done.add(q);
   });
 }
 
 /* ---------- 單元二：形近字・多音字 ---------- */
 const shape=[
+ ['他說的話（　）是真的，沒有騙人。',['卻','確'],'確'],
+ ['外面很冷，教室裡（　）是暖暖的。',['卻','確'],'卻'],
  ['這是來到（　）梨後的第一個新年。',['雲','雪','雷','電','需'],'雪'],
  ['明明是跨年（　），卻不是冷冷的冬天。',['衣','夜','交','亨','享'],'夜'],
  ['第一次不用穿著大（　）、吹著冷風跨年。',['衣','夜','交','亨','享'],'衣'],
@@ -649,6 +670,13 @@ const words=[
 '(卻確)[]定[ㄉㄧㄥˋ]|確',
 '(冬各)[]瓜[ㄍㄨㄚ]|冬',
 '櫃[ㄍㄨㄟˋ](臺壹)[]|臺',
+// 老師 12/22 確認
+'(相象像)[]反[ㄈㄢˇ]|相',
+'氣[ㄑㄧˋ](相象像)[]|象',
+'人[ㄖㄣˊ](相象像)[]|像',
+'現[ㄒㄧㄢˋ](相象像)[]|象',
+'(相象像)[]機[ㄐㄧ]|相',
+'(及反)[]格[ㄍㄜˊ]|及',
 ];
 // 多音字：要打注音的字用 {字}
 const poly=[
@@ -1020,6 +1048,10 @@ const LESSON={
     '🌏 雪梨在哪裡？',
     ['雪梨是哪一個國家的城市？',['澳洲','越南','日本','美國'],'澳洲','雪梨是澳洲的大城市。（第五課〈坐竹籃船〉的竹籃船在越南喔！）','keep'],
     ['雪梨在南半球還是北半球？',['南半球','北半球'],'南半球','雪梨在南半球，臺灣在北半球，所以兩個地方的季節正好相反：臺灣冬天時，雪梨是夏天。','keep'],
+    '📮 信封怎麼寫（看信封圖填代號，請到「① 📮 信封・心智圖」）',
+    ['收信人的姓名後面，要加上哪一個字？',['啟','緘','上','祝'],'啟','收信人姓名後面加「啟」，例如「李大明先生啟」，意思是請他打開信。','keep'],
+    ['寄信人在自己的姓後面，要加上哪一個字？',['緘','啟','上','祝'],'緘','寄信人寫「黃緘」，「緘」是封好信的意思。','keep'],
+    ['信封上的郵票要貼在哪裡？',['右上角','左下角','正中間','背面'],'右上角','郵票要貼在信封的右上角（課本的「貼郵票處」）。','keep'],
     '🔗 想一想「為什麼」（因果關係）',
     ['為什麼雪梨的跨年夜「不是冷冷的冬天」？',
       ['因為雪梨跟臺灣的季節正好相反','因為雪梨每天都下雪','因為那天有很多煙火','因為大家都穿大衣'],
