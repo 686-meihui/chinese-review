@@ -272,6 +272,12 @@ body.kpon .score{display:none}
 .pickbar{font-size:18px;margin:0 0 10px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .mappick.on{background:var(--persimmon);color:#fff}
 .map.hidemap{display:none}
+.lrule{background:#fff;border:2px solid var(--gold);border-radius:16px;padding:10px 16px;margin:8px 0 12px;font-size:18px;line-height:1.85}
+.lrule h5{margin:2px 0 6px;font-size:20px;color:#b9770e}
+.lrule .k{color:var(--red);font-weight:700}
+.lrule .ok{color:var(--leaf);font-weight:700}.lrule .no{color:var(--red);font-weight:700}
+.lrule .use{background:var(--sky-soft);border-radius:10px;padding:6px 10px;margin:6px 0}
+.q .sent{display:inline-block;margin-top:6px;font-size:1.05em;color:#333}
 </style>
 </head>
 <body>
@@ -282,10 +288,11 @@ body.kpon .score{display:none}
 </header>
 <nav id="tabs">
   <button data-t="u0" class="on">📖 課文</button>
-  <button data-t="u1">① 📮 信封・心智圖</button>
+  <button data-t="u1">① 心智圖・📮 信封</button>
   <button data-t="u2">② 形近字・多音字</button>
   <button data-t="u3">③ 成語</button>
   <button data-t="u4">④ 詞語替換</button>
+  <button data-t="u5">✏️ 刪節號特訓</button>
   <button data-t="unb" class="nbtab">📒 錯題本 <small id="nbCount"></small></button>
   <button data-t="ug" class="gametab">🎮 益智遊戲</button>
   <button id="rewardBtn" class="reward-btn" onclick="showShelf()">🏅 我的獎勵 🏆<b id="trophyTotal">0</b></button>
@@ -310,7 +317,7 @@ body.kpon .score{display:none}
 
 <section id="u1">
   <div class="bar">
-    <h2>📮 信封怎麼寫（段考會考）</h2>
+    <h2>🧠 課文心智圖・📮 信封</h2>
     <div class="modes">
       <button class="btn mode on" data-m="p" onclick="setMapMode('p')">📝 自我練習</button>
       <button class="btn mode" data-m="c" onclick="setMapMode('c')">🚩 闖關挑戰</button>
@@ -322,8 +329,32 @@ body.kpon .score{display:none}
   </div>
   <div class="cmode"><p class="tip" style="color:var(--muted);font-size:17px;margin-top:-6px">闖關挑戰：點 <b style="color:var(--persimmon)">？</b> 框框，從下面選出正確的詞，全部填完按繳交！</p></div>
 
-  <div class="pickbar">選一個：<button class="btn mappick on" data-k="ev" onclick="pickMap('ev')">📮 直式信封</button><button class="btn mappick" data-k="eh" onclick="pickMap('eh')">📮 橫式信封</button></div>
-  <div class="map evmap" data-k="ev"><div class="evleg"><b>寫代號：</b>① 寄信人姓名　② 收信人姓名　③ 寄信人地址　④ 收信人地址　⑤ 寄信人郵遞區號　⑥ 收信人郵遞區號</div><div class="evbox" style="max-width:420px"><img src="envelope_v.png" alt="直式信封"><span class="blank evb" data-o="①|②|③|④|⑤|⑥" data-stem="信封：直式信封右上方的「231-037」是什麼？（① 寄信人姓名 ② 收信人姓名 ③ 寄信人地址 ④ 收信人地址 ⑤ 寄信人郵遞區號 ⑥ 收信人郵遞區號）" style="left:93.1%;top:10.0%">⑥</span><span class="blank evb" data-o="①|②|③|④|⑤|⑥" data-stem="信封：直式信封中間的「李大明先生啟」是什麼？（① 寄信人姓名 ② 收信人姓名 ③ 寄信人地址 ④ 收信人地址 ⑤ 寄信人郵遞區號 ⑥ 收信人郵遞區號）" style="left:8.0%;top:24.0%">②</span><span class="blank evb" data-o="①|②|③|④|⑤|⑥" data-stem="信封：直式信封右邊的「新北市新店區中興路2段218巷11號」是什麼？（① 寄信人姓名 ② 收信人姓名 ③ 寄信人地址 ④ 收信人地址 ⑤ 寄信人郵遞區號 ⑥ 收信人郵遞區號）" style="left:93.1%;top:26.0%">④</span><span class="blank evb" data-o="①|②|③|④|⑤|⑥" data-stem="信封：直式信封左邊的「臺中市大雅區中山北路1號」是什麼？（① 寄信人姓名 ② 收信人姓名 ③ 寄信人地址 ④ 收信人地址 ⑤ 寄信人郵遞區號 ⑥ 收信人郵遞區號）" style="left:8.0%;top:46.3%">③</span><span class="blank evb" data-o="①|②|③|④|⑤|⑥" data-stem="信封：直式信封左下的「黃緘」是什麼？（① 寄信人姓名 ② 收信人姓名 ③ 寄信人地址 ④ 收信人地址 ⑤ 寄信人郵遞區號 ⑥ 收信人郵遞區號）" style="left:8.0%;top:75.1%">①</span></div><div class="evtip">💡 收信人姓名後面寫「啟」，寄信人只寫姓，後面寫「緘」。郵票貼在右上角（直式信封）。</div></div>
+  <div class="pickbar">選一個：<button class="btn mappick on" data-k="mm" onclick="pickMap('mm')">🧠 課文心智圖</button><button class="btn mappick" data-k="ev" onclick="pickMap('ev')">📮 直式信封</button><button class="btn mappick" data-k="eh" onclick="pickMap('eh')">📮 橫式信封</button></div>
+  <div class="map" data-k="mm">
+    <div class="root">新年<br>快樂</div>
+    <div class="branches">
+      <div class="node" style="--c:var(--gold)">
+        <span class="tag">★ 文體</span>
+        <div class="row">這是一篇 <span class="blank" data-o="記敘文|應用文">應用文</span>，是一封 <span class="blank" data-o="真真|靜如">真真</span> 寫給 <span class="blank" data-o="真真|靜如">靜如</span> 的信</div>
+      </div>
+      <div class="node" style="--c:var(--sky)">
+        <span class="tag">一、去年：到<span class="blank">雪梨</span><span class="blank">跨年</span></span>
+        <div class="row"><span class="sub">覺得<span class="blank">新奇</span></span>① <span class="blank">爸爸</span>帶一家人去<span class="blank">雪梨</span>跨年</div>
+        <div class="row">② 雪梨季節跟臺灣<span class="blank">相反</span>，不必<span class="blank">穿大衣</span>、<span class="blank">吹冷風</span></div>
+        <div class="row"><span class="sub">看<span class="blank">煙火</span></span>① 一邊<span class="blank">等待</span>，一邊<span class="blank">吃點心</span></div>
+        <div class="row">② <span class="blank">七彩煙火</span><span class="blank">綻放</span>，點亮<span class="blank">夜空</span>和<span class="blank">河面</span></div>
+        <div class="row">③ <span class="blank">拍相片</span>要和靜如分享</div>
+        <div class="row">★ 哪一項是「視覺」描寫？　①<span class="blank" data-o="✓|✗">✗</span>　②<span class="blank" data-o="✓|✗">✓</span>　③<span class="blank" data-o="✓|✗">✗</span></div>
+      </div>
+      <div class="node" style="--c:var(--persimmon)">
+        <span class="tag">二、今年：感想與<span class="blank">期待</span></span>
+        <div class="row">① 最喜歡<span class="blank">臺灣</span>的<span class="blank">春節</span></div>
+        <div class="row">② 想要和大家一起<span class="blank">大掃除、買年貨</span></div>
+        <div class="row">③ 想要全家人<span class="blank">吃年夜飯</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="map evmap hidemap" data-k="ev"><div class="evleg"><b>寫代號：</b>① 寄信人姓名　② 收信人姓名　③ 寄信人地址　④ 收信人地址　⑤ 寄信人郵遞區號　⑥ 收信人郵遞區號</div><div class="evbox" style="max-width:420px"><img src="envelope_v.png" alt="直式信封"><span class="blank evb" data-o="①|②|③|④|⑤|⑥" data-stem="信封：直式信封右上方的「231-037」是什麼？（① 寄信人姓名 ② 收信人姓名 ③ 寄信人地址 ④ 收信人地址 ⑤ 寄信人郵遞區號 ⑥ 收信人郵遞區號）" style="left:93.1%;top:10.0%">⑥</span><span class="blank evb" data-o="①|②|③|④|⑤|⑥" data-stem="信封：直式信封中間的「李大明先生啟」是什麼？（① 寄信人姓名 ② 收信人姓名 ③ 寄信人地址 ④ 收信人地址 ⑤ 寄信人郵遞區號 ⑥ 收信人郵遞區號）" style="left:8.0%;top:24.0%">②</span><span class="blank evb" data-o="①|②|③|④|⑤|⑥" data-stem="信封：直式信封右邊的「新北市新店區中興路2段218巷11號」是什麼？（① 寄信人姓名 ② 收信人姓名 ③ 寄信人地址 ④ 收信人地址 ⑤ 寄信人郵遞區號 ⑥ 收信人郵遞區號）" style="left:93.1%;top:26.0%">④</span><span class="blank evb" data-o="①|②|③|④|⑤|⑥" data-stem="信封：直式信封左邊的「臺中市大雅區中山北路1號」是什麼？（① 寄信人姓名 ② 收信人姓名 ③ 寄信人地址 ④ 收信人地址 ⑤ 寄信人郵遞區號 ⑥ 收信人郵遞區號）" style="left:8.0%;top:46.3%">③</span><span class="blank evb" data-o="①|②|③|④|⑤|⑥" data-stem="信封：直式信封左下的「黃緘」是什麼？（① 寄信人姓名 ② 收信人姓名 ③ 寄信人地址 ④ 收信人地址 ⑤ 寄信人郵遞區號 ⑥ 收信人郵遞區號）" style="left:8.0%;top:75.1%">①</span></div><div class="evtip">💡 收信人姓名後面寫「啟」，寄信人只寫姓，後面寫「緘」。郵票貼在右上角（直式信封）。</div></div>
   <div class="map evmap hidemap" data-k="eh"><div class="evleg"><b>寫代號：</b>① 寄信人姓名　② 收信人姓名　③ 寄信人地址　④ 收信人地址　⑤ 寄信人郵遞區號　⑥ 收信人郵遞區號</div><div class="evbox" style="max-width:640px"><img src="envelope_h.png" alt="橫式信封"><span class="blank evb" data-o="①|②|③|④|⑤|⑥" data-stem="信封：橫式信封左上角的「428419」是什麼？（① 寄信人姓名 ② 收信人姓名 ③ 寄信人地址 ④ 收信人地址 ⑤ 寄信人郵遞區號 ⑥ 收信人郵遞區號）" style="left:12.4%;top:9.9%">⑤</span><span class="blank evb" data-o="①|②|③|④|⑤|⑥" data-stem="信封：橫式信封左上角的「臺中市大雅區中山北路1號」是什麼？（① 寄信人姓名 ② 收信人姓名 ③ 寄信人地址 ④ 收信人地址 ⑤ 寄信人郵遞區號 ⑥ 收信人郵遞區號）" style="left:33.8%;top:9.9%">③</span><span class="blank evb" data-o="①|②|③|④|⑤|⑥" data-stem="信封：橫式信封左上角的「黃緘」是什麼？（① 寄信人姓名 ② 收信人姓名 ③ 寄信人地址 ④ 收信人地址 ⑤ 寄信人郵遞區號 ⑥ 收信人郵遞區號）" style="left:53.1%;top:9.9%">①</span><span class="blank evb" data-o="①|②|③|④|⑤|⑥" data-stem="信封：橫式信封中間的「新北市新店區中興路2段218巷11號」是什麼？（① 寄信人姓名 ② 收信人姓名 ③ 寄信人地址 ④ 收信人地址 ⑤ 寄信人郵遞區號 ⑥ 收信人郵遞區號）" style="left:12.4%;top:65.7%">④</span><span class="blank evb" data-o="①|②|③|④|⑤|⑥" data-stem="信封：橫式信封中間的「李大明先生啟」是什麼？（① 寄信人姓名 ② 收信人姓名 ③ 寄信人地址 ④ 收信人地址 ⑤ 寄信人郵遞區號 ⑥ 收信人郵遞區號）" style="left:12.4%;top:86.9%">②</span></div><div class="evtip">💡 橫式信封：寄信人的郵遞區號、地址、姓名寫在左上角；收信人的寫在中間。郵票貼在右上角。</div></div>
   <div class="cmode"><div class="done"></div><div class="score"></div></div>
 </section>
@@ -386,6 +417,14 @@ body.kpon .score{display:none}
   <div id="u4a"></div>
   <div class="done" id="done4"></div>
   <div class="score" id="score4"></div>
+</section>
+
+<section id="u5">
+  <div class="bar"><h2>✏️ 刪節號特訓（段考會考）</h2><button class="btn" onclick="build5()">🔀 重新出題</button></div>
+  <div class="lrule"><h5>✏️ 刪節號「……」怎麼用？（段考會考）</h5>寫法：占<span class="k">兩格</span>，每一格<span class="k">三個點</span>，一共六個點。<div class="use"><b>① 列舉省略：東西太多，寫不完</b><br>刪節號放在<span class="k">最後一個東西的後面</span>，後面可以加「等」。<br><span class="ok">✔</span> 桌上有筆、墊板、書本……。　<span class="ok">✔</span> 夜市有臭豆腐、肉圓……等小吃。<br><span class="no">✘</span> 操場上的人……很多，有老師、同學、家長。（刪節號不能放在句子中間亂放）</div><div class="use"><b>② 話還沒說完：說到一半就停下來</b><br>句子停在一半，讓人自己想後面的話，<span class="k">這也是正確的用法！</span><br><span class="ok">✔</span> 萬一天氣變差，明天就不能……<br><span class="ok">✔</span> 「如果星期天的天氣晴朗，我們就可以……」我和哥哥興奮的討論著。</div><div class="use"><b>③ 說話斷斷續續：結巴、害怕、緊張</b><br>刪節號放在<span class="k">重複的字後面</span>，表示說話卡住了。<br><span class="ok">✔</span> 他害怕的說：「有……有……有老鼠！」<br><span class="no">✘</span> 他結巴的大喊：「大家快跑……！」→ <span class="ok">✔</span>「大……大家快跑！」</div>💡 小提醒：看到句子「停在一半、沒說完」，不要以為寫錯了，那是第②種用法喔！</div>
+  <div id="u5q"></div>
+  <div class="done"></div>
+  <div class="score"></div>
 </section>
 
 <section id="unb">
@@ -1093,10 +1132,6 @@ const LESSON={
     ['「點亮了夜空和河面」，是什麼點亮的？',
       ['煙火','路燈','月亮','太陽'],
       '煙火','煙火又亮又美，把黑黑的夜空和河面照亮了。'],
-    '✏️ 標點符號：刪節號',
-    ['「和大家一起大掃除、買年貨……。」句子裡的「……」是什麼標點符號？',['刪節號','破折號','頓號','引號'],'刪節號','「……」叫做刪節號，表示後面還有很多事沒有全部寫出來。','keep'],
-    ['刪節號「……」要怎麼寫？',['占兩格，每一格三個點','占一格，寫三個點','占兩格，每一格一條線','占一格，寫六個點'],'占兩格，每一格三個點','刪節號要占兩格，每一格寫三個點，一共六個點。','keep'],
-    ['「和大家一起大掃除、買年貨……。」用刪節號是什麼意思？',['要做的事還有很多，沒有全部寫出來','說話的人很生氣','句子已經全部說完了','要說的話換一個話題'],'要做的事還有很多，沒有全部寫出來','過年前要做的事很多，大掃除、買年貨之外還有很多，所以用刪節號省略。','keep'],
     '🔄 句型練習',
     ['「明明是跨年夜，（　）不是冷冷的冬天」，括號裡要填什麼？',
       ['卻','所以','而且','因為'],
@@ -1179,13 +1214,13 @@ function build0(){
   updStat();
   let qn=1;
   qs.forEach(item=>{
-    if(typeof item==='string'){const h=document.createElement('h4');h.className='qhead';h.textContent=item;Q.appendChild(h);return;}
+    if(typeof item==='string'){if(item[0]==='<'){const d=document.createElement('div');d.className='lrule';d.innerHTML=item;Q.appendChild(d);return;}const h=document.createElement('h4');h.className='qhead';h.textContent=item;Q.appendChild(h);return;}
     const [stem,opts,a,ex,keep]=item;makeQ(Q,qn++,stem,keep?opts:shuffle(opts),a,ex,done);
   });
 }
 
 /* ---------- 獎勵與紀錄 ---------- */
-const UNIT_NAMES={u0:'📖 課文',u1:'① 心智圖',u2s:'✏️ 形近字',u2p:'🔊 多音字',u2c:'🔤 易混淆字音',u3:'③ 成語',u4:'④ 詞語替換'};
+const UNIT_NAMES={u0:'📖 課文',u1:'① 心智圖',u2s:'✏️ 形近字',u2p:'🔊 多音字',u2c:'🔤 易混淆字音',u3:'③ 成語',u4:'④ 詞語替換',u5:'✏️ 刪節號特訓'};
 const GAME_EVERY=3;        // 每拿到幾座獎盃，送一次遊戲時間
 const GAME_SECONDS=600;    // 一次 10 分鐘
 const LESSON_ID='L10',LESSON_NAME='第十課';
@@ -1556,7 +1591,16 @@ F.lv=Math.min(GAME.flevel||0,FLEVELS.length-1);
 G.lv=Math.min(GAME.level||0,LEVELS.length-1);
 gStartTimer();
 
-setMapMode('p');build0();build2();build3();build4();
+const DOTQ=[["h", "✏️ 先認識刪節號"], ["q", ["「和大家一起大掃除、買年貨……。」句子裡的「……」是什麼標點符號？", ["刪節號", "破折號", "頓號", "引號"], "刪節號", "「……」叫做刪節號，表示後面還有很多事沒有全部寫出來。", "keep"]], ["q", ["刪節號「……」要怎麼寫？", ["占兩格，每一格三個點", "占一格，寫三個點", "占兩格，每一格一條線", "占一格，寫六個點"], "占兩格，每一格三個點", "刪節號要占兩格，每一格寫三個點，一共六個點。", "keep"]], ["q", ["「和大家一起大掃除、買年貨……。」用刪節號是什麼意思？", ["要做的事還有很多，沒有全部寫出來", "說話的人很生氣", "句子已經全部說完了", "要說的話換一個話題"], "要做的事還有很多，沒有全部寫出來", "過年前要做的事很多，大掃除、買年貨之外還有很多，所以用刪節號省略。", "keep"]], ["h", "🔍 這個刪節號是哪一種用法？"], ["q", ["這句的刪節號是哪一種用法？<br><span class=\"sent\">書包裡有鉛筆、橡皮擦、尺……。</span>", ["① 列舉省略（東西太多寫不完）", "② 話還沒說完（說到一半停下來）", "③ 說話斷斷續續（結巴、害怕、緊張）"], "① 列舉省略（東西太多寫不完）", "東西太多寫不完，放在最後一個東西後面，是列舉省略。", "keep"]], ["q", ["這句的刪節號是哪一種用法？<br><span class=\"sent\">萬一天氣變差，明天就不能……</span>", ["① 列舉省略（東西太多寫不完）", "② 話還沒說完（說到一半停下來）", "③ 說話斷斷續續（結巴、害怕、緊張）"], "② 話還沒說完（說到一半停下來）", "句子說到一半停下來，是話還沒說完。", "keep"]], ["q", ["這句的刪節號是哪一種用法？<br><span class=\"sent\">他害怕的說：「有……有……有老鼠！」</span>", ["① 列舉省略（東西太多寫不完）", "② 話還沒說完（說到一半停下來）", "③ 說話斷斷續續（結巴、害怕、緊張）"], "③ 說話斷斷續續（結巴、害怕、緊張）", "重複的字後面加刪節號，表示說話斷斷續續。", "keep"]], ["q", ["這句的刪節號是哪一種用法？<br><span class=\"sent\">「我想要……」妹妹話還沒說完就睡著了。</span>", ["① 列舉省略（東西太多寫不完）", "② 話還沒說完（說到一半停下來）", "③ 說話斷斷續續（結巴、害怕、緊張）"], "② 話還沒說完（說到一半停下來）", "句子說到一半停下來，是話還沒說完。", "keep"]], ["q", ["這句的刪節號是哪一種用法？<br><span class=\"sent\">夜市有臭豆腐、肉圓……等小吃。</span>", ["① 列舉省略（東西太多寫不完）", "② 話還沒說完（說到一半停下來）", "③ 說話斷斷續續（結巴、害怕、緊張）"], "① 列舉省略（東西太多寫不完）", "東西太多寫不完，放在最後一個東西後面，是列舉省略。", "keep"]], ["q", ["這句的刪節號是哪一種用法？<br><span class=\"sent\">「對……對不起！」他緊張的說。</span>", ["① 列舉省略（東西太多寫不完）", "② 話還沒說完（說到一半停下來）", "③ 說話斷斷續續（結巴、害怕、緊張）"], "③ 說話斷斷續續（結巴、害怕、緊張）", "重複的字後面加刪節號，表示說話斷斷續續。", "keep"]], ["q", ["這句的刪節號是哪一種用法？<br><span class=\"sent\">「如果星期天的天氣晴朗，我們就可以……」</span>", ["① 列舉省略（東西太多寫不完）", "② 話還沒說完（說到一半停下來）", "③ 說話斷斷續續（結巴、害怕、緊張）"], "② 話還沒說完（說到一半停下來）", "句子說到一半停下來，是話還沒說完。", "keep"]], ["h", "⭕❌ 刪節號用對了嗎？"], ["q", ["這句的刪節號用對了嗎？<br><span class=\"sent\">我的桌上有很多東西，有筆、墊板、書本……。</span>", ["○ 正確", "× 錯誤"], "○ 正確", "列舉東西，刪節號放在最後一個東西後面，正確。", "keep"]], ["q", ["這句的刪節號用對了嗎？<br><span class=\"sent\">操場上的人……很多，有老師、同學、家長。</span>", ["○ 正確", "× 錯誤"], "× 錯誤", "刪節號不能放在「人」和「很多」中間。要寫成：操場上的人很多，有老師、同學、家長……。", "keep"]], ["q", ["這句的刪節號用對了嗎？<br><span class=\"sent\">萬一天氣變差，明天就不能……</span>", ["○ 正確", "× 錯誤"], "○ 正確", "話說到一半停下來，是「話還沒說完」的用法，正確。", "keep"]], ["q", ["這句的刪節號用對了嗎？<br><span class=\"sent\">他害怕的說：「有……有……有老鼠！」</span>", ["○ 正確", "× 錯誤"], "○ 正確", "害怕得說話斷斷續續，刪節號放在重複的字後面，正確。", "keep"]], ["q", ["這句的刪節號用對了嗎？<br><span class=\"sent\">我們去夜市吃了臭豆腐、肉圓……等美味的小吃。</span>", ["○ 正確", "× 錯誤"], "○ 正確", "列舉省略，後面加「等」，正確。", "keep"]], ["q", ["這句的刪節號用對了嗎？<br><span class=\"sent\">他一看到狗，便結巴的大喊：「大家快跑……！」</span>", ["○ 正確", "× 錯誤"], "× 錯誤", "結巴要把卡住的字重複，寫成「大……大家快跑！」才對。", "keep"]], ["q", ["這句的刪節號用對了嗎？<br><span class=\"sent\">「如果星期天的天氣晴朗，我們就可以……」我和哥哥興奮的討論著。</span>", ["○ 正確", "× 錯誤"], "○ 正確", "話還沒說完就停下來，讓人想像後面的計畫，正確。", "keep"]], ["q", ["這句的刪節號用對了嗎？<br><span class=\"sent\">媽媽說：「你再不起床，就要……」</span>", ["○ 正確", "× 錯誤"], "○ 正確", "話說到一半停下來，正確。", "keep"]], ["q", ["這句的刪節號用對了嗎？<br><span class=\"sent\">公園裡有……溜滑梯、盪鞦韆、翹翹板。</span>", ["○ 正確", "× 錯誤"], "× 錯誤", "列舉時刪節號要放在最後面：公園裡有溜滑梯、盪鞦韆、翹翹板……。", "keep"]], ["q", ["這句的刪節號用對了嗎？<br><span class=\"sent\">「我……我……我不是故意的！」弟弟小聲的說。</span>", ["○ 正確", "× 錯誤"], "○ 正確", "緊張得說話斷斷續續，正確。", "keep"]], ["q", ["這句的刪節號用對了嗎？<br><span class=\"sent\">弟弟……喜歡吃蘋果、香蕉、葡萄。</span>", ["○ 正確", "× 錯誤"], "× 錯誤", "刪節號不能放在「弟弟」後面。要寫成：弟弟喜歡吃蘋果、香蕉、葡萄……。", "keep"]], ["q", ["這句的刪節號用對了嗎？<br><span class=\"sent\">要是明天下雨，我們的郊遊就……</span>", ["○ 正確", "× 錯誤"], "○ 正確", "話還沒說完，讓人自己想後面的結果，正確。", "keep"]]];
+function build5(){
+  closeKp&&closeKp();closeCp&&closeCp();
+  const sec=document.getElementById('u5'),Q=document.getElementById('u5q');Q.innerHTML='';
+  const done=scorer(sec,DOTQ.filter(x=>x[0]==='q').length,build5);let i=1,grp=[];
+  const flush=()=>{shuffle(grp).forEach(v=>makeQ(Q,i++,v[0],v[1].slice(),v[2],v[3],done));grp=[];};
+  DOTQ.forEach(([k,v])=>{if(k==='h'){flush();const h=document.createElement('h4');h.className='qhead';h.textContent=v;Q.appendChild(h);}else grp.push(v);});
+  flush();
+}
+setMapMode('p');build0();build2();build3();build4();build5();
 updNbTab();
 welcomeBack();
 </script>
