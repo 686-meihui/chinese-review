@@ -290,6 +290,7 @@ details.rule summary{cursor:pointer;font-size:19px;color:#b9770e;font-weight:700
   <button data-t="g7">計／記／紀</button>
   <button data-t="g8">衝／沖</button>
   <button data-t="g9">進／近</button>
+  <button data-t="g10">確／卻</button>
   <button data-t="g5">🌟 更多易錯字</button>
   <button data-t="unb" class="nbtab">📒 錯題本 <small id="nbCount"></small></button>
   <button data-t="ug" class="gametab">🎮 益智遊戲</button>
@@ -348,7 +349,7 @@ details.rule summary{cursor:pointer;font-size:19px;color:#b9770e;font-weight:700
   </div>
   <div class="cmode"><p class="tip" style="color:var(--muted);font-size:17px;margin-top:-6px">闖關挑戰：點 <b style="color:var(--persimmon)">？</b> 框框，從下面選出正確的詞，全部填完按繳交！</p></div>
 
-  <div class="pickbar">選一張心智圖：<button class="btn mappick on" data-k="xx" onclick="pickMap('xx')">像／相／象</button><button class="btn mappick" data-k="jj" onclick="pickMap('jj')">計／記／紀</button><button class="btn mappick" data-k="cc" onclick="pickMap('cc')">衝／沖</button><button class="btn mappick" data-k="jn" onclick="pickMap('jn')">進／近</button></div>
+  <div class="pickbar">選一張心智圖：<button class="btn mappick on" data-k="xx" onclick="pickMap('xx')">像／相／象</button><button class="btn mappick" data-k="jj" onclick="pickMap('jj')">計／記／紀</button><button class="btn mappick" data-k="cc" onclick="pickMap('cc')">衝／沖</button><button class="btn mappick" data-k="jn" onclick="pickMap('jn')">進／近</button><button class="btn mappick" data-k="qq" onclick="pickMap('qq')">確／卻</button></div>
   <div class="map" data-k="xx">
     <div class="root">像？相？<br>象？</div>
     <div class="branches">
@@ -461,6 +462,28 @@ details.rule summary{cursor:pointer;font-size:19px;color:#b9770e;font-weight:700
       </div>
     </div>
   </div>
+  <div class="map hidemap" data-k="qq">
+    <div class="root">確？<br>卻？</div>
+    <div class="branches">
+      <div class="node" style="--c:var(--sky)">
+        <span class="tag">確（<span class="blank">石</span>部）：堅固、真實、沒錯</span>
+        <div class="row"><span class="sub">核心</span><span class="blank">堅固</span>、<span class="blank">真實</span>、沒錯、確定</div>
+        <div class="row">石頭硬又穩當 → 表示真實、沒有<span class="blank">錯誤</span>、牢靠</div>
+        <div class="row"><span class="sub">詞語</span><span class="blank">確定</span>、<span class="blank">正確</span>、<span class="blank">的確</span>、確實、確認</div>
+      </div>
+      <div class="node" style="--c:var(--persimmon)">
+        <span class="tag">卻（<span class="blank">卩</span>部）：反倒、但是、退後</span>
+        <div class="row"><span class="sub">核心</span><span class="blank">反倒</span>、<span class="blank">但是</span>、退後、推辭</div>
+        <div class="row">例：天氣很冷，他<span class="blank">卻</span>只穿短袖！</div>
+        <div class="row"><span class="sub">詞語</span>卻是、<span class="blank">冷卻</span>、<span class="blank">退卻</span>、推卻、忘卻</div>
+      </div>
+      <div class="node" style="--c:var(--gold)">
+        <span class="tag">💡 怎麼記不容易錯？</span>
+        <div class="row">看偏旁：「確」跟<span class="blank">實在</span>、沒錯有關；「卻」在句中把話<span class="blank">拐個彎</span></div>
+        <div class="row">替換測試：能換成「<span class="blank">真的</span>／沒錯」是「確」；能換成「但是／反倒」，或跟「退、推、冷」搭在一起，是「<span class="blank">卻</span>」</div>
+      </div>
+    </div>
+  </div>
   <div class="cmode"><div class="done"></div><div class="score"></div></div>
 </section>
 
@@ -500,8 +523,17 @@ details.rule summary{cursor:pointer;font-size:19px;color:#b9770e;font-weight:700
   <div class="score"></div>
 </section>
 
+<section id="g10">
+  <div class="bar"><h2>確／卻</h2><button class="btn" onclick="buildGroup(GROUPS[8])">🔀 重新出題</button></div>
+  <details class="rule" open><summary>📖 學一學（點這裡收起來／打開）</summary><div class="rbody" id="g10r"></div></details>
+  <h3>✏️ 練一練</h3>
+  <div id="g10q"></div>
+  <div class="done"></div>
+  <div class="score"></div>
+</section>
+
 <section id="g5">
-  <div class="bar"><h2>🌟 更多易錯字</h2><button class="btn" onclick="buildGroup(GROUPS[8])">🔀 重新出題</button></div>
+  <div class="bar"><h2>🌟 更多易錯字</h2><button class="btn" onclick="buildGroup(GROUPS[9])">🔀 重新出題</button></div>
   <details class="rule" open><summary>📖 學一學（點這裡收起來／打開）</summary><div class="rbody" id="g5r"></div></details>
   <h3>✏️ 練一練</h3>
   <div id="g5q"></div>
@@ -956,7 +988,7 @@ const ZY_RAW=`節ㄐㄧㄝˊ 外ㄨㄞˋ 生ㄕㄥ 枝ㄓ 平ㄆㄧㄥˊ 分ㄈ�
 飯ㄈㄢˋ 班ㄅㄢ 索ㄙㄨㄛˇ 暑ㄕㄨˇ 拜ㄅㄞˋ 訪ㄈㄤˇ 束ㄕㄨˋ 爺ㄧㄝˊ 遍ㄅㄧㄢˋ 貓ㄇㄠ 洗ㄒㄧˇ 花ㄏㄨㄚ 曲ㄑㄩˇ 運ㄩㄣˋ 趕ㄍㄢˇ 業ㄧㄝˋ 術ㄕㄨˋ 室ㄕˋ 藥ㄧㄠˋ 幫ㄅㄤ
 幅ㄈㄨˊ 互ㄏㄨˋ 昨ㄗㄨㄛˊ 夢ㄇㄥˋ 勞ㄌㄠˊ 卡ㄎㄚˇ 片ㄆㄧㄢˋ 八ㄅㄚ 碗ㄨㄢˇ 味ㄨㄟˋ 嗎˙ㄇㄚ 馬ㄇㄚˇ 路ㄌㄨˋ 弄ㄋㄨㄥˋ 壞ㄏㄨㄞˋ 完ㄨㄢˊ 功ㄍㄨㄥ 打ㄉㄚˇ 始ㄕˇ 臺ㄊㄞˊ
 穿ㄔㄨㄢ 紅ㄏㄨㄥˊ 雨ㄩˇ 記ㄐㄧˋ 帽ㄇㄠˋ 鏡ㄐㄧㄥˋ 紙ㄓˇ 支ㄓ 錶ㄅㄧㄠˇ 傘ㄙㄢˇ 山ㄕㄢ 河ㄏㄜˊ 橋ㄑㄧㄠˊ 草ㄘㄠˇ 隻ㄓ 雲ㄩㄣˊ 棉ㄇㄧㄢˊ 糖ㄊㄤˊ 鼻ㄅㄧˊ 狗ㄍㄡˇ
-搖ㄧㄠˊ 尾ㄨㄟˇ 巴ㄅㄚ 鉛ㄑㄧㄢ 筆ㄅㄧˇ 喵ㄇㄧㄠ 叫ㄐㄧㄠˋ 散ㄙㄢˋ 罵ㄇㄚˋ 喊ㄏㄢˇ 單ㄉㄢ 操ㄘㄠ 尺ㄔˇ 熊ㄒㄩㄥˊ 舞ㄨˇ 怎ㄗㄣˇ 呢˙ㄋㄜ 全ㄑㄩㄢˊ 劈ㄆㄧ 升ㄕㄥ 否ㄈㄡˇ 壯ㄓㄨㄤˋ 居ㄐㄩ 干ㄍㄢ 往ㄨㄤˇ 拉ㄌㄚ 某ㄇㄡˇ 測ㄘㄜˋ 短ㄉㄨㄢˇ 粗ㄘㄨ 若ㄖㄨㄛˋ 阻ㄗㄨˇ 陷ㄒㄧㄢˋ 領ㄌㄧㄥˇ 齡ㄌㄧㄥˊ 休ㄒㄧㄡ 佳ㄐㄧㄚ 僅ㄐㄧㄣˇ 判ㄆㄢˋ 勁ㄐㄧㄥˋ 匙ㄔˊ 鑰ㄧㄠˋ 厚ㄏㄡˋ 國ㄍㄨㄛˊ 域ㄩˋ 執ㄓˊ 夠ㄍㄡˋ 失ㄕ 察ㄔㄚˊ 少ㄕㄠˇ 屈ㄑㄩ 嶄ㄓㄢˇ 帶ㄉㄞˋ 廳ㄊㄧㄥ 彎ㄨㄢ 忽ㄏㄨ 恍ㄏㄨㄤˇ 悟ㄨˋ 憑ㄆㄧㄥˊ 或ㄏㄨㄛˋ 技ㄐㄧˋ 拇ㄇㄨˇ 指ㄓˇ 揭ㄐㄧㄝ 摸ㄇㄛ 撥ㄅㄛ 極ㄐㄧˊ 構ㄍㄡˋ 段ㄉㄨㄢˋ 湛ㄓㄢˋ 滿ㄇㄢˇ 猛ㄇㄥˇ 略ㄌㄩㄝˋ 番ㄈㄢ 異ㄧˋ 盲ㄇㄤˊ 瞎ㄒㄧㄚ 研ㄧㄢˊ 示ㄕˋ 秀ㄒㄧㄡˋ 科ㄎㄜ 究ㄐㄧㄡˋ 籃ㄌㄢˊ 耐ㄋㄞˋ 聞ㄨㄣˊ 虎ㄏㄨˇ 訊ㄒㄩㄣˋ 詳ㄒㄧㄤˊ 象ㄒㄧㄤˋ 貌ㄇㄠˋ 軀ㄑㄩ 醫ㄧ 鍵ㄐㄧㄢˋ 階ㄐㄧㄝ 雄ㄒㄩㄥˊ 霧ㄨˋ 項ㄒㄧㄤˋ 餐ㄘㄢ 首ㄕㄡˇ 馳ㄔˊ 驗ㄧㄢˋ 鴨ㄧㄚ 也ㄧㄝˇ 享ㄒㄧㄤˇ 似ㄙˋ 使ㄕˇ 侈ㄔˇ 內ㄋㄟˋ 刃ㄖㄣˋ 勵ㄌㄧˋ 半ㄅㄢˋ 即ㄐㄧˊ 吧˙ㄅㄚ 吵ㄔㄠˇ 吸ㄒㄧ 呼ㄏㄨ 囂ㄒㄧㄠ 基ㄐㄧ 堂ㄊㄤˊ 塵ㄔㄣˊ 夜ㄧㄝˋ 夫ㄈㄨ 奢ㄕㄜ 婦ㄈㄨˋ 存ㄘㄨㄣˊ 宿ㄙㄨˋ 將ㄐㄧㄤ 尖ㄐㄧㄢ 巧ㄑㄧㄠˇ 幸ㄒㄧㄥˋ 彩ㄘㄞˇ 從ㄘㄨㄥˊ 志ㄓˋ 拭ㄕˋ 授ㄕㄡˋ 掌ㄓㄤˇ 推ㄊㄨㄟ 握ㄨㄛˋ 據ㄐㄩˋ 擦ㄘㄚ 映ㄧㄥˋ 朗ㄌㄤˇ 林ㄌㄧㄣˊ 棋ㄑㄧˊ 概ㄍㄞˋ 模ㄇㄛˊ 樸ㄆㄨˊ 民ㄇㄧㄣˊ 活ㄏㄨㄛˊ 淡ㄉㄢˋ 漂ㄆㄧㄠˋ 照ㄓㄠˋ 留ㄌㄧㄡˊ 盛ㄕㄥˋ 盼ㄆㄢˋ 盾ㄉㄨㄣˋ 矛ㄇㄠˊ 福ㄈㄨˊ 等ㄉㄥˇ 習ㄒㄧˊ 聚ㄐㄩˋ 聰ㄘㄨㄥ 肆ㄙˋ 舉ㄐㄩˇ 茶ㄔㄚˊ 買ㄇㄞˇ 輯ㄐㄧˊ 迎ㄧㄥˊ 退ㄊㄨㄟˋ 邏ㄌㄨㄛˊ 鄰ㄌㄧㄣˊ 頂ㄉㄧㄥˇ 顛ㄉㄧㄢ 類ㄌㄟˋ 鬆ㄙㄨㄥ 鬧ㄋㄠˋ 鮮ㄒㄧㄢ 鼓ㄍㄨˇ 底ㄉㄧˇ 穩ㄨㄣˇ 腳ㄐㄧㄠˇ 印ㄧㄣˋ 景ㄐㄧㄥˇ 朵ㄉㄨㄛˇ 桌ㄓㄨㄛ 深ㄕㄣ 燦ㄘㄢˋ 爛ㄌㄢˋ 足ㄗㄨˊ 陽ㄧㄤˊ 雕ㄉㄧㄠ 代ㄉㄞˋ 古ㄍㄨˇ 婚ㄏㄨㄣ 律ㄌㄩˋ 斤ㄐㄧㄣ 溫ㄨㄣ 牢ㄌㄠˊ 答ㄉㄚˊ 級ㄐㄧˊ 較ㄐㄧㄠˋ 載ㄗㄞˋ 兵ㄅㄧㄥ 士ㄕˋ 廁ㄘㄜˋ 拿ㄋㄚˊ 旗ㄑㄧˊ 杯ㄅㄟ 汁ㄓ 汗ㄏㄢˋ 泡ㄆㄠˋ 泥ㄋㄧˊ 淨ㄐㄧㄥˋ 澡ㄗㄠˇ 熱ㄖㄜˋ 碰ㄆㄥˋ 輛ㄌㄧㄤˋ 鋒ㄈㄥ 君ㄐㄩㄣ 商ㄕㄤ 坐ㄗㄨㄛˋ 店ㄉㄧㄢˋ 排ㄆㄞˊ 末ㄇㄛˋ 貨ㄏㄨㄛˋ 闆ㄅㄢˇ 附ㄈㄨˋ 拍ㄆㄞ 畢ㄅㄧˋ`;
+搖ㄧㄠˊ 尾ㄨㄟˇ 巴ㄅㄚ 鉛ㄑㄧㄢ 筆ㄅㄧˇ 喵ㄇㄧㄠ 叫ㄐㄧㄠˋ 散ㄙㄢˋ 罵ㄇㄚˋ 喊ㄏㄢˇ 單ㄉㄢ 操ㄘㄠ 尺ㄔˇ 熊ㄒㄩㄥˊ 舞ㄨˇ 怎ㄗㄣˇ 呢˙ㄋㄜ 全ㄑㄩㄢˊ 劈ㄆㄧ 升ㄕㄥ 否ㄈㄡˇ 壯ㄓㄨㄤˋ 居ㄐㄩ 干ㄍㄢ 往ㄨㄤˇ 拉ㄌㄚ 某ㄇㄡˇ 測ㄘㄜˋ 短ㄉㄨㄢˇ 粗ㄘㄨ 若ㄖㄨㄛˋ 阻ㄗㄨˇ 陷ㄒㄧㄢˋ 領ㄌㄧㄥˇ 齡ㄌㄧㄥˊ 休ㄒㄧㄡ 佳ㄐㄧㄚ 僅ㄐㄧㄣˇ 判ㄆㄢˋ 勁ㄐㄧㄥˋ 匙ㄔˊ 鑰ㄧㄠˋ 厚ㄏㄡˋ 國ㄍㄨㄛˊ 域ㄩˋ 執ㄓˊ 夠ㄍㄡˋ 失ㄕ 察ㄔㄚˊ 少ㄕㄠˇ 屈ㄑㄩ 嶄ㄓㄢˇ 帶ㄉㄞˋ 廳ㄊㄧㄥ 彎ㄨㄢ 忽ㄏㄨ 恍ㄏㄨㄤˇ 悟ㄨˋ 憑ㄆㄧㄥˊ 或ㄏㄨㄛˋ 技ㄐㄧˋ 拇ㄇㄨˇ 指ㄓˇ 揭ㄐㄧㄝ 摸ㄇㄛ 撥ㄅㄛ 極ㄐㄧˊ 構ㄍㄡˋ 段ㄉㄨㄢˋ 湛ㄓㄢˋ 滿ㄇㄢˇ 猛ㄇㄥˇ 略ㄌㄩㄝˋ 番ㄈㄢ 異ㄧˋ 盲ㄇㄤˊ 瞎ㄒㄧㄚ 研ㄧㄢˊ 示ㄕˋ 秀ㄒㄧㄡˋ 科ㄎㄜ 究ㄐㄧㄡˋ 籃ㄌㄢˊ 耐ㄋㄞˋ 聞ㄨㄣˊ 虎ㄏㄨˇ 訊ㄒㄩㄣˋ 詳ㄒㄧㄤˊ 象ㄒㄧㄤˋ 貌ㄇㄠˋ 軀ㄑㄩ 醫ㄧ 鍵ㄐㄧㄢˋ 階ㄐㄧㄝ 雄ㄒㄩㄥˊ 霧ㄨˋ 項ㄒㄧㄤˋ 餐ㄘㄢ 首ㄕㄡˇ 馳ㄔˊ 驗ㄧㄢˋ 鴨ㄧㄚ 也ㄧㄝˇ 享ㄒㄧㄤˇ 似ㄙˋ 使ㄕˇ 侈ㄔˇ 內ㄋㄟˋ 刃ㄖㄣˋ 勵ㄌㄧˋ 半ㄅㄢˋ 即ㄐㄧˊ 吧˙ㄅㄚ 吵ㄔㄠˇ 吸ㄒㄧ 呼ㄏㄨ 囂ㄒㄧㄠ 基ㄐㄧ 堂ㄊㄤˊ 塵ㄔㄣˊ 夜ㄧㄝˋ 夫ㄈㄨ 奢ㄕㄜ 婦ㄈㄨˋ 存ㄘㄨㄣˊ 宿ㄙㄨˋ 將ㄐㄧㄤ 尖ㄐㄧㄢ 巧ㄑㄧㄠˇ 幸ㄒㄧㄥˋ 彩ㄘㄞˇ 從ㄘㄨㄥˊ 志ㄓˋ 拭ㄕˋ 授ㄕㄡˋ 掌ㄓㄤˇ 推ㄊㄨㄟ 握ㄨㄛˋ 據ㄐㄩˋ 擦ㄘㄚ 映ㄧㄥˋ 朗ㄌㄤˇ 林ㄌㄧㄣˊ 棋ㄑㄧˊ 概ㄍㄞˋ 模ㄇㄛˊ 樸ㄆㄨˊ 民ㄇㄧㄣˊ 活ㄏㄨㄛˊ 淡ㄉㄢˋ 漂ㄆㄧㄠˋ 照ㄓㄠˋ 留ㄌㄧㄡˊ 盛ㄕㄥˋ 盼ㄆㄢˋ 盾ㄉㄨㄣˋ 矛ㄇㄠˊ 福ㄈㄨˊ 等ㄉㄥˇ 習ㄒㄧˊ 聚ㄐㄩˋ 聰ㄘㄨㄥ 肆ㄙˋ 舉ㄐㄩˇ 茶ㄔㄚˊ 買ㄇㄞˇ 輯ㄐㄧˊ 迎ㄧㄥˊ 退ㄊㄨㄟˋ 邏ㄌㄨㄛˊ 鄰ㄌㄧㄣˊ 頂ㄉㄧㄥˇ 顛ㄉㄧㄢ 類ㄌㄟˋ 鬆ㄙㄨㄥ 鬧ㄋㄠˋ 鮮ㄒㄧㄢ 鼓ㄍㄨˇ 底ㄉㄧˇ 穩ㄨㄣˇ 腳ㄐㄧㄠˇ 印ㄧㄣˋ 景ㄐㄧㄥˇ 朵ㄉㄨㄛˇ 桌ㄓㄨㄛ 深ㄕㄣ 燦ㄘㄢˋ 爛ㄌㄢˋ 足ㄗㄨˊ 陽ㄧㄤˊ 雕ㄉㄧㄠ 代ㄉㄞˋ 古ㄍㄨˇ 婚ㄏㄨㄣ 律ㄌㄩˋ 斤ㄐㄧㄣ 溫ㄨㄣ 牢ㄌㄠˊ 答ㄉㄚˊ 級ㄐㄧˊ 較ㄐㄧㄠˋ 載ㄗㄞˋ 兵ㄅㄧㄥ 士ㄕˋ 廁ㄘㄜˋ 拿ㄋㄚˊ 旗ㄑㄧˊ 杯ㄅㄟ 汁ㄓ 汗ㄏㄢˋ 泡ㄆㄠˋ 泥ㄋㄧˊ 淨ㄐㄧㄥˋ 澡ㄗㄠˇ 熱ㄖㄜˋ 碰ㄆㄥˋ 輛ㄌㄧㄤˋ 鋒ㄈㄥ 君ㄐㄩㄣ 商ㄕㄤ 坐ㄗㄨㄛˋ 店ㄉㄧㄢˋ 排ㄆㄞˊ 末ㄇㄛˋ 貨ㄏㄨㄛˋ 闆ㄅㄢˇ 附ㄈㄨˋ 拍ㄆㄞ 畢ㄅㄧˋ 冬ㄉㄨㄥ 喔ㄛ 暖ㄋㄨㄢˇ 袖ㄒㄧㄡˋ 跨ㄎㄨㄚˋ 鎖ㄙㄨㄛˇ 餅ㄅㄧㄥˇ 騙ㄆㄧㄢˋ`;
 // 詞語讀音：詞語＋每個字的注音（空白分開）
 const ZYW_RAW=`獲得:ㄏㄨㄛˋ ㄉㄜˊ|得罪:ㄉㄜˊ ㄗㄨㄟˋ|住地:ㄓㄨˋ ˙ㄉㄜ|覆地:ㄈㄨˋ ˙ㄉㄜ|地方:ㄉㄧˋ ˙ㄈㄤ|
 重新:ㄔㄨㄥˊ ㄒㄧㄣ|重播:ㄔㄨㄥˊ ㄅㄛˋ|長得:ㄓㄤˇ ˙ㄉㄜ|相處:ㄒㄧㄤ ㄔㄨˇ|真相:ㄓㄣ ㄒㄧㄤˋ|睡覺:ㄕㄨㄟˋ ㄐㄧㄠˋ|
@@ -1220,7 +1252,7 @@ function build0(){
 }
 
 /* ---------- 獎勵與紀錄 ---------- */
-const UNIT_NAMES={g1:'的／得',g2:'在／再',g3:'做／作',g4:'到／道',u1:'易錯字心智圖',g6:'像／相／象',g7:'計／記／紀',g8:'衝／沖',g9:'進／近',g5:'🌟 更多易錯字'};
+const UNIT_NAMES={g1:'的／得',g2:'在／再',g3:'做／作',g4:'到／道',u1:'易錯字心智圖',g6:'像／相／象',g7:'計／記／紀',g8:'衝／沖',g9:'進／近',g10:'確／卻',g5:'🌟 更多易錯字'};
 const GAME_EVERY=3;        // 每拿到幾座獎盃，送一次遊戲時間
 const GAME_SECONDS=600;    // 一次 10 分鐘
 const LESSON_ID='LX',LESSON_NAME='易錯字特訓';
@@ -1742,6 +1774,24 @@ const GROUPS=[
   {h:'🌟 句子練一練',items:[
    ['下課後，同學們排隊走＿教室。','進'],['外面很冷，快＿來坐一坐。','進'],['他每天認真練習，功課＿步很多。','進'],['我們要一直往前＿。','進'],['商店老闆去＿貨了。','進'],['勸君更＿一杯酒。','進'],
    ['我家附＿有一座公園。','近'],['＿來天氣變冷了，要多穿衣服。','近'],['弟弟太愛看電視，眼睛＿視了。','近'],['小狗跟我很親＿。','近'],['學校離我家很＿，走路就到了。','近'],['期末考快要接＿了。','近']]},
+ ]},
+{id:'g10',tab:'確／卻',opts:['確','卻'],img:'quequ.jpg',
+ rule:`<div class="rcol"><h4>「確」（石部）：堅固、真實、沒錯、確定</h4>
+  <p>石頭又硬又穩當，所以「確」表示真實、沒有錯誤、牢靠。</p>
+  <p>常見詞語：<b class="k">確</b>定、正<b class="k">確</b>、的<b class="k">確</b>、<b class="k">確</b>實、<b class="k">確</b>認。</p>
+  <p>例：這題答案很<b class="k">確</b>定！這部電影的<b class="k">確</b>好看！</p></div>
+  <div class="rcol"><h4>「卻」（卩部）：反倒、但是、退後、推辭</h4>
+  <p>「卻」常用在句子中間，把話拐個彎。</p>
+  <p>常見詞語：<b class="k">卻</b>是、冷<b class="k">卻</b>、退<b class="k">卻</b>、推<b class="k">卻</b>、忘<b class="k">卻</b>。</p>
+  <p>例：天氣很冷，他<b class="k">卻</b>只穿短袖！烤完要先冷<b class="k">卻</b>喔！</p></div>
+  <div class="rtip">💡 怎麼記不容易錯？<br>看偏旁：石頭硬、穩當，所以「<b class="k">確</b>」跟實在、沒錯有關；「<b class="k">卻</b>」常用在句中把話拐個彎。<br>替換測試：能換成「真的／沒錯」多半是<b class="k">確</b>；能換成「但是／反倒」，或跟「退、推、冷」搭在一起，多半是<b class="k">卻</b>。<br>📌 先到「🧠 易錯字心智圖」選「確／卻」背一背，再來做題目！</div>`,
+ sections:[
+  {h:'📄 確卻詞語',words:[
+   '(確卻)[ㄑㄩㄝˋ]定[ㄉㄧㄥˋ]|確','正[ㄓㄥˋ](確卻)[ㄑㄩㄝˋ]|確','的[ㄉㄧˊ](確卻)[ㄑㄩㄝˋ]|確','(確卻)[ㄑㄩㄝˋ]實[ㄕˊ]|確','(確卻)[ㄑㄩㄝˋ]認[ㄖㄣˋ]|確','明[ㄇㄧㄥˊ](確卻)[ㄑㄩㄝˋ]|確',
+   '冷[ㄌㄥˇ](確卻)[ㄑㄩㄝˋ]|卻','退[ㄊㄨㄟˋ](確卻)[ㄑㄩㄝˋ]|卻','推[ㄊㄨㄟ](確卻)[ㄑㄩㄝˋ]|卻','忘[ㄨㄤˋ](確卻)[ㄑㄩㄝˋ]|卻']},
+  {h:'🌟 句子練一練',items:[
+   ['這題的答案很＿定。','確'],['這部電影的＿好看！','確'],['老師說我的答案是正＿的。','確'],['他說的話＿是真的，沒有騙人。','確'],['出門前要＿認門有沒有鎖好。','確'],
+   ['天氣很冷，他＿只穿短袖！','卻'],['烤完的餅乾要先冷＿喔！','卻'],['外面很冷，教室裡＿是暖暖的。','卻'],['遇到困難，他沒有退＿。','卻'],['他很想去，＿沒有時間。','卻'],['明明是跨年夜，＿不是冷冷的冬天。','卻']]},
  ]},
 {id:'g5',tab:'🌟 更多易錯字',
  rule:`<p class="rtip" style="margin-top:0">這一頁是另外補充的常見易錯字，每一組先看小口訣，再做題目！</p>`,
