@@ -286,7 +286,7 @@ details.rule summary{cursor:pointer;font-size:19px;color:#b9770e;font-weight:700
   <button data-t="g3">做／作</button>
   <button data-t="g4">到／道</button>
   <button data-t="u1">🧠 易錯字心智圖</button>
-  <button data-t="g6">像／象</button>
+  <button data-t="g6">像／相／象</button>
   <button data-t="g7">計／記／紀</button>
   <button data-t="g8">衝／沖</button>
   <button data-t="g9">進／近</button>
@@ -348,26 +348,31 @@ details.rule summary{cursor:pointer;font-size:19px;color:#b9770e;font-weight:700
   </div>
   <div class="cmode"><p class="tip" style="color:var(--muted);font-size:17px;margin-top:-6px">闖關挑戰：點 <b style="color:var(--persimmon)">？</b> 框框，從下面選出正確的詞，全部填完按繳交！</p></div>
 
-  <div class="pickbar">選一張心智圖：<button class="btn mappick on" data-k="xx" onclick="pickMap('xx')">像／象</button><button class="btn mappick" data-k="jj" onclick="pickMap('jj')">計／記／紀</button><button class="btn mappick" data-k="cc" onclick="pickMap('cc')">衝／沖</button><button class="btn mappick" data-k="jn" onclick="pickMap('jn')">進／近</button></div>
+  <div class="pickbar">選一張心智圖：<button class="btn mappick on" data-k="xx" onclick="pickMap('xx')">像／相／象</button><button class="btn mappick" data-k="jj" onclick="pickMap('jj')">計／記／紀</button><button class="btn mappick" data-k="cc" onclick="pickMap('cc')">衝／沖</button><button class="btn mappick" data-k="jn" onclick="pickMap('jn')">進／近</button></div>
   <div class="map" data-k="xx">
-    <div class="root">像？<br>象？</div>
+    <div class="root">像？相？<br>象？</div>
     <div class="branches">
       <div class="node" style="--c:var(--sky)">
-        <span class="tag">像：偏向<span class="blank">相似</span>、比擬或<span class="blank">舉例</span></span>
-        <div class="row">① 表示<span class="blank">相似</span>：<span class="blank">好像</span>、很像、<span class="blank">相像</span></div>
-        <div class="row"><span class="sub">例</span>妹妹笑起來<span class="blank">像</span>太陽一樣燦爛。</div>
+        <span class="tag">像：像不像？表示<span class="blank">相似</span>、比擬、圖像</span>
+        <div class="row">① 表示相似：<span class="blank">好像</span>、很像、<span class="blank">相像</span></div>
         <div class="row">② 表示<span class="blank">舉例</span>：<span class="blank">像是</span>、例如</div>
-        <div class="row"><span class="sub">例</span>我喜歡運動，<span class="blank">像是</span>足球、籃球和桌球。</div>
-        <div class="row">③ 表示<span class="blank">圖像</span>或人物的再現：<span class="blank">人像</span>、<span class="blank">肖像</span>、<span class="blank">雕像</span></div>
-        <div class="row">🔑 口訣：<span class="blank">像不像</span>？→ 相似、比擬、圖像</div>
+        <div class="row">③ 圖像或人物再現：<span class="blank">人像</span>、<span class="blank">肖像</span>、雕像</div>
+      </div>
+      <div class="node" style="--c:var(--leaf)">
+        <span class="tag">相：<span class="blank">相片</span>、相機與照相</span>
+        <div class="row">① 照相、相片與相機：<span class="blank">相機</span>、<span class="blank">照相</span>、照相機</div>
+        <div class="row">② <span class="blank">互相</span>、彼此互動：<span class="blank">相處</span>、相親相愛</div>
       </div>
       <div class="node" style="--c:var(--persimmon)">
-        <span class="tag">象：偏向<span class="blank">抽象</span>概念、事物的特徵</span>
-        <div class="row">① 表示<span class="blank">現象</span>、狀態：<span class="blank">氣象</span>、<span class="blank">景象</span>、天象</div>
-        <div class="row">② 表示<span class="blank">抽象</span>意義：<span class="blank">印象</span>、<span class="blank">象徵</span>、意象、<span class="blank">形象</span></div>
-        <div class="row">③ 表示文字形體：<span class="blank">象形</span>文字</div>
-        <div class="row">④ 動物：<span class="blank">大象</span>、象牙</div>
-        <div class="row">🔑 口訣：現象、印象、象徵 → 事物的<span class="blank">樣子</span>、<span class="blank">狀態</span>或抽象意義</div>
+        <span class="tag">象：象什麼？表示<span class="blank">現象</span>、抽象意義</span>
+        <div class="row">① 現象或狀態：<span class="blank">氣象</span>、<span class="blank">景象</span>、天象</div>
+        <div class="row">② 抽象意義：<span class="blank">印象</span>、<span class="blank">象徵</span>、形象</div>
+        <div class="row">③ 表示對象：拍照<span class="blank">對象</span>、說話對象</div>
+        <div class="row">④ 文字形體：<span class="blank">象形</span>文字</div>
+      </div>
+      <div class="node" style="--c:var(--gold)">
+        <span class="tag">📣 口訣</span>
+        <div class="row">像：<span class="blank">相似</span>、比擬、圖像｜相：相片、相機、照相、<span class="blank">互相</span>｜象：現象、印象、<span class="blank">對象</span>、象形文字</div>
       </div>
     </div>
   </div>
@@ -460,7 +465,7 @@ details.rule summary{cursor:pointer;font-size:19px;color:#b9770e;font-weight:700
 </section>
 
 <section id="g6">
-  <div class="bar"><h2>像／象</h2><button class="btn" onclick="buildGroup(GROUPS[4])">🔀 重新出題</button></div>
+  <div class="bar"><h2>像／相／象</h2><button class="btn" onclick="buildGroup(GROUPS[4])">🔀 重新出題</button></div>
   <details class="rule" open><summary>📖 學一學（點這裡收起來／打開）</summary><div class="rbody" id="g6r"></div></details>
   <h3>✏️ 練一練</h3>
   <div id="g6q"></div>
@@ -951,7 +956,7 @@ const ZY_RAW=`節ㄐㄧㄝˊ 外ㄨㄞˋ 生ㄕㄥ 枝ㄓ 平ㄆㄧㄥˊ 分ㄈ�
 飯ㄈㄢˋ 班ㄅㄢ 索ㄙㄨㄛˇ 暑ㄕㄨˇ 拜ㄅㄞˋ 訪ㄈㄤˇ 束ㄕㄨˋ 爺ㄧㄝˊ 遍ㄅㄧㄢˋ 貓ㄇㄠ 洗ㄒㄧˇ 花ㄏㄨㄚ 曲ㄑㄩˇ 運ㄩㄣˋ 趕ㄍㄢˇ 業ㄧㄝˋ 術ㄕㄨˋ 室ㄕˋ 藥ㄧㄠˋ 幫ㄅㄤ
 幅ㄈㄨˊ 互ㄏㄨˋ 昨ㄗㄨㄛˊ 夢ㄇㄥˋ 勞ㄌㄠˊ 卡ㄎㄚˇ 片ㄆㄧㄢˋ 八ㄅㄚ 碗ㄨㄢˇ 味ㄨㄟˋ 嗎˙ㄇㄚ 馬ㄇㄚˇ 路ㄌㄨˋ 弄ㄋㄨㄥˋ 壞ㄏㄨㄞˋ 完ㄨㄢˊ 功ㄍㄨㄥ 打ㄉㄚˇ 始ㄕˇ 臺ㄊㄞˊ
 穿ㄔㄨㄢ 紅ㄏㄨㄥˊ 雨ㄩˇ 記ㄐㄧˋ 帽ㄇㄠˋ 鏡ㄐㄧㄥˋ 紙ㄓˇ 支ㄓ 錶ㄅㄧㄠˇ 傘ㄙㄢˇ 山ㄕㄢ 河ㄏㄜˊ 橋ㄑㄧㄠˊ 草ㄘㄠˇ 隻ㄓ 雲ㄩㄣˊ 棉ㄇㄧㄢˊ 糖ㄊㄤˊ 鼻ㄅㄧˊ 狗ㄍㄡˇ
-搖ㄧㄠˊ 尾ㄨㄟˇ 巴ㄅㄚ 鉛ㄑㄧㄢ 筆ㄅㄧˇ 喵ㄇㄧㄠ 叫ㄐㄧㄠˋ 散ㄙㄢˋ 罵ㄇㄚˋ 喊ㄏㄢˇ 單ㄉㄢ 操ㄘㄠ 尺ㄔˇ 熊ㄒㄩㄥˊ 舞ㄨˇ 怎ㄗㄣˇ 呢˙ㄋㄜ 全ㄑㄩㄢˊ 劈ㄆㄧ 升ㄕㄥ 否ㄈㄡˇ 壯ㄓㄨㄤˋ 居ㄐㄩ 干ㄍㄢ 往ㄨㄤˇ 拉ㄌㄚ 某ㄇㄡˇ 測ㄘㄜˋ 短ㄉㄨㄢˇ 粗ㄘㄨ 若ㄖㄨㄛˋ 阻ㄗㄨˇ 陷ㄒㄧㄢˋ 領ㄌㄧㄥˇ 齡ㄌㄧㄥˊ 休ㄒㄧㄡ 佳ㄐㄧㄚ 僅ㄐㄧㄣˇ 判ㄆㄢˋ 勁ㄐㄧㄥˋ 匙ㄔˊ 鑰ㄧㄠˋ 厚ㄏㄡˋ 國ㄍㄨㄛˊ 域ㄩˋ 執ㄓˊ 夠ㄍㄡˋ 失ㄕ 察ㄔㄚˊ 少ㄕㄠˇ 屈ㄑㄩ 嶄ㄓㄢˇ 帶ㄉㄞˋ 廳ㄊㄧㄥ 彎ㄨㄢ 忽ㄏㄨ 恍ㄏㄨㄤˇ 悟ㄨˋ 憑ㄆㄧㄥˊ 或ㄏㄨㄛˋ 技ㄐㄧˋ 拇ㄇㄨˇ 指ㄓˇ 揭ㄐㄧㄝ 摸ㄇㄛ 撥ㄅㄛ 極ㄐㄧˊ 構ㄍㄡˋ 段ㄉㄨㄢˋ 湛ㄓㄢˋ 滿ㄇㄢˇ 猛ㄇㄥˇ 略ㄌㄩㄝˋ 番ㄈㄢ 異ㄧˋ 盲ㄇㄤˊ 瞎ㄒㄧㄚ 研ㄧㄢˊ 示ㄕˋ 秀ㄒㄧㄡˋ 科ㄎㄜ 究ㄐㄧㄡˋ 籃ㄌㄢˊ 耐ㄋㄞˋ 聞ㄨㄣˊ 虎ㄏㄨˇ 訊ㄒㄩㄣˋ 詳ㄒㄧㄤˊ 象ㄒㄧㄤˋ 貌ㄇㄠˋ 軀ㄑㄩ 醫ㄧ 鍵ㄐㄧㄢˋ 階ㄐㄧㄝ 雄ㄒㄩㄥˊ 霧ㄨˋ 項ㄒㄧㄤˋ 餐ㄘㄢ 首ㄕㄡˇ 馳ㄔˊ 驗ㄧㄢˋ 鴨ㄧㄚ 也ㄧㄝˇ 享ㄒㄧㄤˇ 似ㄙˋ 使ㄕˇ 侈ㄔˇ 內ㄋㄟˋ 刃ㄖㄣˋ 勵ㄌㄧˋ 半ㄅㄢˋ 即ㄐㄧˊ 吧˙ㄅㄚ 吵ㄔㄠˇ 吸ㄒㄧ 呼ㄏㄨ 囂ㄒㄧㄠ 基ㄐㄧ 堂ㄊㄤˊ 塵ㄔㄣˊ 夜ㄧㄝˋ 夫ㄈㄨ 奢ㄕㄜ 婦ㄈㄨˋ 存ㄘㄨㄣˊ 宿ㄙㄨˋ 將ㄐㄧㄤ 尖ㄐㄧㄢ 巧ㄑㄧㄠˇ 幸ㄒㄧㄥˋ 彩ㄘㄞˇ 從ㄘㄨㄥˊ 志ㄓˋ 拭ㄕˋ 授ㄕㄡˋ 掌ㄓㄤˇ 推ㄊㄨㄟ 握ㄨㄛˋ 據ㄐㄩˋ 擦ㄘㄚ 映ㄧㄥˋ 朗ㄌㄤˇ 林ㄌㄧㄣˊ 棋ㄑㄧˊ 概ㄍㄞˋ 模ㄇㄛˊ 樸ㄆㄨˊ 民ㄇㄧㄣˊ 活ㄏㄨㄛˊ 淡ㄉㄢˋ 漂ㄆㄧㄠˋ 照ㄓㄠˋ 留ㄌㄧㄡˊ 盛ㄕㄥˋ 盼ㄆㄢˋ 盾ㄉㄨㄣˋ 矛ㄇㄠˊ 福ㄈㄨˊ 等ㄉㄥˇ 習ㄒㄧˊ 聚ㄐㄩˋ 聰ㄘㄨㄥ 肆ㄙˋ 舉ㄐㄩˇ 茶ㄔㄚˊ 買ㄇㄞˇ 輯ㄐㄧˊ 迎ㄧㄥˊ 退ㄊㄨㄟˋ 邏ㄌㄨㄛˊ 鄰ㄌㄧㄣˊ 頂ㄉㄧㄥˇ 顛ㄉㄧㄢ 類ㄌㄟˋ 鬆ㄙㄨㄥ 鬧ㄋㄠˋ 鮮ㄒㄧㄢ 鼓ㄍㄨˇ 底ㄉㄧˇ 穩ㄨㄣˇ 腳ㄐㄧㄠˇ 印ㄧㄣˋ 景ㄐㄧㄥˇ 朵ㄉㄨㄛˇ 桌ㄓㄨㄛ 深ㄕㄣ 燦ㄘㄢˋ 爛ㄌㄢˋ 足ㄗㄨˊ 陽ㄧㄤˊ 雕ㄉㄧㄠ 代ㄉㄞˋ 古ㄍㄨˇ 婚ㄏㄨㄣ 律ㄌㄩˋ 斤ㄐㄧㄣ 溫ㄨㄣ 牢ㄌㄠˊ 答ㄉㄚˊ 級ㄐㄧˊ 較ㄐㄧㄠˋ 載ㄗㄞˋ 兵ㄅㄧㄥ 士ㄕˋ 廁ㄘㄜˋ 拿ㄋㄚˊ 旗ㄑㄧˊ 杯ㄅㄟ 汁ㄓ 汗ㄏㄢˋ 泡ㄆㄠˋ 泥ㄋㄧˊ 淨ㄐㄧㄥˋ 澡ㄗㄠˇ 熱ㄖㄜˋ 碰ㄆㄥˋ 輛ㄌㄧㄤˋ 鋒ㄈㄥ 君ㄐㄩㄣ 商ㄕㄤ 坐ㄗㄨㄛˋ 店ㄉㄧㄢˋ 排ㄆㄞˊ 末ㄇㄛˋ 貨ㄏㄨㄛˋ 闆ㄅㄢˇ 附ㄈㄨˋ`;
+搖ㄧㄠˊ 尾ㄨㄟˇ 巴ㄅㄚ 鉛ㄑㄧㄢ 筆ㄅㄧˇ 喵ㄇㄧㄠ 叫ㄐㄧㄠˋ 散ㄙㄢˋ 罵ㄇㄚˋ 喊ㄏㄢˇ 單ㄉㄢ 操ㄘㄠ 尺ㄔˇ 熊ㄒㄩㄥˊ 舞ㄨˇ 怎ㄗㄣˇ 呢˙ㄋㄜ 全ㄑㄩㄢˊ 劈ㄆㄧ 升ㄕㄥ 否ㄈㄡˇ 壯ㄓㄨㄤˋ 居ㄐㄩ 干ㄍㄢ 往ㄨㄤˇ 拉ㄌㄚ 某ㄇㄡˇ 測ㄘㄜˋ 短ㄉㄨㄢˇ 粗ㄘㄨ 若ㄖㄨㄛˋ 阻ㄗㄨˇ 陷ㄒㄧㄢˋ 領ㄌㄧㄥˇ 齡ㄌㄧㄥˊ 休ㄒㄧㄡ 佳ㄐㄧㄚ 僅ㄐㄧㄣˇ 判ㄆㄢˋ 勁ㄐㄧㄥˋ 匙ㄔˊ 鑰ㄧㄠˋ 厚ㄏㄡˋ 國ㄍㄨㄛˊ 域ㄩˋ 執ㄓˊ 夠ㄍㄡˋ 失ㄕ 察ㄔㄚˊ 少ㄕㄠˇ 屈ㄑㄩ 嶄ㄓㄢˇ 帶ㄉㄞˋ 廳ㄊㄧㄥ 彎ㄨㄢ 忽ㄏㄨ 恍ㄏㄨㄤˇ 悟ㄨˋ 憑ㄆㄧㄥˊ 或ㄏㄨㄛˋ 技ㄐㄧˋ 拇ㄇㄨˇ 指ㄓˇ 揭ㄐㄧㄝ 摸ㄇㄛ 撥ㄅㄛ 極ㄐㄧˊ 構ㄍㄡˋ 段ㄉㄨㄢˋ 湛ㄓㄢˋ 滿ㄇㄢˇ 猛ㄇㄥˇ 略ㄌㄩㄝˋ 番ㄈㄢ 異ㄧˋ 盲ㄇㄤˊ 瞎ㄒㄧㄚ 研ㄧㄢˊ 示ㄕˋ 秀ㄒㄧㄡˋ 科ㄎㄜ 究ㄐㄧㄡˋ 籃ㄌㄢˊ 耐ㄋㄞˋ 聞ㄨㄣˊ 虎ㄏㄨˇ 訊ㄒㄩㄣˋ 詳ㄒㄧㄤˊ 象ㄒㄧㄤˋ 貌ㄇㄠˋ 軀ㄑㄩ 醫ㄧ 鍵ㄐㄧㄢˋ 階ㄐㄧㄝ 雄ㄒㄩㄥˊ 霧ㄨˋ 項ㄒㄧㄤˋ 餐ㄘㄢ 首ㄕㄡˇ 馳ㄔˊ 驗ㄧㄢˋ 鴨ㄧㄚ 也ㄧㄝˇ 享ㄒㄧㄤˇ 似ㄙˋ 使ㄕˇ 侈ㄔˇ 內ㄋㄟˋ 刃ㄖㄣˋ 勵ㄌㄧˋ 半ㄅㄢˋ 即ㄐㄧˊ 吧˙ㄅㄚ 吵ㄔㄠˇ 吸ㄒㄧ 呼ㄏㄨ 囂ㄒㄧㄠ 基ㄐㄧ 堂ㄊㄤˊ 塵ㄔㄣˊ 夜ㄧㄝˋ 夫ㄈㄨ 奢ㄕㄜ 婦ㄈㄨˋ 存ㄘㄨㄣˊ 宿ㄙㄨˋ 將ㄐㄧㄤ 尖ㄐㄧㄢ 巧ㄑㄧㄠˇ 幸ㄒㄧㄥˋ 彩ㄘㄞˇ 從ㄘㄨㄥˊ 志ㄓˋ 拭ㄕˋ 授ㄕㄡˋ 掌ㄓㄤˇ 推ㄊㄨㄟ 握ㄨㄛˋ 據ㄐㄩˋ 擦ㄘㄚ 映ㄧㄥˋ 朗ㄌㄤˇ 林ㄌㄧㄣˊ 棋ㄑㄧˊ 概ㄍㄞˋ 模ㄇㄛˊ 樸ㄆㄨˊ 民ㄇㄧㄣˊ 活ㄏㄨㄛˊ 淡ㄉㄢˋ 漂ㄆㄧㄠˋ 照ㄓㄠˋ 留ㄌㄧㄡˊ 盛ㄕㄥˋ 盼ㄆㄢˋ 盾ㄉㄨㄣˋ 矛ㄇㄠˊ 福ㄈㄨˊ 等ㄉㄥˇ 習ㄒㄧˊ 聚ㄐㄩˋ 聰ㄘㄨㄥ 肆ㄙˋ 舉ㄐㄩˇ 茶ㄔㄚˊ 買ㄇㄞˇ 輯ㄐㄧˊ 迎ㄧㄥˊ 退ㄊㄨㄟˋ 邏ㄌㄨㄛˊ 鄰ㄌㄧㄣˊ 頂ㄉㄧㄥˇ 顛ㄉㄧㄢ 類ㄌㄟˋ 鬆ㄙㄨㄥ 鬧ㄋㄠˋ 鮮ㄒㄧㄢ 鼓ㄍㄨˇ 底ㄉㄧˇ 穩ㄨㄣˇ 腳ㄐㄧㄠˇ 印ㄧㄣˋ 景ㄐㄧㄥˇ 朵ㄉㄨㄛˇ 桌ㄓㄨㄛ 深ㄕㄣ 燦ㄘㄢˋ 爛ㄌㄢˋ 足ㄗㄨˊ 陽ㄧㄤˊ 雕ㄉㄧㄠ 代ㄉㄞˋ 古ㄍㄨˇ 婚ㄏㄨㄣ 律ㄌㄩˋ 斤ㄐㄧㄣ 溫ㄨㄣ 牢ㄌㄠˊ 答ㄉㄚˊ 級ㄐㄧˊ 較ㄐㄧㄠˋ 載ㄗㄞˋ 兵ㄅㄧㄥ 士ㄕˋ 廁ㄘㄜˋ 拿ㄋㄚˊ 旗ㄑㄧˊ 杯ㄅㄟ 汁ㄓ 汗ㄏㄢˋ 泡ㄆㄠˋ 泥ㄋㄧˊ 淨ㄐㄧㄥˋ 澡ㄗㄠˇ 熱ㄖㄜˋ 碰ㄆㄥˋ 輛ㄌㄧㄤˋ 鋒ㄈㄥ 君ㄐㄩㄣ 商ㄕㄤ 坐ㄗㄨㄛˋ 店ㄉㄧㄢˋ 排ㄆㄞˊ 末ㄇㄛˋ 貨ㄏㄨㄛˋ 闆ㄅㄢˇ 附ㄈㄨˋ 拍ㄆㄞ 畢ㄅㄧˋ`;
 // 詞語讀音：詞語＋每個字的注音（空白分開）
 const ZYW_RAW=`獲得:ㄏㄨㄛˋ ㄉㄜˊ|得罪:ㄉㄜˊ ㄗㄨㄟˋ|住地:ㄓㄨˋ ˙ㄉㄜ|覆地:ㄈㄨˋ ˙ㄉㄜ|地方:ㄉㄧˋ ˙ㄈㄤ|
 重新:ㄔㄨㄥˊ ㄒㄧㄣ|重播:ㄔㄨㄥˊ ㄅㄛˋ|長得:ㄓㄤˇ ˙ㄉㄜ|相處:ㄒㄧㄤ ㄔㄨˇ|真相:ㄓㄣ ㄒㄧㄤˋ|睡覺:ㄕㄨㄟˋ ㄐㄧㄠˋ|
@@ -1215,7 +1220,7 @@ function build0(){
 }
 
 /* ---------- 獎勵與紀錄 ---------- */
-const UNIT_NAMES={g1:'的／得',g2:'在／再',g3:'做／作',g4:'到／道',u1:'易錯字心智圖',g6:'像／象',g7:'計／記／紀',g8:'衝／沖',g9:'進／近',g5:'🌟 更多易錯字'};
+const UNIT_NAMES={g1:'的／得',g2:'在／再',g3:'做／作',g4:'到／道',u1:'易錯字心智圖',g6:'像／相／象',g7:'計／記／紀',g8:'衝／沖',g9:'進／近',g5:'🌟 更多易錯字'};
 const GAME_EVERY=3;        // 每拿到幾座獎盃，送一次遊戲時間
 const GAME_SECONDS=600;    // 一次 10 分鐘
 const LESSON_ID='LX',LESSON_NAME='易錯字特訓';
@@ -1655,29 +1660,29 @@ const GROUPS=[
    '(到道)[ㄉㄠˋ]時[ㄕˊ]|到','(到道)[ㄉㄠˋ]喜[ㄒㄧˇ]|道','(到道)[ㄉㄠˋ]家[ㄐㄧㄚ]思[ㄙ]想[ㄒㄧㄤˇ]|道','(到道)[ㄉㄠˋ]家[ㄐㄧㄚ]了[ㄌㄜ˙]|到']},
   {h:'🌟 句子練一練',items:[['我八點就＿學校了。','到'],['這碗湯的味＿很香。','道'],['你知＿明天要考試嗎？','道'],['過馬路要走人行＿。','道'],['弄壞了東西，要跟別人＿歉。','道'],['我想＿一個好方法。','到']]},
  ]},
-{id:'g6',tab:'像／象',opts:['像','象'],img:'xiangxiang.png',
- rule:`<div class="rcol"><h4>「像」：偏向相似、比擬或舉例</h4>
-  <p>① 表示相似：好<b class="k">像</b>、很<b class="k">像</b>、相<b class="k">像</b>。<br>　例：妹妹笑起來<b class="k">像</b>太陽一樣燦爛。天上的雲朵<b class="k">像</b>一隻小狗。</p>
+{id:'g6',tab:'像／相／象',opts:['像','相','象'],img:'xiangxiang2.jpg',
+ rule:`<div class="rcol"><h4>「像」：像不像？表示相似、比擬、圖像</h4>
+  <p>① 表示相似：好<b class="k">像</b>、很<b class="k">像</b>、相<b class="k">像</b>。<br>　例：妹妹笑起來<b class="k">像</b>太陽一樣燦爛。</p>
   <p>② 表示舉例：<b class="k">像</b>是、例如。<br>　例：我喜歡運動，<b class="k">像</b>是足球、籃球和桌球。</p>
-  <p>③ 表示圖像或人物的再現：圖<b class="k">像</b>、人<b class="k">像</b>、肖<b class="k">像</b>、雕<b class="k">像</b>。</p></div>
-  <div class="rcol"><h4>「象」：偏向抽象概念、事物的特徵或固定用語</h4>
-  <p>① 表示現象、狀態：現<b class="k">象</b>、氣<b class="k">象</b>、景<b class="k">象</b>、天<b class="k">象</b>。</p>
-  <p>② 表示抽象意義：印<b class="k">象</b>、<b class="k">象</b>徵、意<b class="k">象</b>、形<b class="k">象</b>。</p>
-  <p>③ 表示文字形體：<b class="k">象</b>形（<b class="k">象</b>形文字）。</p>
-  <p>④ 動物：大<b class="k">象</b>、<b class="k">象</b>牙、<b class="k">象</b>鼻子；固定用語：<b class="k">象</b>棋、對<b class="k">象</b>。</p></div>
-  <div class="rtip">💡 記憶口訣：<b class="k">像</b>：像不像？→ 聯想到相似、比擬、圖像。　<b class="k">象</b>：現象、印象、象徵 → 聯想到事物的樣子、狀態或抽象意義。<br>📌 先到「🧠 易錯字心智圖」選「像／象」背一背，再來做題目！</div>`,
+  <p>③ 圖像或人物再現：圖<b class="k">像</b>、人<b class="k">像</b>、肖<b class="k">像</b>、雕<b class="k">像</b>。</p></div>
+  <div class="rcol"><h4>「相」：相片、相機與照相</h4>
+  <p>① 照相、相片與相機：<b class="k">相</b>片、<b class="k">相</b>機、照<b class="k">相</b>、照<b class="k">相</b>機。<br>　例：用<b class="k">相</b>機拍張好<b class="k">相</b>片！</p>
+  <p>② 互相、彼此互動：互<b class="k">相</b>、<b class="k">相</b>處、<b class="k">相</b>親<b class="k">相</b>愛。<br>　例：我們要互<b class="k">相</b>幫忙、好好<b class="k">相</b>處！</p></div>
+  <div class="rcol"><h4>「象」：象什麼？表示現象、抽象意義</h4>
+  <p>① 現象或狀態：現<b class="k">象</b>、氣<b class="k">象</b>、景<b class="k">象</b>、天<b class="k">象</b>。</p>
+  <p>② 抽象意義：印<b class="k">象</b>、<b class="k">象</b>徵、意<b class="k">象</b>、形<b class="k">象</b>。</p>
+  <p>③ 對象（目標、對話或拍照的人）：拍照對<b class="k">象</b>、說話對<b class="k">象</b>。</p>
+  <p>④ 文字形體：<b class="k">象</b>形（<b class="k">象</b>形文字）。⑤ 動物：大<b class="k">象</b>、<b class="k">象</b>牙；<b class="k">象</b>棋。</p></div>
+  <div class="rtip">📣 口訣：<b class="k">像</b>：相似、比擬、圖像｜<b class="k">相</b>：相片、相機、照相、互相｜<b class="k">象</b>：現象、印象、對象、象形文字<br>📌 先到「🧠 易錯字心智圖」選「像／相／象」背一背，再來做題目！</div>`,
  sections:[
-  {h:'📄 像象詞語',words:[
-   '好[ㄏㄠˇ](像象)[ㄒㄧㄤˋ]|像','很[ㄏㄣˇ](像象)[ㄒㄧㄤˋ]|像','相[ㄒㄧㄤ](像象)[ㄒㄧㄤˋ]|像','(像象)[ㄒㄧㄤˋ]是[ㄕˋ]|像',
-   '圖[ㄊㄨˊ](像象)[ㄒㄧㄤˋ]|像','人[ㄖㄣˊ](像象)[ㄒㄧㄤˋ]|像','肖[ㄒㄧㄠˋ](像象)[ㄒㄧㄤˋ]|像','雕[ㄉㄧㄠ](像象)[ㄒㄧㄤˋ]|像','畫[ㄏㄨㄚˋ](像象)[ㄒㄧㄤˋ]|像',
-   '現[ㄒㄧㄢˋ](像象)[ㄒㄧㄤˋ]|象','氣[ㄑㄧˋ](像象)[ㄒㄧㄤˋ]|象','景[ㄐㄧㄥˇ](像象)[ㄒㄧㄤˋ]|象','天[ㄊㄧㄢ](像象)[ㄒㄧㄤˋ]|象',
-   '印[ㄧㄣˋ](像象)[ㄒㄧㄤˋ]|象','(像象)[ㄒㄧㄤˋ]徵[ㄓㄥ]|象','意[ㄧˋ](像象)[ㄒㄧㄤˋ]|象','形[ㄒㄧㄥˊ](像象)[ㄒㄧㄤˋ]|象',
-   '(像象)[ㄒㄧㄤˋ]形[ㄒㄧㄥˊ]文[ㄨㄣˊ]字[ㄗˋ]|象','大[ㄉㄚˋ](像象)[ㄒㄧㄤˋ]|象','(像象)[ㄒㄧㄤˋ]牙[ㄧㄚˊ]|象','(像象)[ㄒㄧㄤˋ]棋[ㄑㄧˊ]|象','對[ㄉㄨㄟˋ](像象)[ㄒㄧㄤˋ]|象']},
+  {h:'📄 像相象詞語',words:[
+   '好[ㄏㄠˇ](像相象)[]|像','很[ㄏㄣˇ](像相象)[]|像','相[ㄒㄧㄤ](像相象)[]|像','(像相象)[]是[ㄕˋ]|像','圖[ㄊㄨˊ](像相象)[]|像','人[ㄖㄣˊ](像相象)[]|像','肖[ㄒㄧㄠˋ](像相象)[]|像','雕[ㄉㄧㄠ](像相象)[]|像',
+   '(像相象)[]片[ㄆㄧㄢˋ]|相','(像相象)[]機[ㄐㄧ]|相','照[ㄓㄠˋ](像相象)[]|相','照[ㄓㄠˋ](像相象)[]機[ㄐㄧ]|相','互[ㄏㄨˋ](像相象)[]|相','(像相象)[]處[ㄔㄨˇ]|相','(像相象)[]反[ㄈㄢˇ]|相',
+   '現[ㄒㄧㄢˋ](像相象)[]|象','氣[ㄑㄧˋ](像相象)[]|象','景[ㄐㄧㄥˇ](像相象)[]|象','印[ㄧㄣˋ](像相象)[]|象','(像相象)[]徵[ㄓㄥ]|象','形[ㄒㄧㄥˊ](像相象)[]|象','對[ㄉㄨㄟˋ](像相象)[]|象','(像相象)[]形[ㄒㄧㄥˊ]文[ㄨㄣˊ]字[ㄗˋ]|象','大[ㄉㄚˋ](像相象)[]|象','(像相象)[]棋[ㄑㄧˊ]|象']},
   {h:'🌟 句子練一練',items:[
-   ['妹妹笑起來＿太陽一樣燦爛。','像'],['天上的雲朵＿一隻小狗。','像'],['我喜歡運動，＿是足球、籃球和桌球。','像'],
-   ['妹妹長得很＿媽媽。','像'],['公園裡有一座爺爺的雕＿。','像'],['他跑得＿風一樣快。','像'],
-   ['今天的景＿真美！','象'],['這是我最深刻的印＿。','象'],['這是＿形文字。','象'],
-   ['明天的氣＿報告說會下雨。','象'],['動物園裡有一隻大＿。','象'],['＿鼻子長長的。','象']]},
+   ['妹妹笑起來＿太陽一樣燦爛。','像'],['天上的雲朵＿一隻小狗。','像'],['我喜歡運動，＿是足球、籃球和桌球。','像'],['妹妹長得很＿媽媽。','像'],['公園裡有一座爺爺的雕＿。','像'],
+   ['用相機拍張好＿片！','相'],['爸爸拿出＿機，幫我們拍照。','相'],['畢業那天，全班一起照＿。','相'],['同學之間要互＿幫忙。','相'],['和好朋友要好好＿處。','相'],
+   ['今天的景＿真美！','象'],['這是我最深刻的印＿。','象'],['這是＿形文字。','象'],['明天的氣＿報告說會下雨。','象'],['他是我的拍照對＿。','象'],['動物園裡有一隻大＿。','象']]},
  ]},
 {id:'g7',tab:'計／記／紀',opts:['計','記','紀'],img:'jijiji.png',
  rule:`<div class="rcol"><h4>「計」：動腦筋，算一算！</h4>
