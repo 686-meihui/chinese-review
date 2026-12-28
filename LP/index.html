@@ -275,6 +275,16 @@ details.rule summary{cursor:pointer;font-size:19px;color:#b9770e;font-weight:700
 .zno{color:var(--persimmon);font-size:1.15em}
 .flowbox{flex:1 1 100%;text-align:center;margin-bottom:8px}.flowbox .rimg{max-width:560px;width:100%}
 .rhyme{font-size:22px;line-height:1.9;font-weight:700;color:#7a4a12}
+.vbox{writing-mode:vertical-rl;display:block;height:330px;margin:10px auto 4px;padding:6px 10px;background:#fffdf6;border:2px dashed #e7cf9a;border-radius:12px;width:max-content;max-width:100%;overflow-x:auto}
+.vbox .zc,.vbox .zp,.vbox .hole,.vbox .filled,.vbox .vbad,.vbox b{writing-mode:horizontal-tb;display:inline-flex;align-items:center;justify-content:center}
+.vbox .zp,.vbox .filled,.vbox .vbad{font-size:32px;line-height:1.2;width:38px}
+.vbox .zp,.vbox .vbad{color:#3a2a1a}
+.vbox .hole{width:38px;height:40px;margin:3px 0;border:2px solid var(--persimmon);border-radius:8px;font-size:32px;line-height:1}
+.vbox .filled{color:var(--leaf);font-weight:700}
+.vbox .pnc .ch{text-decoration:none;box-shadow:-3px 0 0 #3a2a1a}
+.vdemo{height:auto;font-size:30px;margin:6px auto}.vdemo b{font-size:30px}
+.hvcmp{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;text-align:center}.hvcmp>div{flex:1 1 180px}
+.hvt{font-weight:700;color:#7a4a12;margin-bottom:4px}.hvh{font-size:26px;margin:10px 0;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -289,6 +299,7 @@ details.rule summary{cursor:pointer;font-size:19px;color:#b9770e;font-weight:700
   <button data-t="g2">驚嘆號「！」</button>
   <button data-t="g3">冒號「：」</button>
   <button data-t="g4">引號「　」</button>
+  <button data-t="g4v">直式引號</button>
   <button data-t="g5">專名號</button>
   <button data-t="g6">刪節號「……」</button>
   <button data-t="g7">🏆 課文挑戰一</button>
@@ -335,6 +346,7 @@ details.rule summary{cursor:pointer;font-size:19px;color:#b9770e;font-weight:700
         <span class="tag"><span class="blank">引號</span>「　」</span>
         <div class="row">四方臉，真可喜，引用<span class="blank">說的話</span>，他來告訴你。</div>
         <div class="row">引號裡面再用引號，用<span class="blank">雙引號</span>『　』</div>
+        <div class="row">直式：上引號像<span class="blank">７</span>，下引號像<span class="blank">Ｌ</span></div>
       </div>
       <div class="node" style="--c:var(--sky)">
         <span class="tag"><span class="blank">專名號</span>（一條直線）</span>
@@ -387,8 +399,17 @@ details.rule summary{cursor:pointer;font-size:19px;color:#b9770e;font-weight:700
   <div class="score"></div>
 </section>
 
+<section id="g4v">
+  <div class="bar"><h2>直式引號</h2><button class="btn" onclick="buildGroup(GROUPS[4])">🔀 重新出題</button></div>
+  <details class="rule" open><summary>📖 學一學（點這裡收起來／打開）</summary><div class="rbody" id="g4vr"></div></details>
+  <h3>✏️ 練一練</h3>
+  <div id="g4vq"></div>
+  <div class="done"></div>
+  <div class="score"></div>
+</section>
+
 <section id="g5">
-  <div class="bar"><h2>專名號</h2><button class="btn" onclick="buildGroup(GROUPS[4])">🔀 重新出題</button></div>
+  <div class="bar"><h2>專名號</h2><button class="btn" onclick="buildGroup(GROUPS[5])">🔀 重新出題</button></div>
   <details class="rule" open><summary>📖 學一學（點這裡收起來／打開）</summary><div class="rbody" id="g5r"></div></details>
   <h3>✏️ 練一練</h3>
   <div id="g5q"></div>
@@ -397,7 +418,7 @@ details.rule summary{cursor:pointer;font-size:19px;color:#b9770e;font-weight:700
 </section>
 
 <section id="g6">
-  <div class="bar"><h2>刪節號「……」</h2><button class="btn" onclick="buildGroup(GROUPS[5])">🔀 重新出題</button></div>
+  <div class="bar"><h2>刪節號「……」</h2><button class="btn" onclick="buildGroup(GROUPS[6])">🔀 重新出題</button></div>
   <details class="rule" open><summary>📖 學一學（點這裡收起來／打開）</summary><div class="rbody" id="g6r"></div></details>
   <h3>✏️ 練一練</h3>
   <div id="g6q"></div>
@@ -406,7 +427,7 @@ details.rule summary{cursor:pointer;font-size:19px;color:#b9770e;font-weight:700
 </section>
 
 <section id="g7">
-  <div class="bar"><h2>🏆 課文挑戰一</h2><button class="btn" onclick="buildGroup(GROUPS[6])">🔀 重新出題</button></div>
+  <div class="bar"><h2>🏆 課文挑戰一</h2><button class="btn" onclick="buildGroup(GROUPS[7])">🔀 重新出題</button></div>
   <details class="rule" open><summary>📖 學一學（點這裡收起來／打開）</summary><div class="rbody" id="g7r"></div></details>
   <h3>✏️ 練一練</h3>
   <div id="g7q"></div>
@@ -415,7 +436,7 @@ details.rule summary{cursor:pointer;font-size:19px;color:#b9770e;font-weight:700
 </section>
 
 <section id="g8">
-  <div class="bar"><h2>🏆 課文挑戰二</h2><button class="btn" onclick="buildGroup(GROUPS[7])">🔀 重新出題</button></div>
+  <div class="bar"><h2>🏆 課文挑戰二</h2><button class="btn" onclick="buildGroup(GROUPS[8])">🔀 重新出題</button></div>
   <details class="rule" open><summary>📖 學一學（點這裡收起來／打開）</summary><div class="rbody" id="g8r"></div></details>
   <h3>✏️ 練一練</h3>
   <div id="g8q"></div>
@@ -833,7 +854,7 @@ document.querySelectorAll('#u2 .subtabs button').forEach(b=>b.onclick=()=>{
 
 /* ---------- 注音（成語、詞語替換用）---------- */
 // 注音字表（預設讀音）＋ 詞語讀音（多音字、輕聲）
-const ZY_RAW=`九ㄐㄧㄡˇ 伴ㄅㄢˋ 冒ㄇㄠˋ 刪ㄕㄢ 吐ㄊㄨˇ 呀˙ㄧㄚ 呵˙ㄛ 啊˙ㄚ 嘆ㄊㄢˋ 嚇ㄒㄧㄚˋ 四ㄙˋ 埔ㄆㄨˇ 堡ㄅㄠˇ 夾ㄐㄧㄚˊ 婆ㄆㄛˊ 季ㄐㄧˋ 它ㄊㄚ 寒ㄏㄢˊ 屋ㄨ 掃ㄙㄠˇ 旁ㄆㄤˊ 曹ㄘㄠˊ 板ㄅㄢˇ 柿ㄕˋ 梨ㄌㄧˊ 梯ㄊㄧ 棒ㄅㄤˋ 森ㄙㄣ 標ㄅㄧㄠ 橡ㄒㄧㄤˋ 橫ㄏㄥˊ 沖ㄔㄨㄥ 洋ㄧㄤˊ 海ㄏㄞˇ 溜ㄌㄧㄡ 滑ㄏㄨㄚˊ 灣ㄨㄢ 烏ㄨ 王ㄨㄤˊ 珍ㄓㄣ 珠ㄓㄨ 疊ㄉㄧㄝˊ 盒ㄏㄜˊ 盪ㄉㄤˋ 砍ㄎㄢˇ 祝ㄓㄨˋ 秤ㄔㄥˋ 竟ㄐㄧㄥˋ 糕ㄍㄠ 紀ㄐㄧˋ 紫ㄗˇ 翹ㄑㄧㄠˋ 肉ㄖㄡˋ 腐ㄈㄨˇ 臭ㄔㄡˋ 芝ㄓ 茄ㄑㄧㄝˊ 菜ㄘㄞˋ 藍ㄌㄢˊ 號ㄏㄠˋ 蛋ㄉㄢˋ 螂ㄌㄤˊ 蟑ㄓㄤ 訣ㄐㄩㄝˊ 誰ㄕㄟˊ 豆ㄉㄡˋ 躲ㄉㄨㄛˇ 送ㄙㄨㄥˋ 適ㄕˋ 針ㄓㄣ 雪ㄒㄩㄝˇ 鞦ㄑㄧㄡ 韆ㄑㄧㄢ 顆ㄎㄜ 魚ㄩˊ 鴉ㄧㄚ 麻ㄇㄚˊ 黃ㄏㄨㄤˊ 除ㄔㄨˊ 線ㄒㄧㄢˋ 北ㄅㄟˇ 圓ㄩㄢˊ 裳ㄕㄤ 邊ㄅㄧㄢ 差ㄔㄚˋ 便ㄅㄧㄢˋ 節ㄐㄧㄝˊ 外ㄨㄞˋ 生ㄕㄥ 枝ㄓ 平ㄆㄧㄥˊ 分ㄈㄣ 秋ㄑㄧㄡ 色ㄙㄜˋ 一ㄧ 見ㄐㄧㄢˋ 如ㄖㄨˊ 故ㄍㄨˋ 回ㄏㄨㄟˊ 心ㄒㄧㄣ 轉ㄓㄨㄢˇ 意ㄧˋ
+const ZY_RAW=`九ㄐㄧㄡˇ 伴ㄅㄢˋ 冒ㄇㄠˋ 刪ㄕㄢ 吐ㄊㄨˇ 呀˙ㄧㄚ 呵˙ㄛ 啊˙ㄚ 嘆ㄊㄢˋ 嚇ㄒㄧㄚˋ 四ㄙˋ 埔ㄆㄨˇ 堡ㄅㄠˇ 夾ㄐㄧㄚˊ 婆ㄆㄛˊ 季ㄐㄧˋ 它ㄊㄚ 寒ㄏㄢˊ 屋ㄨ 掃ㄙㄠˇ 旁ㄆㄤˊ 曹ㄘㄠˊ 板ㄅㄢˇ 柿ㄕˋ 梨ㄌㄧˊ 梯ㄊㄧ 棒ㄅㄤˋ 森ㄙㄣ 標ㄅㄧㄠ 橡ㄒㄧㄤˋ 橫ㄏㄥˊ 沖ㄔㄨㄥ 洋ㄧㄤˊ 海ㄏㄞˇ 溜ㄌㄧㄡ 滑ㄏㄨㄚˊ 灣ㄨㄢ 烏ㄨ 王ㄨㄤˊ 珍ㄓㄣ 珠ㄓㄨ 疊ㄉㄧㄝˊ 盒ㄏㄜˊ 盪ㄉㄤˋ 砍ㄎㄢˇ 祝ㄓㄨˋ 秤ㄔㄥˋ 竟ㄐㄧㄥˋ 糕ㄍㄠ 紀ㄐㄧˋ 紫ㄗˇ 翹ㄑㄧㄠˋ 肉ㄖㄡˋ 腐ㄈㄨˇ 臭ㄔㄡˋ 芝ㄓ 茄ㄑㄧㄝˊ 菜ㄘㄞˋ 藍ㄌㄢˊ 號ㄏㄠˋ 蛋ㄉㄢˋ 螂ㄌㄤˊ 蟑ㄓㄤ 訣ㄐㄩㄝˊ 誰ㄕㄟˊ 豆ㄉㄡˋ 躲ㄉㄨㄛˇ 送ㄙㄨㄥˋ 適ㄕˋ 針ㄓㄣ 雪ㄒㄩㄝˇ 鞦ㄑㄧㄡ 韆ㄑㄧㄢ 顆ㄎㄜ 魚ㄩˊ 鴉ㄧㄚ 麻ㄇㄚˊ 黃ㄏㄨㄤˊ 除ㄔㄨˊ 線ㄒㄧㄢˋ 北ㄅㄟˇ 圓ㄩㄢˊ 裳ㄕㄤ 邊ㄅㄧㄢ 差ㄔㄚˋ 便ㄅㄧㄢˋ 朝ㄔㄠˊ 節ㄐㄧㄝˊ 外ㄨㄞˋ 生ㄕㄥ 枝ㄓ 平ㄆㄧㄥˊ 分ㄈㄣ 秋ㄑㄧㄡ 色ㄙㄜˋ 一ㄧ 見ㄐㄧㄢˋ 如ㄖㄨˊ 故ㄍㄨˋ 回ㄏㄨㄟˊ 心ㄒㄧㄣ 轉ㄓㄨㄢˇ 意ㄧˋ
 改ㄍㄞˇ 變ㄅㄧㄢˋ 原ㄩㄢˊ 來ㄌㄞˊ 的˙ㄉㄜ 和ㄏㄢˋ 態ㄊㄞˋ 度ㄉㄨˋ 比ㄅㄧˇ 喻ㄩˋ 在ㄗㄞˋ 事ㄕˋ 件ㄐㄧㄢˋ 又ㄧㄡˋ 另ㄌㄧㄥˋ 產ㄔㄢˇ 端ㄉㄨㄢ 第ㄉㄧˋ 次ㄘˋ 面ㄇㄧㄢˋ
 就ㄐㄧㄡˋ 相ㄒㄧㄤ 處ㄔㄨˋ 融ㄖㄨㄥˊ 洽ㄑㄧㄚˋ 像ㄒㄧㄤˋ 老ㄌㄠˇ 朋ㄆㄥˊ 友ㄧㄡˇ 樣ㄧㄤˋ 形ㄒㄧㄥˊ 容ㄖㄨㄥˊ 兩ㄌㄧㄤˇ 者ㄓㄜˇ 出ㄔㄨ 不ㄅㄨˋ 高ㄍㄠ 下ㄒㄧㄚˋ
 姊ㄐㄧㄝˇ 聽ㄊㄧㄥ 了˙ㄌㄜ 媽ㄇㄚ 勸ㄑㄩㄢˋ 告ㄍㄠˋ 之ㄓ 後ㄏㄡˋ 終ㄓㄨㄥ 於ㄩˊ 認ㄖㄣˋ 真ㄓㄣ 準ㄓㄨㄣˇ 備ㄅㄟˋ 考ㄎㄠˇ 試ㄕˋ 這ㄓㄜˋ 篇ㄆㄧㄢ 文ㄨㄣˊ 章ㄓㄤ
@@ -1828,7 +1849,7 @@ const GROUPS=[
 "『",
 "』"
 ],
-"rule": "<div class=\"rcol\"><h4>📣 口訣</h4><p class=\"rhyme\">四方臉，真可喜，<br>引用<b class=\"k\">說的話</b>，他來告訴你。</p></div><div class=\"rcol\"><h4>📖 怎麼用</h4><p>① 引號像一張四方臉，分成兩半：<b class=\"k\">上引號「</b> 放在說的話<b>前面</b>，<b class=\"k\">下引號」</b> 放在說的話<b>後面</b>。</p><p>② 說的話最後的「。？！」要寫在下引號的<b>前面</b>：「你為什麼要這麼做呢？<b class=\"k\">」</b></p><p>③ 引號裡面還要再用引號時，用<b>雙引號</b>『　』：「你真<b class=\"k\">『</b>聰明<b class=\"k\">』</b>！」</p><p>④ 想讓某些字特別被注意，也可以用引號框起來：心想<b class=\"k\">「</b>事<b class=\"k\">」</b>成。</p></div>",
+"rule": "<div class=\"rcol\"><h4>📣 口訣</h4><p class=\"rhyme\">四方臉，真可喜，<br>引用<b class=\"k\">說的話</b>，他來告訴你。</p></div><div class=\"rcol\"><h4>📖 怎麼用</h4><p>① 引號像一張四方臉，分成兩半：<b class=\"k\">上引號「</b> 放在說的話<b>前面</b>，<b class=\"k\">下引號」</b> 放在說的話<b>後面</b>。</p><p>② 說的話最後的「。？！」要寫在下引號的<b>前面</b>：「你為什麼要這麼做呢？<b class=\"k\">」</b></p><p>③ 引號裡面還要再用引號時，用<b>雙引號</b>『　』：「你真<b class=\"k\">『</b>聰明<b class=\"k\">』</b>！」</p><p>④ 想讓某些字特別被注意，也可以用引號框起來：心想<b class=\"k\">「</b>事<b class=\"k\">」</b>成。</p><p>⑤ 考卷常常是<b>直式</b>的，直式引號長得不一樣，請到「<b>直式引號</b>」那一頁練習！</p></div>",
 "sections": [
 {
 "h": "📄 作業：請你來挑戰",
@@ -1915,6 +1936,172 @@ const GROUPS=[
 ],
 "弟弟說：「我肚子餓了。」",
 "先寫冒號，再用上引號「和下引號」把說的話框起來。"
+]
+]
+}
+]
+},
+{
+"id": "g4v",
+"tab": "直式引號",
+"opts": [
+"﹁",
+"﹂",
+"「",
+"」"
+],
+"rule": "<div class=\"rcol\"><h4>📣 口訣</h4><p class=\"rhyme\">引號開口對著字，<br>說的話兒抱中間。<br>橫式：<b class=\"k\">左上「</b>、<b class=\"k\">右下」</b>；<br>直式：<b class=\"k\">上像７</b>、<b class=\"k\">下像Ｌ</b>。</p><p>🔄 小技巧：把橫式的引號<b>向右轉一下</b>，就變成直式的引號！「→﹁　」→﹂</p></div><div class=\"rcol\"><h4>📖 橫式和直式比一比</h4><div class=\"hvcmp\"><div><div class=\"hvt\">橫式（橫著寫）</div><div class=\"hvh\">他說：<b class=\"k\">「</b>你好！<b class=\"k\">」</b></div><p>上引號在<b>左上角</b>，下引號在<b>右下角</b></p></div><div><div class=\"hvt\">直式（直著寫）</div><div class=\"vbox vdemo\">他說︓<b class=\"k\">﹁</b>你好︕<b class=\"k\">﹂</b></div><p>上引號像<b>７</b>，下引號像<b>Ｌ</b></p></div></div><p>雙引號也一樣：橫式『　』，直式 <b class=\"k\">﹃</b>（上）、<b class=\"k\">﹄</b>（下）。</p><p>⚠️ 直式考卷上寫成橫式的「　」，就算錯喔！</p></div>",
+"sections": [
+{
+"h": "🔍 認一認",
+"mc": [
+[
+"直式（直著寫）的<b>上引號</b>是哪一個？",
+[
+"﹁",
+"﹂",
+"「",
+"」"
+],
+"﹁",
+"直式上引號像「７」。"
+],
+[
+"直式（直著寫）的<b>下引號</b>是哪一個？",
+[
+"﹁",
+"﹂",
+"「",
+"」"
+],
+"﹂",
+"直式下引號像「Ｌ」。"
+],
+[
+"橫式（橫著寫）的<b>上引號</b>是哪一個？",
+[
+"﹁",
+"﹂",
+"「",
+"」"
+],
+"「",
+"橫式上引號在左上角。"
+],
+[
+"橫式（橫著寫）的<b>下引號</b>是哪一個？",
+[
+"﹁",
+"﹂",
+"「",
+"」"
+],
+"」",
+"橫式下引號在右下角。"
+],
+[
+"直式的<b>雙引號</b>，上引號是哪一個？",
+[
+"﹃",
+"﹄",
+"『",
+"』"
+],
+"﹃",
+"直式雙引號：上﹃、下﹄。"
+],
+[
+"引號的開口要朝向哪裡？",
+[
+"朝著裡面說的話",
+"朝著外面",
+"都朝上",
+"都朝下"
+],
+"朝著裡面說的話",
+"口訣：引號開口對著字，說的話兒抱中間。"
+]
+]
+},
+{
+"h": "✏️ 直式填一填（由上往下、由右往左讀）",
+"vitems": [
+[
+"大個子說：＿我們的衣裳，一針一線不簡單！＿",
+"﹁",
+"﹂"
+],
+[
+"哥哥好奇的問：＿你為什麼要這麼做呢？＿",
+"﹁",
+"﹂"
+],
+[
+"曹操高聲的問：＿誰可以秤出大象有多重呢？＿",
+"﹁",
+"﹂"
+],
+[
+"黑皮好奇的東看西看，說：＿這裡真的有好多魚呢！＿",
+"﹁",
+"﹂"
+]
+]
+},
+{
+"h": "✏️ 直式雙引號",
+"opts": [
+"﹃",
+"﹄",
+"『",
+"』"
+],
+"vitems": [
+[
+"小馬笑著問：「你真＿聰明＿！」",
+"﹃",
+"﹄"
+]
+]
+},
+{
+"h": "⭕❌ 直式引號寫對了嗎？",
+"vmc": [
+[
+"有人說：「可以砍下大樹做成大秤。」",
+[
+"○ 正確",
+"× 錯誤"
+],
+"○ 正確",
+"上引號像７、下引號像Ｌ，寫對了。"
+],
+[
+"弟弟說：〔「〕我肚子餓了。〔」〕",
+[
+"○ 正確",
+"× 錯誤"
+],
+"× 錯誤",
+"直式不能用橫式的「　」，要寫成﹁　﹂。"
+],
+[
+"媽媽問：〔﹂〕你吃飽了嗎？〔﹁〕",
+[
+"○ 正確",
+"× 錯誤"
+],
+"× 錯誤",
+"上下顛倒了！上面要用像７的﹁，下面要用像Ｌ的﹂。"
+],
+[
+"我大聲喊：「加油！加油！」",
+[
+"○ 正確",
+"× 錯誤"
+],
+"○ 正確",
+"上引號像７、下引號像Ｌ，寫對了。"
 ]
 ]
 }
@@ -2378,11 +2565,14 @@ const GROUPS=[
 ]
 }
 ];
+const VMAP={'「':'﹁','」':'﹂','『':'﹃','』':'﹄','，':'︐','。':'︒','、':'︑','：':'︓','！':'︕','？':'︖','……':'︙'};
+const vmap=s=>s.replace(/……|[「」『』，。、：！？]/g,c=>VMAP[c]);
+const vPart=s=>{let o='';s.split(/〔(.)〕/).forEach((p,k)=>o+=k%2?`<span class="vbad">${p}</span>`:zyText(vmap(p)));return o;};
 function buildGroup(G){
   closeKp();closeCp();
   const sec=document.getElementById(G.id),Q=document.getElementById(G.id+'q');Q.innerHTML='';
   document.getElementById(G.id+'r').innerHTML=G.rule+(G.img?`<img class="rimg" src="${G.img}" alt="${G.tab}的分辨方法">`:'');
-  let total=0;G.sections.forEach(S=>{(S.items||[]).forEach(it=>total+=it.length-1);total+=(S.words||[]).length+(S.mc||[]).length+(S.zhu||[]).length+(S.pn||[]).length;});
+  let total=0;G.sections.forEach(S=>{(S.items||[]).forEach(it=>total+=it.length-1);total+=(S.words||[]).length+(S.mc||[]).length+(S.zhu||[]).length+(S.pn||[]).length+(S.vmc||[]).length;(S.vitems||[]).forEach(it=>total+=it.length-1);});
   const done=scorer(sec,total,()=>buildGroup(G));let i=1;
   G.sections.forEach(S=>{
     const h=document.createElement('h4');h.className='qhead';h.textContent=S.h;Q.appendChild(h);
@@ -2399,6 +2589,11 @@ function buildGroup(G){
     (S.mc||[]).forEach(([st,o,a,ex])=>qs.push(()=>makeQ(Q,i++,zyMix(st),o,a,ex,done)));
     (S.zhu||[]).forEach(([st,o,a,ex])=>qs.push(()=>makeQ(Q,i++,st.split('著').map(zyText).join('<b class="zno">著</b>'),shuffle(o.slice()),a,ex,done)));
     (S.pn||[]).forEach(([st,o,a,ex])=>qs.push(()=>{PNOFF=true;const h=zyMix(st)+'<i class="nopnm"></i>';PNOFF=false;makeQ(Q,i++,h,shuffle(o.slice()),a,ex,done);Q.lastElementChild.classList.add('nopn');}));
+    (S.vitems||[]).forEach(it=>{const sen=it[0],ans=it.slice(1);
+      ans.forEach((a,k)=>qs.push(()=>{const parts=sen.split('＿');let html=vPart(parts[0]);
+        for(let p=1;p<parts.length;p++){const idx=p-1;html+=(idx===k?'<span class="hole">　</span>':`<span class="filled">${ans[idx]}</span>`)+vPart(parts[p]);}
+        makeQ(Q,i++,'<div class="vbox">'+html+'</div>',opts,a,'',done);}));});
+    (S.vmc||[]).forEach(([st,o,a,ex])=>qs.push(()=>makeQ(Q,i++,zyText('這一句直式的引號寫對了嗎？')+'<div class="vbox">'+vPart(st)+'</div>',o,a,ex,done)));
     shuffle(qs).forEach(f=>f());
   });
 }
