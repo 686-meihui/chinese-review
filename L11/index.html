@@ -316,14 +316,57 @@ body.kpon .score{display:none}
 </section>
 
 <section id="u1">
-  <div class="bar"><h2>課文心智圖</h2></div>
-  <div class="lockbox" style="border-color:var(--line)">
-    <div style="font-size:64px">🗺️</div>
-    <div class="m-title">課文心智圖還在準備中</div>
-    <div class="m-sub">老師上完這一課的課文整理之後，<br>就會放上來讓大家練習！</div>
-    <div class="m-sub small">現在可以先去「📖 課文」闖關喔！</div>
+  <div class="bar">
+    <h2>課文心智圖</h2>
+    <div class="modes">
+      <button class="btn mode on" data-m="p" onclick="setMapMode('p')">📝 自我練習</button>
+      <button class="btn mode" data-m="c" onclick="setMapMode('c')">🚩 闖關挑戰</button>
+    </div>
   </div>
-  <span id="mapProg" hidden></span>
+  <div class="pmode">
+    <p class="bar tip" style="margin-top:-8px"><span>先想想看答案，再點 <b style="color:var(--persimmon)">？</b> 框框檢查。</span>　<span class="prog" id="mapProg"></span>
+      <span><button class="btn" onclick="mapAll(false)">全部遮住</button> <button class="btn" onclick="mapAll(true)">全部打開</button></span></p>
+  </div>
+  <div class="cmode"><p class="tip" style="color:var(--muted);font-size:17px;margin-top:-6px">闖關挑戰：點 <b style="color:var(--persimmon)">？</b> 框框，從下面選出正確的詞，全部填完按繳交！</p></div>
+
+  <div class="map">
+    <div class="root">遠方來的<br>黑皮</div>
+    <div class="branches">
+      <div class="node" style="--c:var(--sky)">
+        <span class="tag">一、來到河口</span>
+        <div class="row">黑皮和<span class="blank">同伴們</span>到<span class="blank">溫暖</span>的<span class="blank">河口</span></div>
+        <div class="row"><span class="sub">外表 ①</span><span class="blank">白色</span>的<span class="blank">大衣</span> → 指的是 <span class="blank" data-o="羽毛|臉">羽毛</span></div>
+        <div class="row"><span class="sub">外表 ②</span><span class="blank">黑色</span>的<span class="blank">面具</span> → 指的是 <span class="blank" data-o="羽毛|臉">臉</span></div>
+        <div class="row"><span class="sub">外表 ③</span><span class="blank">黑扁</span>的<span class="blank">大嘴</span></div>
+        <div class="row">★ 哪些是「視覺」描寫？<span class="chk"><span class="blank" data-o="✓|✗">✓</span>①</span><span class="chk"><span class="blank" data-o="✓|✗">✓</span>②</span><span class="chk"><span class="blank" data-o="✓|✗">✓</span>③</span></div>
+        <div class="row">★ 作者形容黑皮像舞者，是因為牠 <span class="blank" data-o="身上的顏色|飛的姿勢">飛的姿勢</span></div>
+      </div>
+      <div class="node" style="--c:#c27ac9">
+        <span class="tag">二、好奇</span>
+        <div class="row">黑皮很<span class="blank">好奇</span>，是因為他<span class="blank">第一次</span>飛往<span class="blank">南方</span></div>
+        <div class="row">發現好多<span class="blank">魚</span>，和同伴們<span class="blank">吃得好飽</span></div>
+      </div>
+      <div class="node" style="--c:var(--leaf)">
+        <span class="tag">三、身上有沙</span>
+        <div class="row">黑皮身上有<span class="blank">沙</span></div>
+        <div class="row">他<span class="blank">用力拍翅膀</span>，<span class="blank">同伴</span>來<span class="blank">幫忙</span></div>
+      </div>
+      <div class="node" style="--c:var(--persimmon)">
+        <span class="tag">四、快樂生活</span>
+        <div class="row">黑皮和同伴<span class="blank">快樂生活</span></div>
+        <div class="row">① 河口充滿<span class="blank">歡樂聲</span></div>
+        <div class="row">② 天氣變更暖時，他們會<span class="blank">回到故鄉</span></div>
+      </div>
+      <div class="node" style="--c:var(--gold)">
+        <span class="tag">★ 哪些可以看出大家的「感情好」？</span>
+        <div class="row"><span class="chk"><span class="blank" data-o="✓|✗">✓</span>和同伴們吃得好飽</span></div>
+        <div class="row"><span class="chk"><span class="blank" data-o="✓|✗">✓</span>同伴來幫忙</span></div>
+        <div class="row"><span class="chk"><span class="blank" data-o="✓|✗">✓</span>河口充滿歡樂聲</span></div>
+        <div class="row"><span class="chk"><span class="blank" data-o="✓|✗">✗</span>天氣變暖時回到故鄉</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="cmode"><div class="done"></div><div class="score"></div></div>
 </section>
 
 <!-- ============ 單元二 ============ -->
