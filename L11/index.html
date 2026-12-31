@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>二上第十一課 遠方來的黑皮｜互動複習</title>
+<title>字音字形特訓｜互動複習</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&display=swap">
 <style>
 :root{
@@ -120,15 +120,11 @@ body.kpon .score{display:none}
 .blk{display:none}.blk.on{display:block}
 .text{background:#fffdf8;border:2px solid var(--line);border-radius:16px;padding:16px 22px;font-size:25px;line-height:2.3}
 .text .para{text-indent:2em;margin:0 0 6px}
-.text .para.noind{text-indent:0}
-.text .para.right{text-indent:0;text-align:right}
 .pn{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
 .pnc .ch{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
 .text .stanza{margin:0 0 1.2em}
 .tb{font:inherit;font-size:24px;min-width:1.6em;height:1.5em;line-height:1.2;padding:0 4px;margin:0 2px;vertical-align:middle;border:2.5px dashed var(--persimmon);border-radius:8px;background:var(--persimmon-soft);color:var(--ink);cursor:pointer;text-indent:0}
 .tb.de{border-color:var(--sky);background:var(--sky-soft)}
-.tb.el{position:relative;width:3.4em;min-width:3.4em;box-sizing:border-box;padding:0 0 0 .35em;letter-spacing:.7em;text-align:left}
-.tb.el::after{content:'';position:absolute;top:12%;bottom:12%;left:50%;border-left:2px dashed currentColor;opacity:.45}
 .tb.filled{border-style:solid;background:var(--gold-soft);border-color:var(--gold);font-weight:700}
 .tb.active{outline:4px solid var(--sky);outline-offset:1px}
 .tb.tok{border:2.5px solid var(--leaf);background:var(--leaf-soft);color:var(--leaf)}
@@ -263,36 +259,43 @@ body.kpon .score{display:none}
 .swap .zc.zs .zy{font-size:10px}
 .q .stem{line-height:2}
 .map.hidemap{display:none}
-.map.evmap{display:block}
-.evleg{background:var(--gold-soft);border-radius:12px;padding:8px 12px;font-size:18px;line-height:1.8;margin:0 0 10px}
-.evbox{position:relative;margin:0 auto}
-.evbox img{width:100%;display:block}
-.evbox .blank{position:absolute!important;transform:translate(-50%,-50%);min-width:0;width:2.2em;height:2.2em;line-height:1.9em;padding:0;margin:0;font-size:22px;font-weight:700}
-.evtip{font-size:17px;color:var(--muted);margin:10px 0 0;line-height:1.7}
+details.rule{background:#fff;border:2px solid var(--gold);border-radius:16px;padding:6px 14px;margin:4px 0 10px}
+details.rule summary{cursor:pointer;font-size:19px;color:#b9770e;font-weight:700;padding:4px 0}
+.rbody{display:flex;flex-wrap:wrap;gap:10px 16px;padding:6px 0 4px}
+.rcol{flex:1 1 300px;background:var(--gold-soft);border-radius:12px;padding:6px 12px}
+.rcol h4{margin:4px 0;color:var(--persimmon);font-size:19px}
+.rcol p{margin:4px 0;font-size:18px;line-height:1.6}
+.rcol .k,.rtip .k{color:var(--red);font-size:1.1em}
+.rtip{flex:1 1 100%;background:var(--sky-soft);border-radius:12px;padding:8px 12px;font-size:17px;line-height:1.6}
+.rimg{flex:1 1 100%;max-width:560px;width:100%;margin:6px auto 0;border-radius:12px;display:block}
+.rnote{background:var(--sky-soft);border-radius:10px;padding:6px 12px;font-size:17px;margin:2px 0 6px}
 .pickbar{font-size:18px;margin:0 0 10px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .mappick.on{background:var(--persimmon);color:#fff}
-.map.hidemap{display:none}
-.lrule{background:#fff;border:2px solid var(--gold);border-radius:16px;padding:10px 16px;margin:8px 0 12px;font-size:18px;line-height:1.85}
-.lrule h5{margin:2px 0 6px;font-size:20px;color:#b9770e}
-.lrule .k{color:var(--red);font-weight:700}
-.lrule .ok{color:var(--leaf);font-weight:700}.lrule .no{color:var(--red);font-weight:700}
-.lrule .use{background:var(--sky-soft);border-radius:10px;padding:6px 10px;margin:6px 0}
-.q .sent{display:inline-block;margin-top:6px;font-size:1.05em;color:#333}
-.dotimg{text-align:center;margin:0 0 12px}.dotimg img{max-width:100%;border-radius:14px;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.filled{color:var(--leaf);font-weight:700;font-size:24px;border-bottom:2px solid var(--leaf);margin:0 2px}
+.zno{color:var(--persimmon);font-size:1.15em}
+.flowbox{flex:1 1 100%;text-align:center;margin-bottom:8px}.flowbox .rimg{max-width:560px;width:100%}
 </style>
 </head>
 <body>
 <header>
   <a class="home" href="../index.html">📚 回書櫃</a>
-  <h1>🦢 第十一課　遠方來的黑皮</h1>
+  <h1>🧩 字音字形特訓</h1>
   <p>二年級上學期國語・互動複習</p>
 </header>
 <nav id="tabs">
-  <button data-t="u0" class="on">📖 課文</button>
-  <button data-t="u1">① 課文心智圖</button>
-  <button data-t="u2">② 形近字・多音字</button>
-  <button data-t="u3">③ 成語</button>
-  <button data-t="u4">④ 詞語替換</button>
+  <button data-t="g1" class="on">的／得</button>
+  <button data-t="g2">在／再</button>
+  <button data-t="g3">做／作</button>
+  <button data-t="g4">到／道</button>
+  <button data-t="u1">🧠 易錯字心智圖</button>
+  <button data-t="g6">像／相／象</button>
+  <button data-t="g7">計／記／紀</button>
+  <button data-t="g8">衝／沖</button>
+  <button data-t="g9">進／近</button>
+  <button data-t="g10">確／卻</button>
+  <button data-t="g11">「著」的讀音</button>
+  <button data-t="g12">「塞」的讀音</button>
+  <button data-t="g5">🌟 更多易錯字</button>
   <button data-t="unb" class="nbtab">📒 錯題本 <small id="nbCount"></small></button>
   <button data-t="ug" class="gametab">🎮 益智遊戲</button>
   <button id="rewardBtn" class="reward-btn" onclick="showShelf()">🏅 我的獎勵 🏆<b id="trophyTotal">0</b></button>
@@ -300,24 +303,45 @@ body.kpon .score{display:none}
 <main>
 
 <!-- ============ 單元一 ============ -->
-<section id="u0" class="on">
-  <div class="bar">
-    <h2>課文挑戰</h2>
-    <button class="btn" onclick="build0()">🔀 重新開始</button>
-  </div>
-  <p class="tip" style="color:var(--muted);font-size:17px;margin-top:-6px">讀一讀課文，點 <span class="tb demo">　</span> 框框，選出正確的「<b>的</b>／<b>得</b>」和<b>標點符號</b>。讀完再回答下面的問題，全部寫完按繳交。</p>
-  <h3 id="u0title"></h3>
-  <div class="text" id="u0text"></div>
-  <div class="tstat" id="u0stat"></div>
-  <h3>🤔 讀完想一想</h3>
-  <div id="u0q"></div>
+<section id="g1" class="on">
+  <div class="bar"><h2>的／得</h2><button class="btn" onclick="buildGroup(GROUPS[0])">🔀 重新出題</button></div>
+  <details class="rule" open><summary>📖 學一學（點這裡收起來／打開）</summary><div class="rbody" id="g1r"></div></details>
+  <h3>✏️ 練一練</h3>
+  <div id="g1q"></div>
+  <div class="done"></div>
+  <div class="score"></div>
+</section>
+
+<section id="g2">
+  <div class="bar"><h2>在／再</h2><button class="btn" onclick="buildGroup(GROUPS[1])">🔀 重新出題</button></div>
+  <details class="rule" open><summary>📖 學一學（點這裡收起來／打開）</summary><div class="rbody" id="g2r"></div></details>
+  <h3>✏️ 練一練</h3>
+  <div id="g2q"></div>
+  <div class="done"></div>
+  <div class="score"></div>
+</section>
+
+<section id="g3">
+  <div class="bar"><h2>做／作</h2><button class="btn" onclick="buildGroup(GROUPS[2])">🔀 重新出題</button></div>
+  <details class="rule" open><summary>📖 學一學（點這裡收起來／打開）</summary><div class="rbody" id="g3r"></div></details>
+  <h3>✏️ 練一練</h3>
+  <div id="g3q"></div>
+  <div class="done"></div>
+  <div class="score"></div>
+</section>
+
+<section id="g4">
+  <div class="bar"><h2>到／道</h2><button class="btn" onclick="buildGroup(GROUPS[3])">🔀 重新出題</button></div>
+  <details class="rule" open><summary>📖 學一學（點這裡收起來／打開）</summary><div class="rbody" id="g4r"></div></details>
+  <h3>✏️ 練一練</h3>
+  <div id="g4q"></div>
   <div class="done"></div>
   <div class="score"></div>
 </section>
 
 <section id="u1">
   <div class="bar">
-    <h2>課文心智圖</h2>
+    <h2>🧠 易錯字心智圖</h2>
     <div class="modes">
       <button class="btn mode on" data-m="p" onclick="setMapMode('p')">📝 自我練習</button>
       <button class="btn mode" data-m="c" onclick="setMapMode('c')">🚩 闖關挑戰</button>
@@ -329,107 +353,242 @@ body.kpon .score{display:none}
   </div>
   <div class="cmode"><p class="tip" style="color:var(--muted);font-size:17px;margin-top:-6px">闖關挑戰：點 <b style="color:var(--persimmon)">？</b> 框框，從下面選出正確的詞，全部填完按繳交！</p></div>
 
-  <div class="map">
-    <div class="root">遠方來的<br>黑皮</div>
+  <div class="pickbar">選一張心智圖：<button class="btn mappick on" data-k="xx" onclick="pickMap('xx')">像／相／象</button><button class="btn mappick" data-k="jj" onclick="pickMap('jj')">計／記／紀</button><button class="btn mappick" data-k="cc" onclick="pickMap('cc')">衝／沖</button><button class="btn mappick" data-k="jn" onclick="pickMap('jn')">進／近</button><button class="btn mappick" data-k="qq" onclick="pickMap('qq')">確／卻</button><button class="btn mappick" data-k="se" onclick="pickMap('se')">「塞」的讀音</button></div>
+  <div class="map" data-k="xx">
+    <div class="root">像？相？<br>象？</div>
     <div class="branches">
       <div class="node" style="--c:var(--sky)">
-        <span class="tag">一、來到河口</span>
-        <div class="row">黑皮和<span class="blank">同伴們</span>到<span class="blank">溫暖</span>的<span class="blank">河口</span></div>
-        <div class="row"><span class="sub">外表 ①</span><span class="blank">白色</span>的<span class="blank">大衣</span> → 指的是 <span class="blank" data-o="羽毛|臉">羽毛</span></div>
-        <div class="row"><span class="sub">外表 ②</span><span class="blank">黑色</span>的<span class="blank">面具</span> → 指的是 <span class="blank" data-o="羽毛|臉">臉</span></div>
-        <div class="row"><span class="sub">外表 ③</span><span class="blank">黑扁</span>的<span class="blank">大嘴</span></div>
-        <div class="row">★ 哪些是「視覺」描寫？<span class="chk"><span class="blank" data-o="✓|✗">✓</span>①</span><span class="chk"><span class="blank" data-o="✓|✗">✓</span>②</span><span class="chk"><span class="blank" data-o="✓|✗">✓</span>③</span></div>
-        <div class="row">★ 作者形容黑皮像舞者，是因為牠 <span class="blank" data-o="身上的顏色|飛的姿勢">飛的姿勢</span></div>
-      </div>
-      <div class="node" style="--c:#c27ac9">
-        <span class="tag">二、好奇</span>
-        <div class="row">黑皮很<span class="blank">好奇</span>，是因為他<span class="blank">第一次</span>飛往<span class="blank">南方</span></div>
-        <div class="row">發現好多<span class="blank">魚</span>，和同伴們<span class="blank">吃得好飽</span></div>
+        <span class="tag">像：像不像？表示<span class="blank">相似</span>、比擬、圖像</span>
+        <div class="row">① 表示相似：<span class="blank">好像</span>、很像、<span class="blank">相像</span></div>
+        <div class="row">② 表示<span class="blank">舉例</span>：<span class="blank">像是</span>、例如</div>
+        <div class="row">③ 圖像或人物再現：<span class="blank">人像</span>、<span class="blank">肖像</span>、雕像</div>
       </div>
       <div class="node" style="--c:var(--leaf)">
-        <span class="tag">三、身上有沙</span>
-        <div class="row">黑皮身上有<span class="blank">沙</span></div>
-        <div class="row">他<span class="blank">用力拍翅膀</span>，<span class="blank">同伴</span>來<span class="blank">幫忙</span></div>
+        <span class="tag">相：<span class="blank">相片</span>、相機與照相</span>
+        <div class="row">① 照相、相片與相機：<span class="blank">相機</span>、<span class="blank">照相</span>、照相機</div>
+        <div class="row">② <span class="blank">互相</span>、彼此互動：<span class="blank">相處</span>、相親相愛</div>
       </div>
       <div class="node" style="--c:var(--persimmon)">
-        <span class="tag">四、快樂生活</span>
-        <div class="row">黑皮和同伴<span class="blank">快樂生活</span></div>
-        <div class="row">① 河口充滿<span class="blank">歡樂聲</span></div>
-        <div class="row">② 天氣變更暖時，他們會<span class="blank">回到故鄉</span></div>
+        <span class="tag">象：象什麼？表示<span class="blank">現象</span>、抽象意義</span>
+        <div class="row">① 現象或狀態：<span class="blank">氣象</span>、<span class="blank">景象</span>、天象</div>
+        <div class="row">② 抽象意義：<span class="blank">印象</span>、<span class="blank">象徵</span>、形象</div>
+        <div class="row">③ 表示對象：拍照<span class="blank">對象</span>、說話對象</div>
+        <div class="row">④ 文字形體：<span class="blank">象形</span>文字</div>
       </div>
       <div class="node" style="--c:var(--gold)">
-        <span class="tag">★ 哪些可以看出大家的「感情好」？</span>
-        <div class="row"><span class="chk"><span class="blank" data-o="✓|✗">✓</span>和同伴們吃得好飽</span></div>
-        <div class="row"><span class="chk"><span class="blank" data-o="✓|✗">✓</span>同伴來幫忙</span></div>
-        <div class="row"><span class="chk"><span class="blank" data-o="✓|✗">✓</span>河口充滿歡樂聲</span></div>
-        <div class="row"><span class="chk"><span class="blank" data-o="✓|✗">✗</span>天氣變暖時回到故鄉</span></div>
+        <span class="tag">📣 口訣</span>
+        <div class="row">像：<span class="blank">相似</span>、比擬、圖像｜相：相片、相機、照相、<span class="blank">互相</span>｜象：現象、印象、<span class="blank">對象</span>、象形文字</div>
+      </div>
+    </div>
+  </div>
+  <div class="map hidemap" data-k="jj">
+    <div class="root">計？記？<br>紀？</div>
+    <div class="branches">
+      <div class="node" style="--c:var(--sky)">
+        <span class="tag">計：動腦筋，<span class="blank">算一算</span>！</span>
+        <div class="row"><span class="sub">關鍵</span>想方法、<span class="blank">計算</span>數量</div>
+        <div class="row"><span class="blank">計畫</span>：事先想好怎麼做</div>
+        <div class="row"><span class="blank">設計</span>：動腦筋想出方法</div>
+        <div class="row"><span class="blank">統計</span>：計算數量</div>
+        <div class="row"><span class="blank">體溫計</span>：測量體溫的工具</div>
+        <div class="row"><span class="blank">計較</span>：在意得失</div>
+      </div>
+      <div class="node" style="--c:var(--leaf)">
+        <span class="tag">記：<span class="blank">寫下來</span>，記心裡！</span>
+        <div class="row"><span class="sub">關鍵</span>把事情留在<span class="blank">腦袋</span>或紙上</div>
+        <div class="row"><span class="blank">記憶</span>：留在腦海裡</div>
+        <div class="row"><span class="blank">筆記</span>：把重點寫下來</div>
+        <div class="row"><span class="blank">日記</span>：記錄每天發生的事</div>
+        <div class="row"><span class="blank">忘記</span>：沒有記住</div>
+        <div class="row"><span class="blank">牢記</span>：牢牢記在心裡</div>
+        <div class="row"><span class="blank">記載</span>：把事情寫下來</div>
+      </div>
+      <div class="node" style="--c:var(--persimmon)">
+        <span class="tag">紀：看年代，<span class="blank">守規矩</span>！</span>
+        <div class="row"><span class="sub">關鍵</span>時間的<span class="blank">順序</span>，或<span class="blank">規範</span></div>
+        <div class="row"><span class="blank">世紀</span>：一百年的時間</div>
+        <div class="row"><span class="blank">年紀</span>：年齡</div>
+        <div class="row"><span class="blank">紀念日</span>：值得紀念的日子</div>
+        <div class="row"><span class="blank">紀律</span>：大家共同遵守的規矩</div>
+        <div class="row"><span class="blank">校紀</span>：學校的規範</div>
+      </div>
+    </div>
+  </div>
+  <div class="map hidemap" data-k="cc">
+    <div class="root">衝？<br>沖？</div>
+    <div class="branches">
+      <div class="node" style="--c:var(--persimmon)">
+        <span class="tag">衝：人往前，<span class="blank">跑得快</span>！</span>
+        <div class="row"><span class="sub">關鍵</span>往前衝、快速前進與<span class="blank">力量</span>感</div>
+        <div class="row"><span class="blank">衝刺</span>：用全力快速往前跑</div>
+        <div class="row"><span class="blank">衝鋒</span>：往前衝向敵人</div>
+        <div class="row"><span class="blank">衝撞</span>：用力撞上去</div>
+        <div class="row"><span class="blank">衝動</span>：沒想清楚就急著去做</div>
+        <div class="row"><span class="blank">衝突</span>：意見不合，吵起來</div>
+        <div class="row"><span class="sub">解釋</span>代表快速向前、充滿力量與<span class="blank">撞擊</span></div>
+      </div>
+      <div class="node" style="--c:var(--sky)">
+        <span class="tag">沖：<span class="blank">水</span>流動，洗一洗！</span>
+        <div class="row"><span class="sub">關鍵</span>水流、<span class="blank">清洗</span>與沖泡</div>
+        <div class="row"><span class="blank">沖洗</span>：用水把東西洗乾淨</div>
+        <div class="row"><span class="blank">沖澡</span>：用水洗身體</div>
+        <div class="row"><span class="blank">沖茶</span>：用熱水泡茶</div>
+        <div class="row"><span class="blank">沖泡</span>：用水把牛奶、咖啡泡開</div>
+        <div class="row"><span class="blank">沖淡</span>：加水讓味道變淡</div>
+        <div class="row"><span class="sub">解釋</span>用水流動來清洗、浸泡或<span class="blank">稀釋</span></div>
+      </div>
+      <div class="node" style="--c:var(--gold)">
+        <span class="tag">📣 口訣</span>
+        <div class="row">有力量往前「<span class="blank">衝</span>」，用水流來「<span class="blank">沖</span>」！</div>
+      </div>
+    </div>
+  </div>
+  <div class="map hidemap" data-k="jn">
+    <div class="root">進？<br>近？</div>
+    <div class="branches">
+      <div class="node" style="--c:var(--sky)">
+        <span class="tag">進（<span class="blank">動作</span>／方向／收入）</span>
+        <div class="row">① 往<span class="blank">裡面</span>或往前走：<span class="blank">進入</span>、<span class="blank">前進</span>、進教室</div>
+        <div class="row">② 向上發展，跟「<span class="blank">退</span>」相對：<span class="blank">進步</span>、<span class="blank">上進</span>、進取</div>
+        <div class="row">③ 吃喝、收入、呈獻：<span class="blank">進食</span>、<span class="blank">進貨</span>、進帳、進貢</div>
+      </div>
+      <div class="node" style="--c:var(--persimmon)">
+        <span class="tag">近（<span class="blank">距離</span>／時間／關係）</span>
+        <div class="row">① 空間距離短，跟「<span class="blank">遠</span>」相對：<span class="blank">附近</span>、<span class="blank">近視</span>、近郊</div>
+        <div class="row">② 時間不長：<span class="blank">最近</span>、<span class="blank">近來</span>、近期</div>
+        <div class="row">③ 關係或程度相近：<span class="blank">親近</span>、<span class="blank">接近</span>、相近</div>
+      </div>
+      <div class="node" style="--c:var(--gold)">
+        <span class="tag">📣 口訣・語境別搞混</span>
+        <div class="row">往裡走是「<span class="blank">進</span>」，離不遠是「<span class="blank">近</span>」。</div>
+        <div class="row"><span class="blank">近來</span>：最近這段時間；<span class="blank">進來</span>：走進屋裡</div>
+        <div class="row">勸君更「<span class="blank">進</span>」一杯酒：再喝一杯，不能換成「近」</div>
+      </div>
+    </div>
+  </div>
+  <div class="map hidemap" data-k="qq">
+    <div class="root">確？<br>卻？</div>
+    <div class="branches">
+      <div class="node" style="--c:var(--sky)">
+        <span class="tag">確（<span class="blank">石</span>部）：堅固、真實、沒錯</span>
+        <div class="row"><span class="sub">核心</span><span class="blank">堅固</span>、<span class="blank">真實</span>、沒錯、確定</div>
+        <div class="row">石頭硬又穩當 → 表示真實、沒有<span class="blank">錯誤</span>、牢靠</div>
+        <div class="row"><span class="sub">詞語</span><span class="blank">確定</span>、<span class="blank">正確</span>、<span class="blank">的確</span>、確實、確認</div>
+      </div>
+      <div class="node" style="--c:var(--persimmon)">
+        <span class="tag">卻（<span class="blank">卩</span>部）：反倒、但是、退後</span>
+        <div class="row"><span class="sub">核心</span><span class="blank">反倒</span>、<span class="blank">但是</span>、退後、推辭</div>
+        <div class="row">例：天氣很冷，他<span class="blank">卻</span>只穿短袖！</div>
+        <div class="row"><span class="sub">詞語</span>卻是、<span class="blank">冷卻</span>、<span class="blank">退卻</span>、推卻、忘卻</div>
+      </div>
+      <div class="node" style="--c:var(--gold)">
+        <span class="tag">💡 怎麼記不容易錯？</span>
+        <div class="row">看偏旁：「確」跟<span class="blank">實在</span>、沒錯有關；「卻」在句中把話<span class="blank">拐個彎</span></div>
+        <div class="row">替換測試：能換成「<span class="blank">真的</span>／沒錯」是「確」；能換成「但是／反倒」，或跟「退、推、冷」搭在一起，是「<span class="blank">卻</span>」</div>
+      </div>
+    </div>
+  </div>
+  <div class="map hidemap" data-k="se">
+    <div class="root">「塞」<br>三種讀音</div>
+    <div class="branches">
+      <div class="node" style="--c:var(--persimmon)">
+        <span class="tag"><span class="blank" data-o="ㄙㄞ|ㄙㄜˋ|ㄙㄞˋ">ㄙㄞ</span>：把東西放進去、填滿</span>
+        <div class="row"><span class="sub">意思</span>把東西<span class="blank">放進去</span>、<span class="blank">填滿</span></div>
+        <div class="row"><span class="sub">詞語</span><span class="blank">塞進</span>、<span class="blank">塞車</span>、塞滿、瓶塞</div>
+        <div class="row">📣 口訣：東西往<span class="blank">裡</span>塞！</div>
+      </div>
+      <div class="node" style="--c:var(--leaf)">
+        <span class="tag"><span class="blank" data-o="ㄙㄞ|ㄙㄜˋ|ㄙㄞˋ">ㄙㄜˋ</span>：堵住、不通暢</span>
+        <div class="row"><span class="sub">意思</span><span class="blank">堵住</span>、不<span class="blank">通暢</span></div>
+        <div class="row"><span class="sub">詞語</span><span class="blank">阻塞</span>、<span class="blank">閉塞</span>、<span class="blank">語塞</span>、堵塞</div>
+        <div class="row">📣 口訣：道路被<span class="blank">堵塞</span>！</div>
+      </div>
+      <div class="node" style="--c:#b08a3e">
+        <span class="tag"><span class="blank" data-o="ㄙㄞ|ㄙㄜˋ|ㄙㄞˋ">ㄙㄞˋ</span>：邊界、邊防要地</span>
+        <div class="row"><span class="sub">意思</span><span class="blank">邊界</span>、邊防<span class="blank">要地</span></div>
+        <div class="row"><span class="sub">詞語</span><span class="blank">邊塞</span>、<span class="blank">要塞</span>、<span class="blank">塞翁失馬</span></div>
+        <div class="row">📣 口訣：古代<span class="blank">邊疆</span>的關塞</div>
+      </div>
+      <div class="node" style="--c:var(--gold)">
+        <span class="tag">⚠️ 小心！</span>
+        <div class="row">「塞車」念<span class="blank" data-o="ㄙㄞ|ㄙㄜˋ|ㄙㄞˋ">ㄙㄞ</span>，「堵塞」念<span class="blank" data-o="ㄙㄞ|ㄙㄜˋ|ㄙㄞˋ">ㄙㄜˋ</span>，意思很像，讀音不一樣！</div>
       </div>
     </div>
   </div>
   <div class="cmode"><div class="done"></div><div class="score"></div></div>
 </section>
 
-<!-- ============ 單元二 ============ -->
-<section id="u2">
-  <div class="bar">
-    <h2>形近字選字・多音字判讀</h2>
-    <button class="btn" onclick="({u2s:buildShape,u2p:buildPoly,u2c:buildConf})[document.querySelector('#u2 .blk.on').id]()">🔀 重新出題</button>
-  </div>
-  <div class="subtabs">
-    <button data-b="u2s" class="on">✏️ 形近字</button>
-    <button data-b="u2p">🔊 多音字</button>
-    <button data-b="u2c">🔤 易混淆字音</button>
-  </div>
-  <div class="blk on" id="u2s">
-    <h3>✏️ 形近字（詞語）：選出正確的字</h3>
-    <div id="u2w"></div>
-    <h3>✏️ 形近字（句子）：選出正確的字</h3>
-    <div id="u2a"></div>
-    <div class="done"></div>
-    <div class="score"></div>
-  </div>
-  <div class="blk" id="u2c">
-    <p class="tip" style="color:var(--muted);font-size:17px">課文裡的字，<b class="dot">大大的字</b>要怎麼拼？小心容易混淆的注音！</p>
-    <div id="u2cq"></div>
-    <div class="done"></div>
-    <div class="score"></div>
-  </div>
-  <div class="blk" id="u2p">
-    <h3>🔊 多音字：點框框，用下面的注音鍵盤打出注音</h3>
-    <div id="u2b"></div>
-    <div class="done"></div>
-    <div class="score"></div>
-  </div>
+<section id="g6">
+  <div class="bar"><h2>像／相／象</h2><button class="btn" onclick="buildGroup(GROUPS[4])">🔀 重新出題</button></div>
+  <details class="rule" open><summary>📖 學一學（點這裡收起來／打開）</summary><div class="rbody" id="g6r"></div></details>
+  <h3>✏️ 練一練</h3>
+  <div id="g6q"></div>
+  <div class="done"></div>
+  <div class="score"></div>
 </section>
 
-<!-- ============ 單元三 ============ -->
-<section id="u3">
-  <div class="bar">
-    <h2>成語的意思與造句</h2>
-    <button class="btn" onclick="build3()">🔀 重新出題</button>
-  </div>
-  <div class="idioms" id="idiomChips"></div>
-  <h3>📖 意思配對：這是哪一個成語的意思？</h3>
-  <div id="u3a"></div>
-  <h3>📝 造句填空：（　）裡應該填哪一個成語？</h3>
-  <div id="u3b"></div>
-  <div class="done" id="done3"></div>
-  <div class="score" id="score3"></div>
+<section id="g7">
+  <div class="bar"><h2>計／記／紀</h2><button class="btn" onclick="buildGroup(GROUPS[5])">🔀 重新出題</button></div>
+  <details class="rule" open><summary>📖 學一學（點這裡收起來／打開）</summary><div class="rbody" id="g7r"></div></details>
+  <h3>✏️ 練一練</h3>
+  <div id="g7q"></div>
+  <div class="done"></div>
+  <div class="score"></div>
 </section>
 
-<!-- ============ 單元四 ============ -->
-<section id="u4">
-  <div class="bar">
-    <h2>詞語替換，意思一樣嗎？</h2>
-    <button class="btn" onclick="build4()">🔀 重新出題</button>
-  </div>
-  <p class="tip" style="color:var(--muted);font-size:17px;margin-top:-6px">把<span class="dot">畫線的詞</span>換成<span class="swap">框框裡的詞</span>，句子的意思還一樣嗎？</p>
-  <div id="u4a"></div>
-  <div class="done" id="done4"></div>
-  <div class="score" id="score4"></div>
+<section id="g8">
+  <div class="bar"><h2>衝／沖</h2><button class="btn" onclick="buildGroup(GROUPS[6])">🔀 重新出題</button></div>
+  <details class="rule" open><summary>📖 學一學（點這裡收起來／打開）</summary><div class="rbody" id="g8r"></div></details>
+  <h3>✏️ 練一練</h3>
+  <div id="g8q"></div>
+  <div class="done"></div>
+  <div class="score"></div>
 </section>
 
+<section id="g9">
+  <div class="bar"><h2>進／近</h2><button class="btn" onclick="buildGroup(GROUPS[7])">🔀 重新出題</button></div>
+  <details class="rule" open><summary>📖 學一學（點這裡收起來／打開）</summary><div class="rbody" id="g9r"></div></details>
+  <h3>✏️ 練一練</h3>
+  <div id="g9q"></div>
+  <div class="done"></div>
+  <div class="score"></div>
+</section>
 
+<section id="g10">
+  <div class="bar"><h2>確／卻</h2><button class="btn" onclick="buildGroup(GROUPS[8])">🔀 重新出題</button></div>
+  <details class="rule" open><summary>📖 學一學（點這裡收起來／打開）</summary><div class="rbody" id="g10r"></div></details>
+  <h3>✏️ 練一練</h3>
+  <div id="g10q"></div>
+  <div class="done"></div>
+  <div class="score"></div>
+</section>
+
+<section id="g11">
+  <div class="bar"><h2>「著」的讀音</h2><button class="btn" onclick="buildGroup(GROUPS[9])">🔀 重新出題</button></div>
+  <details class="rule" open><summary>📖 學一學（點這裡收起來／打開）</summary><div class="rbody" id="g11r"></div></details>
+  <h3>✏️ 練一練</h3>
+  <div id="g11q"></div>
+  <div class="done"></div>
+  <div class="score"></div>
+</section>
+
+<section id="g12">
+  <div class="bar"><h2>「塞」的讀音</h2><button class="btn" onclick="buildGroup(GROUPS[10])">🔀 重新出題</button></div>
+  <details class="rule" open><summary>📖 學一學（點這裡收起來／打開）</summary><div class="rbody" id="g12r"></div></details>
+  <h3>✏️ 練一練</h3>
+  <div id="g12q"></div>
+  <div class="done"></div>
+  <div class="score"></div>
+</section>
+
+<section id="g5">
+  <div class="bar"><h2>🌟 更多易錯字</h2><button class="btn" onclick="buildGroup(GROUPS[11])">🔀 重新出題</button></div>
+  <details class="rule" open><summary>📖 學一學（點這裡收起來／打開）</summary><div class="rbody" id="g5r"></div></details>
+  <h3>✏️ 練一練</h3>
+  <div id="g5q"></div>
+  <div class="done"></div>
+  <div class="score"></div>
+</section>
 
 <section id="unb">
   <div class="bar"><h2>📒 錯題本</h2><button class="btn" onclick="buildNB()">🔀 重新整理</button></div>
@@ -592,7 +751,7 @@ function scorer(scope,total,rebuild,opt={}){
     nbCollect(scope.id,qs);
     const pct=Math.round(ok/total*100),st=starsFor(pct),best=recordAttempt(scope.id,pct,st);
     dn.innerHTML=`<div class="stars-line">${starHTML(st)}</div>`+
-      (ok===total?'💯 全部答對！你是黑皮闖關小達人！':`答對 <b>${ok}</b> 題，答錯 <b style="color:var(--red)">${wrong}</b> 題　得分 <b>${pct}</b> 分`)+
+      (ok===total?'💯 全部答對！你是易錯字小達人！':`答對 <b>${ok}</b> 題，答錯 <b style="color:var(--red)">${wrong}</b> 題　得分 <b>${pct}</b> 分`)+
       `<div class="tip" style="font-size:16px;color:var(--muted)">${best.pass?`🏆 第 ${best.passCount} 次達標！`:'90 分以上就能達標、拿到獎盃喔！'}${best.improved?'　✨ 打破自己的紀錄！':''}</div>`+
       `<div style="margin-top:10px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap">`+
       (wrong?`<button class="btn" data-a="w">👀 只看答錯的題目</button>`:'')+wrongBtn(wrong)+
@@ -622,7 +781,6 @@ function setMapMode(m){
   else buildMapChallenge();
 }
 function mapStem(b){ // 錯題本用：把這一格所在的那一行做成題目
-  if(b.dataset.stem)return b.dataset.stem;
   const td=b.closest('td');
   if(td){const tr=td.parentNode,tbl=tr.closest('table'),col=[...tr.children].indexOf(td);
     return `心智圖：<b>${tr.children[0].textContent}</b> 是「<b>${tbl.rows[0].children[col].textContent}</b>」的人嗎？（打 ✓ 或 ✗）`;}
@@ -646,91 +804,60 @@ function buildMapChallenge(){
       openCp(b,opts,'選出正確的詞',o=>{b.textContent=o;b.classList.add('picked');b.classList.remove('need');q.answered=true;q.correct=(o===ans);done.changed();});};
     q.reset=()=>{q.answered=false;q.correct=false;b.textContent='　';b.classList.remove('gok','gno','picked','need');const f=b.nextElementSibling;if(f&&f.classList.contains('mfix'))f.remove();};
     q.grade=()=>{b.classList.add(q.correct?'gok':'gno');
-      if(!q.correct)b.insertAdjacentHTML('afterend',`<span class="mfix"${b.closest('.evbox')?` style="position:absolute;left:${b.style.left};top:calc(${b.style.top} + 1.7em);transform:translateX(-50%);background:#fff;padding:0 4px;border-radius:6px"`:''}>${ans}</span>`);};
+      if(!q.correct)b.insertAdjacentHTML('afterend',`<span class="mfix">${ans}</span>`);};
     done.add(q);
   });
 }
 
 /* ---------- 單元二：形近字・多音字 ---------- */
 const shape=[
- ['黑皮穿著白色的大衣，（　）著黑色的面具。',['戴','載','栽','裁'],'戴'],
- ['黑皮戴著黑色的面（　）。',['且','具','貝','直','真'],'具'],
- ['黑皮飛起來就像美麗的舞（　）。',['者','考','老'],'者'],
- ['從（　）冷的北方，來到溫暖的河口。',['寒','塞','賽'],'寒'],
- ['他們從寒冷的（　）方，來到溫暖的河口。',['匕','比','北'],'北'],
- ['同伴們把黑黑扁扁的大嘴（　）進水中找魚吃。',['申','伸','神'],'伸'],
- ['河口（　）滿了歡樂的聲音。',['元','充'],'充'],
- ['這裡（　）的有好多魚呢！',['且','具','貝','直','真'],'真'],
+ ['秋天到了，小鎮的（　）餅節開始了。',['柿','市'],'柿'],
+ ['媽媽到菜（　）場買青菜。',['柿','市'],'市'],
+ ['爸爸帶我們到新（　）小鎮玩。',['埔','捕','補'],'埔'],
+ ['小花貓在院子裡（　）捉老鼠。',['埔','捕','補'],'捕'],
+ ['哥哥下課後要去（　）習班上課。',['埔','捕','補'],'補'],
+ ['他感冒太久，變成了（　）炎。',['肺','沛'],'肺'],
+ ['睡飽以後，我覺得精神很充（　）。',['肺','沛'],'沛'],
+ ['雨下得很大，（　）此比賽延期了。',['因','困'],'因'],
+ ['這一題好難，把我（　）住了。',['因','困'],'困'],
+ ['我和弟弟來（　）賽跑步。',['此','比'],'比'],
+ ['從（　）以後，他每天都早起。',['此','比'],'此'],
+ ['一個一個紅紅的柿子，真是可（　）。',['愛','受'],'愛'],
+ ['他接（　）了大家的建議。',['愛','受'],'受'],
+ ['每年有很多遊（　）到新埔玩。',['客','容'],'客'],
+ ['姊姊臉上露出開心的笑（　）。',['客','容'],'容'],
+ ['爸爸到市場（　）了一盒柿餅。',['買','賣'],'買'],
+ ['阿姨在路邊（　）柿餅給遊客。',['買','賣'],'賣'],
+ ['我們把柿餅送給（　）朋好友。',['親','新'],'親'],
+ ['開學了，我拿到（　）課本。',['親','新'],'新'],
 ];
 // 詞語選字：(選項)[注音] = 空格；字[注音] = 一般字；| 後面是答案（多格用逗號）
 const words=[
-'(戴載栽裁)[]安[ㄢ]全[ㄑㄩㄢˊ]帽[ㄇㄠˋ]|戴',
-'一[ㄧˋ]年[ㄋㄧㄢˊ]半[ㄅㄢˋ](戴載栽裁)[]|載',
-'(戴載栽裁)[]種[ㄓㄨㄥˋ]植[ㄓˊ]物[ㄨˋ]|栽',
-'愛[ㄞˋ](戴載栽裁)[]|戴',
-'別[ㄅㄧㄝˊ]出[ㄔㄨ]心[ㄒㄧㄣ](戴載栽裁)[]|裁',
-'滿[ㄇㄢˇ](戴載栽裁)[]貨[ㄏㄨㄛˋ]物[ㄨˋ]|載',
-'剪[ㄐㄧㄢˇ](戴載栽裁)[]衣[ㄧ]服[ㄈㄨˊ]|裁',
-'穿[ㄔㄨㄢ](戴載栽裁)[]整[ㄓㄥˇ]齊[ㄑㄧˊ]|戴',
-'千[ㄑㄧㄢ](戴載栽裁)[]|載',
-'搭[ㄉㄚ](戴載栽裁)[]|載',
-'(且具貝直真)[]實[ㄕˊ]|真',
-'並[ㄅㄧㄥˋ](且具貝直真)[]|且',
-'面[ㄇㄧㄢˋ](且具貝直真)[]|具',
-'文[ㄨㄣˊ](且具貝直真)[]|具',
-'(且具貝直真)[]接[ㄐㄧㄝ]|直',
-'暫[ㄓㄢˋ](且具貝直真)[]|且',
-'筆[ㄅㄧˇ](且具貝直真)[]|直',
-'(且具貝直真)[]殼[ㄎㄜˊ]|貝',
-'(且具貝直真)[]理[ㄌㄧˇ]|真',
-'寶[ㄅㄠˇ](且具貝直真)[]|貝',
-'舞[ㄨˇ](者考老)[]|者',
-'(者考老)[]試[ㄕˋ]|考',
-'(者考老)[]闆[ㄅㄢˇ]|老',
-'讀[ㄉㄨˊ](者考老)[]|者',
-'思[ㄙ](者考老)[]|考',
-'(者考老)[]師[ㄕ]|老',
-'(寒塞賽)[]冷[ㄌㄥˇ]|寒',
-'比[ㄅㄧˇ](寒塞賽)[]|賽',
-'活[ㄏㄨㄛˊ](寒塞賽)[]|塞',
-'(寒塞賽)[]假[ㄐㄧㄚˋ]|寒',
-'南[ㄋㄢˊ]下[ㄒㄧㄚˋ](寒塞賽)[]車[ㄔㄜ]|塞',
-'(寒塞賽)[]車[ㄔㄜ]道[ㄉㄠˋ]|賽',
-'消[ㄒㄧㄠ]息[ㄒㄧˊ]閉[ㄅㄧˋ](寒塞賽)[]|塞',
-'堵[ㄉㄨˇ](寒塞賽)[]|塞',
-'要[ㄧㄠˋ](寒塞賽)[]|塞',
-'(寒塞賽)[]外[ㄨㄞˋ]|塞',
-'(匕比北)[]較[ㄐㄧㄠˋ]|比',
-'(匕比北)[]方[ㄈㄤ]|北',
-'(匕比北)[]首[ㄕㄡˇ]|匕',
-'(匕比北)[]邊[ㄅㄧㄢ]|北',
-'(匕比北)[]賽[ㄙㄞˋ]|比',
-'(申伸神)[]展[ㄓㄢˇ]|伸',
-'(申伸神)[]奇[ㄑㄧˊ]|神',
-'重[ㄔㄨㄥˊ](申伸神)[]|申',
-'(申伸神)[]出[ㄔㄨ]|伸',
-'(申伸神)[]告[ㄍㄠˋ]|申',
-'(申伸神)[]祕[ㄇㄧˋ]|神',
-'填[ㄊㄧㄢˊ](元充)[]|充',
-'(元充)[]氣[ㄑㄧˋ]|元',
-'(元充)[]滿[ㄇㄢˇ]|充',
-'(元充)[]寶[ㄅㄠˇ]|元',
+'(市柿沛肺)[]餅[ㄅㄧㄥˇ]節[ㄐㄧㄝˊ]|柿','城[ㄔㄥˊ](市柿沛肺)[]|市','充[ㄔㄨㄥ](市柿沛肺)[]|沛','(市柿沛肺)[]子[ㄗ˙]|柿',
+'(市柿沛肺)[]場[ㄔㄤˇ]|市','(市柿沛肺)[]病[ㄅㄧㄥˋ]|肺','豐[ㄈㄥ](市柿沛肺)[]|沛','(市柿沛肺)[]炎[ㄧㄢˊ]|肺',
+'(甫捕補埔)[]捉[ㄓㄨㄛ]|捕','杜[ㄉㄨˋ](甫捕補埔)[]|甫','平[ㄆㄧㄥˊ](甫捕補埔)[]族[ㄗㄨˊ]|埔','(甫捕補埔)[]手[ㄕㄡˇ]|捕',
+'驚[ㄐㄧㄥ]魂[ㄏㄨㄣˊ](甫捕補埔)[]定[ㄉㄧㄥˋ]|甫','(甫捕補埔)[]習[ㄒㄧˊ]|補','(甫捕補埔)[]給[ㄐㄧˇ]|補','(甫捕補埔)[]交[ㄐㄧㄠ]|補','新[ㄒㄧㄣ](甫捕補埔)[]|埔',
+'(因困囚回圃)[]此[ㄘˇ]|因','(因困囚回圃)[]犯[ㄈㄢˋ]|囚','受[ㄕㄡˋ](因困囚回圃)[]|困','(因困囚回圃)[]家[ㄐㄧㄚ]|回',
+'(因困囚回圃)[]為[ㄨㄟˋ]|因','(應因)[]該[ㄍㄞ]|應','(因困囚回圃)[]素[ㄙㄨˋ]|因','原[ㄩㄢˊ](因困囚回圃)[]|因','菜[ㄘㄞˋ](因困囚回圃)[]|圃',
+'(因困囚回圃)[]苦[ㄎㄨˇ]|困','花[ㄏㄨㄚ](因困囚回圃)[]|圃','(因困囚回圃)[ㄧㄣ]此[]|因',
+'(北比此)[]賽[ㄙㄞˋ]|比','東[ㄉㄨㄥ]西[ㄒㄧ]南[ㄋㄢˊ](北比此)[]|北','從[ㄘㄨㄥˊ](北比此)[]|此','對[ㄉㄨㄟˋ](北比此)[]|比',
+'可[ㄎㄜˇ](受愛)[]|愛','接[ㄐㄧㄝ](受愛)[]|受','喜[ㄒㄧˇ](受愛)[]|愛','忍[ㄖㄣˇ](受愛)[]|受',
+'笑[ㄒㄧㄠˋ](完家容客定室)[]|容','(完家容客定室)[]成[ㄔㄥˊ]|完','穩[ㄨㄣˇ](完家容客定室)[]|定','遊[ㄧㄡˊ](完家容客定室)[]|客',
+'教[ㄐㄧㄠˋ](完家容客定室)[]|室','旅[ㄌㄩˇ](完家容客定室)[]|客','包[ㄅㄠ](完家容客定室)[]|容',
+'拍[ㄆㄞ](貝賣買)[]|賣','(貝賣買)[]殼[ㄎㄜˊ]|貝','採[ㄘㄞˇ](貝賣買)[]|買','叫[ㄐㄧㄠˋ](貝賣買)[]|賣','(貝賣買)[](貝賣買)[]|買,賣','(貝賣買)[]力[ㄌㄧˋ]|賣',
+'(新親薪)[]年[ㄋㄧㄢˊ]|新','(新親薪)[]朋[ㄆㄥˊ]|親','(新親薪)[]水[ㄕㄨㄟˇ]|薪','(新親薪)[]人[ㄖㄣˊ]|親','(新親薪)[]娘[ㄋㄧㄤˊ]|新',
+'接[ㄐㄧㄝ](近進)[]|近','(近進)[]步[ㄅㄨˋ]|進','靠[ㄎㄠˋ](近進)[]|近','(近進)[]出[ㄔㄨ]|進','前[ㄑㄧㄢˊ](近進)[]|進',
+'(近進)[]海[ㄏㄞˇ]|近','走[ㄗㄡˇ](近進)[]|進','(近進)[]去[ㄑㄩˋ]|進','最[ㄗㄨㄟˋ](近進)[]|近','(近進)[]期[ㄑㄧˊ]|近',
 ];
 // 多音字：要打注音的字用 {字}
 const poly=[
- ['翅[ㄔˋ]{膀}','ㄅㄤˇ','翅膀：「膀」念ㄅㄤˇ'],
- ['肩[ㄐㄧㄢ]{膀}','ㄅㄤˇ','肩膀：「膀」念ㄅㄤˇ'],
- ['{膀}胱[ㄍㄨㄤ]','ㄆㄤˊ','膀胱：身體裡裝尿的地方，「膀」念ㄆㄤˊ'],
- ['南[ㄋㄢˊ]下[ㄒㄧㄚˋ]{塞}車[ㄔㄜ]','ㄙㄞ','塞車：車子太多走不動，「塞」念ㄙㄞ'],
- ['活[ㄏㄨㄛˊ]{塞}','ㄙㄞ','活塞：「塞」念ㄙㄞ'],
- ['消[ㄒㄧㄠ]息[ㄒㄧˊ]閉[ㄅㄧˋ]{塞}','ㄙㄜˋ','閉塞：不通，「塞」念ㄙㄜˋ'],
- ['堵[ㄉㄨˇ]{塞}','ㄙㄜˋ','堵塞：被擋住不通，「塞」念ㄙㄜˋ'],
- ['要[ㄧㄠˋ]{塞}','ㄙㄞˋ','要塞：重要的防守地方，「塞」念ㄙㄞˋ'],
- ['{塞}外[ㄨㄞˋ]','ㄙㄞˋ','塞外：長城以外的地方，「塞」念ㄙㄞˋ'],
- ['一[ㄧˋ]年[ㄋㄧㄢˊ]半[ㄅㄢˋ]{載}','ㄗㄞˇ','一年半載：一年或半年，「載」念ㄗㄞˇ'],
- ['千[ㄑㄧㄢ]{載}','ㄗㄞˇ','千載：一千年，「載」念ㄗㄞˇ'],
- ['滿[ㄇㄢˇ]{載}','ㄗㄞˋ','滿載：裝得滿滿的，「載」念ㄗㄞˋ'],
- ['搭[ㄉㄚ]{載}','ㄗㄞˋ','搭載：用車、船、飛機裝運，「載」念ㄗㄞˋ'],
+ ['遙[ㄧㄠˊ]{遠}','ㄩㄢˇ','遙遠：距離很長'],
+ ['敬[ㄐㄧㄥˋ]鬼[ㄍㄨㄟˇ]神[ㄕㄣˊ]而[ㄦˊ]{遠}之[ㄓ]','ㄩㄢˋ','這裡的「遠」是「離開、保持距離」'],
+ ['{遠}方[ㄈㄤ]','ㄩㄢˇ','遠方：很遠的地方'],
+ ['風[ㄈㄥ]{乾}','ㄍㄢ','風乾：讓風把水分吹乾'],
+ ['烘[ㄏㄨㄥ]{乾}','ㄍㄢ','烘乾：用熱氣把水分烤乾'],
+ ['{乾}坤[ㄎㄨㄣ]','ㄑㄧㄢˊ','乾坤：指天和地'],
+ ['{乾}淨[ㄐㄧㄥˋ]','ㄍㄢ','乾淨：清潔、沒有髒東西'],
 ];
 const fixZy=z=>{z=(z||'').replace(/\s/g,'').replace(/一/g,'ㄧ').replace(/ˉ/g,'');if(z.includes('˙'))z='˙'+z.replace(/˙/g,'');return z;};
 // 注音直排：符號由上往下，聲調在最後一個符號的右上方，輕聲點在最上面
@@ -839,13 +966,14 @@ function buildPoly(){
 
 // 易混淆字音：{字} = 要考的字；[詞, 正確注音]。錯誤選項自動把這一組的兩個注音互換
 const CONFUSE=[
- {k:'ㄥㄣ',t:'ㄥ 和 ㄣ',w:[['快樂的{生}活','ㄕㄥ'],['歡樂的{聲}音','ㄕㄥ'],['{用}力','ㄩㄥˋ'],['{同}伴','ㄊㄨㄥˊ'],['{冬}天','ㄉㄨㄥ'],['{等}這裡','ㄉㄥˇ'],['{空}中','ㄎㄨㄥ'],
-   ['{身}上','ㄕㄣ'],['{溫}暖','ㄨㄣ'],['聲{音}','ㄧㄣ'],['{真}的','ㄓㄣ'],['熱{心}','ㄒㄧㄣ'],['{伸}進水中','ㄕㄣ']]},
- {k:'ㄡㄛ',t:'ㄡ 和 ㄛ',w:[['河{口}','ㄎㄡˇ'],['{有}好多魚','ㄧㄡˇ'],['好{多}魚','ㄉㄨㄛ'],['{我}要','ㄨㄛˇ'],['著急的{說}','ㄕㄨㄛ'],['{過}了一會兒','ㄍㄨㄛˋ'],['生{活}','ㄏㄨㄛˊ']]},
- {k:'ㄝㄟ',t:'ㄝ 和 ㄟ',w:[['{越}過海洋','ㄩㄝˋ'],['{黑}皮','ㄏㄟ'],['{美}麗','ㄇㄟˇ'],['{飛}起來','ㄈㄟ'],['{北}方','ㄅㄟˇ'],['{回}到','ㄏㄨㄟˊ'],['水{中}','ㄓㄨㄥ']]},
- {k:'ㄔㄘㄕ',t:'ㄔ、ㄘ 和 ㄕ',w:[['{穿}著','ㄔㄨㄢ'],['找魚{吃}','ㄔ'],['{翅}膀','ㄔˋ'],['{充}滿','ㄔㄨㄥ'],
-   ['第一{次}','ㄘˋ'],['{從}空中','ㄘㄨㄥˊ'],
-   ['{沙}子','ㄕㄚ'],['高{山}','ㄕㄢ'],['{水}中','ㄕㄨㄟˇ'],['{身}上','ㄕㄣ'],['天氣變得更暖{時}','ㄕˊ']]},
+ {k:'ㄥㄣ',t:'ㄥ 和 ㄣ',w:[['柿{餅}','ㄅㄧㄥˇ'],['{靜}靜的','ㄐㄧㄥˋ'],['變{成}','ㄔㄥˊ'],['秋{風}','ㄈㄥ'],['{紅}紅的','ㄏㄨㄥˊ'],['親{朋}好友','ㄆㄥˊ'],['活{動}','ㄉㄨㄥˋ'],['{送}給','ㄙㄨㄥˋ'],
+   ['{新}埔','ㄒㄧㄣ'],['一{陣}','ㄓㄣˋ'],['走{進}','ㄐㄧㄣˋ'],['{人}家','ㄖㄣˊ'],['{親}朋好友','ㄑㄧㄣ'],['{金}黃色','ㄐㄧㄣ'],['{近}看','ㄐㄧㄣˋ'],['原{本}','ㄅㄣˇ']]},
+ {k:'ㄡㄛ',t:'ㄡ 和 ㄛ',w:[['{秋}天','ㄑㄧㄡ'],['屋{後}','ㄏㄡˋ'],['好{友}','ㄧㄡˇ'],['{遊}客','ㄧㄡˊ'],['{有}很多','ㄧㄡˇ'],['{走}進','ㄗㄡˇ'],
+   ['{過}來','ㄍㄨㄛˋ'],['{我}看到','ㄨㄛˇ'],['很{多}','ㄉㄨㄛ'],['{做}柿餅','ㄗㄨㄛˋ'],['{活}動','ㄏㄨㄛˊ'],['爸爸{說}','ㄕㄨㄛ']]},
+ {k:'ㄝㄟ',t:'ㄝ 和 ㄟ',w:[['柿餅{節}','ㄐㄧㄝˊ'],['{也}會買','ㄧㄝˇ'],['{每}年','ㄇㄟˇ'],['送{給}','ㄍㄟˇ'],['{會}到新埔','ㄏㄨㄟˋ']]},
+ {k:'ㄔㄘㄕ',t:'ㄔ、ㄘ 和 ㄕ',w:[['{吃}一吃','ㄔ'],['{除}了','ㄔㄨˊ'],['心想事{成}','ㄔㄥˊ'],['變{成}','ㄔㄥˊ'],
+   ['因{此}','ㄘˇ'],['客家{菜}','ㄘㄞˋ'],
+   ['{柿}餅','ㄕˋ'],['心想{事}成','ㄕˋ'],['{十}二月','ㄕˊ'],['真{是}可愛','ㄕˋ']]},
 ];
 const swapZy=(z,k)=>[...z].map(c=>c===k[0]?k[1]:c===k[1]?k[0]:c).join('');
 // 這一組有幾個注音，就出幾個選項（例：ㄔㄘㄕ → 三選一）
@@ -872,7 +1000,7 @@ document.querySelectorAll('#u2 .subtabs button').forEach(b=>b.onclick=()=>{
 
 /* ---------- 注音（成語、詞語替換用）---------- */
 // 注音字表（預設讀音）＋ 詞語讀音（多音字、輕聲）
-const ZY_RAW=`節ㄐㄧㄝˊ 外ㄨㄞˋ 生ㄕㄥ 枝ㄓ 平ㄆㄧㄥˊ 分ㄈㄣ 秋ㄑㄧㄡ 色ㄙㄜˋ 一ㄧ 見ㄐㄧㄢˋ 如ㄖㄨˊ 故ㄍㄨˋ 回ㄏㄨㄟˊ 心ㄒㄧㄣ 轉ㄓㄨㄢˇ 意ㄧˋ
+const ZY_RAW=`堵ㄉㄨˇ 管ㄍㄨㄢˇ 箱ㄒㄧㄤ 翁ㄨㄥ 衛ㄨㄟˋ 被ㄅㄟˋ 邊ㄅㄧㄢ 節ㄐㄧㄝˊ 外ㄨㄞˋ 生ㄕㄥ 枝ㄓ 平ㄆㄧㄥˊ 分ㄈㄣ 秋ㄑㄧㄡ 色ㄙㄜˋ 一ㄧ 見ㄐㄧㄢˋ 如ㄖㄨˊ 故ㄍㄨˋ 回ㄏㄨㄟˊ 心ㄒㄧㄣ 轉ㄓㄨㄢˇ 意ㄧˋ
 改ㄍㄞˇ 變ㄅㄧㄢˋ 原ㄩㄢˊ 來ㄌㄞˊ 的˙ㄉㄜ 和ㄏㄢˋ 態ㄊㄞˋ 度ㄉㄨˋ 比ㄅㄧˇ 喻ㄩˋ 在ㄗㄞˋ 事ㄕˋ 件ㄐㄧㄢˋ 又ㄧㄡˋ 另ㄌㄧㄥˋ 產ㄔㄢˇ 端ㄉㄨㄢ 第ㄉㄧˋ 次ㄘˋ 面ㄇㄧㄢˋ
 就ㄐㄧㄡˋ 相ㄒㄧㄤ 處ㄔㄨˋ 融ㄖㄨㄥˊ 洽ㄑㄧㄚˋ 像ㄒㄧㄤˋ 老ㄌㄠˇ 朋ㄆㄥˊ 友ㄧㄡˇ 樣ㄧㄤˋ 形ㄒㄧㄥˊ 容ㄖㄨㄥˊ 兩ㄌㄧㄤˇ 者ㄓㄜˇ 出ㄔㄨ 不ㄅㄨˋ 高ㄍㄠ 下ㄒㄧㄚˋ
 姊ㄐㄧㄝˇ 聽ㄊㄧㄥ 了˙ㄌㄜ 媽ㄇㄚ 勸ㄑㄩㄢˋ 告ㄍㄠˋ 之ㄓ 後ㄏㄡˋ 終ㄓㄨㄥ 於ㄩˊ 認ㄖㄣˋ 真ㄓㄣ 準ㄓㄨㄣˇ 備ㄅㄟˋ 考ㄎㄠˇ 試ㄕˋ 這ㄓㄜˋ 篇ㄆㄧㄢ 文ㄨㄣˊ 章ㄓㄤ
@@ -909,19 +1037,19 @@ const ZY_RAW=`節ㄐㄧㄝˊ 外ㄨㄞˋ 生ㄕㄥ 枝ㄓ 平ㄆㄧㄥˊ 分ㄈ�
 飯ㄈㄢˋ 班ㄅㄢ 索ㄙㄨㄛˇ 暑ㄕㄨˇ 拜ㄅㄞˋ 訪ㄈㄤˇ 束ㄕㄨˋ 爺ㄧㄝˊ 遍ㄅㄧㄢˋ 貓ㄇㄠ 洗ㄒㄧˇ 花ㄏㄨㄚ 曲ㄑㄩˇ 運ㄩㄣˋ 趕ㄍㄢˇ 業ㄧㄝˋ 術ㄕㄨˋ 室ㄕˋ 藥ㄧㄠˋ 幫ㄅㄤ
 幅ㄈㄨˊ 互ㄏㄨˋ 昨ㄗㄨㄛˊ 夢ㄇㄥˋ 勞ㄌㄠˊ 卡ㄎㄚˇ 片ㄆㄧㄢˋ 八ㄅㄚ 碗ㄨㄢˇ 味ㄨㄟˋ 嗎˙ㄇㄚ 馬ㄇㄚˇ 路ㄌㄨˋ 弄ㄋㄨㄥˋ 壞ㄏㄨㄞˋ 完ㄨㄢˊ 功ㄍㄨㄥ 打ㄉㄚˇ 始ㄕˇ 臺ㄊㄞˊ
 穿ㄔㄨㄢ 紅ㄏㄨㄥˊ 雨ㄩˇ 記ㄐㄧˋ 帽ㄇㄠˋ 鏡ㄐㄧㄥˋ 紙ㄓˇ 支ㄓ 錶ㄅㄧㄠˇ 傘ㄙㄢˇ 山ㄕㄢ 河ㄏㄜˊ 橋ㄑㄧㄠˊ 草ㄘㄠˇ 隻ㄓ 雲ㄩㄣˊ 棉ㄇㄧㄢˊ 糖ㄊㄤˊ 鼻ㄅㄧˊ 狗ㄍㄡˇ
-搖ㄧㄠˊ 尾ㄨㄟˇ 巴ㄅㄚ 鉛ㄑㄧㄢ 筆ㄅㄧˇ 喵ㄇㄧㄠ 叫ㄐㄧㄠˋ 散ㄙㄢˋ 罵ㄇㄚˋ 喊ㄏㄢˇ 單ㄉㄢ 操ㄘㄠ 尺ㄔˇ 熊ㄒㄩㄥˊ 舞ㄨˇ 怎ㄗㄣˇ 呢˙ㄋㄜ 全ㄑㄩㄢˊ 劈ㄆㄧ 升ㄕㄥ 否ㄈㄡˇ 壯ㄓㄨㄤˋ 居ㄐㄩ 干ㄍㄢ 往ㄨㄤˇ 拉ㄌㄚ 某ㄇㄡˇ 測ㄘㄜˋ 短ㄉㄨㄢˇ 粗ㄘㄨ 若ㄖㄨㄛˋ 阻ㄗㄨˇ 陷ㄒㄧㄢˋ 領ㄌㄧㄥˇ 齡ㄌㄧㄥˊ 休ㄒㄧㄡ 佳ㄐㄧㄚ 僅ㄐㄧㄣˇ 判ㄆㄢˋ 勁ㄐㄧㄥˋ 匙ㄔˊ 鑰ㄧㄠˋ 厚ㄏㄡˋ 國ㄍㄨㄛˊ 域ㄩˋ 執ㄓˊ 夠ㄍㄡˋ 失ㄕ 察ㄔㄚˊ 少ㄕㄠˇ 屈ㄑㄩ 嶄ㄓㄢˇ 帶ㄉㄞˋ 廳ㄊㄧㄥ 彎ㄨㄢ 忽ㄏㄨ 恍ㄏㄨㄤˇ 悟ㄨˋ 憑ㄆㄧㄥˊ 或ㄏㄨㄛˋ 技ㄐㄧˋ 拇ㄇㄨˇ 指ㄓˇ 揭ㄐㄧㄝ 摸ㄇㄛ 撥ㄅㄛ 極ㄐㄧˊ 構ㄍㄡˋ 段ㄉㄨㄢˋ 湛ㄓㄢˋ 滿ㄇㄢˇ 猛ㄇㄥˇ 略ㄌㄩㄝˋ 番ㄈㄢ 異ㄧˋ 盲ㄇㄤˊ 瞎ㄒㄧㄚ 研ㄧㄢˊ 示ㄕˋ 秀ㄒㄧㄡˋ 科ㄎㄜ 究ㄐㄧㄡˋ 籃ㄌㄢˊ 耐ㄋㄞˋ 聞ㄨㄣˊ 虎ㄏㄨˇ 訊ㄒㄩㄣˋ 詳ㄒㄧㄤˊ 象ㄒㄧㄤˋ 貌ㄇㄠˋ 軀ㄑㄩ 醫ㄧ 鍵ㄐㄧㄢˋ 階ㄐㄧㄝ 雄ㄒㄩㄥˊ 霧ㄨˋ 項ㄒㄧㄤˋ 餐ㄘㄢ 首ㄕㄡˇ 馳ㄔˊ 驗ㄧㄢˋ 鴨ㄧㄚ 也ㄧㄝˇ 享ㄒㄧㄤˇ 似ㄙˋ 使ㄕˇ 侈ㄔˇ 內ㄋㄟˋ 刃ㄖㄣˋ 勵ㄌㄧˋ 半ㄅㄢˋ 即ㄐㄧˊ 吧˙ㄅㄚ 吵ㄔㄠˇ 吸ㄒㄧ 呼ㄏㄨ 囂ㄒㄧㄠ 基ㄐㄧ 堂ㄊㄤˊ 塵ㄔㄣˊ 夜ㄧㄝˋ 夫ㄈㄨ 奢ㄕㄜ 婦ㄈㄨˋ 存ㄘㄨㄣˊ 宿ㄙㄨˋ 將ㄐㄧㄤ 尖ㄐㄧㄢ 巧ㄑㄧㄠˇ 幸ㄒㄧㄥˋ 彩ㄘㄞˇ 從ㄘㄨㄥˊ 志ㄓˋ 拭ㄕˋ 授ㄕㄡˋ 掌ㄓㄤˇ 推ㄊㄨㄟ 握ㄨㄛˋ 據ㄐㄩˋ 擦ㄘㄚ 映ㄧㄥˋ 朗ㄌㄤˇ 林ㄌㄧㄣˊ 棋ㄑㄧˊ 概ㄍㄞˋ 模ㄇㄛˊ 樸ㄆㄨˊ 民ㄇㄧㄣˊ 活ㄏㄨㄛˊ 淡ㄉㄢˋ 漂ㄆㄧㄠˋ 照ㄓㄠˋ 留ㄌㄧㄡˊ 盛ㄕㄥˋ 盼ㄆㄢˋ 盾ㄉㄨㄣˋ 矛ㄇㄠˊ 福ㄈㄨˊ 等ㄉㄥˇ 習ㄒㄧˊ 聚ㄐㄩˋ 聰ㄘㄨㄥ 肆ㄙˋ 舉ㄐㄩˇ 茶ㄔㄚˊ 買ㄇㄞˇ 輯ㄐㄧˊ 迎ㄧㄥˊ 退ㄊㄨㄟˋ 邏ㄌㄨㄛˊ 鄰ㄌㄧㄣˊ 頂ㄉㄧㄥˇ 顛ㄉㄧㄢ 類ㄌㄟˋ 鬆ㄙㄨㄥ 鬧ㄋㄠˋ 鮮ㄒㄧㄢ 鼓ㄍㄨˇ 底ㄉㄧˇ 穩ㄨㄣˇ 腳ㄐㄧㄠˇ 印ㄧㄣˋ 景ㄐㄧㄥˇ 朵ㄉㄨㄛˇ 桌ㄓㄨㄛ 深ㄕㄣ 燦ㄘㄢˋ 爛ㄌㄢˋ 足ㄗㄨˊ 陽ㄧㄤˊ 雕ㄉㄧㄠ 代ㄉㄞˋ 古ㄍㄨˇ 婚ㄏㄨㄣ 律ㄌㄩˋ 斤ㄐㄧㄣ 溫ㄨㄣ 牢ㄌㄠˊ 答ㄉㄚˊ 級ㄐㄧˊ 較ㄐㄧㄠˋ 載ㄗㄞˋ 兵ㄅㄧㄥ 士ㄕˋ 廁ㄘㄜˋ 拿ㄋㄚˊ 旗ㄑㄧˊ 杯ㄅㄟ 汁ㄓ 汗ㄏㄢˋ 泡ㄆㄠˋ 泥ㄋㄧˊ 淨ㄐㄧㄥˋ 澡ㄗㄠˇ 熱ㄖㄜˋ 碰ㄆㄥˋ 輛ㄌㄧㄤˋ 鋒ㄈㄥ 凋ㄉㄧㄠ 取ㄑㄩˇ 團ㄊㄨㄢˊ 夕ㄒㄧ 宴ㄧㄢˋ 徵ㄓㄥ 晝ㄓㄡˋ 曆ㄌㄧˋ 硝ㄒㄧㄠ 縱ㄗㄨㄥˋ 製ㄓˋ 謝ㄒㄧㄝˋ 農ㄋㄨㄥˊ 除ㄔㄨˊ 七ㄑㄧ 乎ㄏㄨ 亂ㄌㄨㄢˋ 介ㄐㄧㄝˋ 供ㄍㄨㄥ 便ㄅㄧㄢˋ 儀ㄧˊ 元ㄩㄢˊ 冠ㄍㄨㄢˋ 勒ㄌㄜˋ 募ㄇㄨˋ 哈ㄏㄚ 善ㄕㄢˋ 嘴ㄗㄨㄟˇ 圍ㄨㄟˊ 型ㄒㄧㄥˊ 塔ㄊㄚˇ 奪ㄉㄨㄛˊ 尋ㄒㄩㄣˊ 崖ㄧㄚˊ 差ㄔㄚ 布ㄅㄨˋ 彙ㄏㄨㄟˋ 悅ㄩㄝˋ 惑ㄏㄨㄛˋ 挽ㄨㄢˇ 捐ㄐㄩㄢ 控ㄎㄨㄥˋ 攢ㄗㄢˇ 毀ㄏㄨㄟˇ 混ㄏㄨㄣˋ 滔ㄊㄠ 牠ㄊㄚ 益ㄧˋ 禍ㄏㄨㄛˋ 積ㄐㄧ 籌ㄔㄡˊ 累ㄌㄟˇ 紹ㄕㄠˋ 線ㄒㄧㄢˋ 群ㄑㄩㄣˊ 背ㄅㄟˋ 舌ㄕㄜˊ 誘ㄧㄡˋ 誦ㄙㄨㄥˋ 講ㄐㄧㄤˇ 議ㄧˋ 賄ㄏㄨㄟˋ 超ㄔㄠ 蹈ㄉㄠˋ 軼ㄧˋ 逆ㄋㄧˋ 遙ㄧㄠˊ 釀ㄋㄧㄤˋ 釐ㄌㄧˊ 附ㄈㄨˋ 預ㄩˋ 偽ㄨㄟˋ 充ㄔㄨㄥ 北ㄅㄟˇ 南ㄋㄢˊ 圓ㄩㄢˊ 坐ㄗㄨㄛˋ 填ㄊㄧㄢˊ 懷ㄏㄨㄞˊ 昆ㄎㄨㄣ 滾ㄍㄨㄣˇ 粒ㄌㄧˋ 罩ㄓㄠˋ 翼ㄧˋ 胸ㄒㄩㄥ 臂ㄅㄧˋ 薄ㄅㄛˊ 蟲ㄔㄨㄥˊ 裝ㄓㄨㄤ 裳ㄕㄤ 躁ㄗㄠˋ 邊ㄅㄧㄢ 飢ㄐㄧ 騰ㄊㄥˊ`;
+搖ㄧㄠˊ 尾ㄨㄟˇ 巴ㄅㄚ 鉛ㄑㄧㄢ 筆ㄅㄧˇ 喵ㄇㄧㄠ 叫ㄐㄧㄠˋ 散ㄙㄢˋ 罵ㄇㄚˋ 喊ㄏㄢˇ 單ㄉㄢ 操ㄘㄠ 尺ㄔˇ 熊ㄒㄩㄥˊ 舞ㄨˇ 怎ㄗㄣˇ 呢˙ㄋㄜ 全ㄑㄩㄢˊ 劈ㄆㄧ 升ㄕㄥ 否ㄈㄡˇ 壯ㄓㄨㄤˋ 居ㄐㄩ 干ㄍㄢ 往ㄨㄤˇ 拉ㄌㄚ 某ㄇㄡˇ 測ㄘㄜˋ 短ㄉㄨㄢˇ 粗ㄘㄨ 若ㄖㄨㄛˋ 阻ㄗㄨˇ 陷ㄒㄧㄢˋ 領ㄌㄧㄥˇ 齡ㄌㄧㄥˊ 休ㄒㄧㄡ 佳ㄐㄧㄚ 僅ㄐㄧㄣˇ 判ㄆㄢˋ 勁ㄐㄧㄥˋ 匙ㄔˊ 鑰ㄧㄠˋ 厚ㄏㄡˋ 國ㄍㄨㄛˊ 域ㄩˋ 執ㄓˊ 夠ㄍㄡˋ 失ㄕ 察ㄔㄚˊ 少ㄕㄠˇ 屈ㄑㄩ 嶄ㄓㄢˇ 帶ㄉㄞˋ 廳ㄊㄧㄥ 彎ㄨㄢ 忽ㄏㄨ 恍ㄏㄨㄤˇ 悟ㄨˋ 憑ㄆㄧㄥˊ 或ㄏㄨㄛˋ 技ㄐㄧˋ 拇ㄇㄨˇ 指ㄓˇ 揭ㄐㄧㄝ 摸ㄇㄛ 撥ㄅㄛ 極ㄐㄧˊ 構ㄍㄡˋ 段ㄉㄨㄢˋ 湛ㄓㄢˋ 滿ㄇㄢˇ 猛ㄇㄥˇ 略ㄌㄩㄝˋ 番ㄈㄢ 異ㄧˋ 盲ㄇㄤˊ 瞎ㄒㄧㄚ 研ㄧㄢˊ 示ㄕˋ 秀ㄒㄧㄡˋ 科ㄎㄜ 究ㄐㄧㄡˋ 籃ㄌㄢˊ 耐ㄋㄞˋ 聞ㄨㄣˊ 虎ㄏㄨˇ 訊ㄒㄩㄣˋ 詳ㄒㄧㄤˊ 象ㄒㄧㄤˋ 貌ㄇㄠˋ 軀ㄑㄩ 醫ㄧ 鍵ㄐㄧㄢˋ 階ㄐㄧㄝ 雄ㄒㄩㄥˊ 霧ㄨˋ 項ㄒㄧㄤˋ 餐ㄘㄢ 首ㄕㄡˇ 馳ㄔˊ 驗ㄧㄢˋ 鴨ㄧㄚ 也ㄧㄝˇ 享ㄒㄧㄤˇ 似ㄙˋ 使ㄕˇ 侈ㄔˇ 內ㄋㄟˋ 刃ㄖㄣˋ 勵ㄌㄧˋ 半ㄅㄢˋ 即ㄐㄧˊ 吧˙ㄅㄚ 吵ㄔㄠˇ 吸ㄒㄧ 呼ㄏㄨ 囂ㄒㄧㄠ 基ㄐㄧ 堂ㄊㄤˊ 塵ㄔㄣˊ 夜ㄧㄝˋ 夫ㄈㄨ 奢ㄕㄜ 婦ㄈㄨˋ 存ㄘㄨㄣˊ 宿ㄙㄨˋ 將ㄐㄧㄤ 尖ㄐㄧㄢ 巧ㄑㄧㄠˇ 幸ㄒㄧㄥˋ 彩ㄘㄞˇ 從ㄘㄨㄥˊ 志ㄓˋ 拭ㄕˋ 授ㄕㄡˋ 掌ㄓㄤˇ 推ㄊㄨㄟ 握ㄨㄛˋ 據ㄐㄩˋ 擦ㄘㄚ 映ㄧㄥˋ 朗ㄌㄤˇ 林ㄌㄧㄣˊ 棋ㄑㄧˊ 概ㄍㄞˋ 模ㄇㄛˊ 樸ㄆㄨˊ 民ㄇㄧㄣˊ 活ㄏㄨㄛˊ 淡ㄉㄢˋ 漂ㄆㄧㄠˋ 照ㄓㄠˋ 留ㄌㄧㄡˊ 盛ㄕㄥˋ 盼ㄆㄢˋ 盾ㄉㄨㄣˋ 矛ㄇㄠˊ 福ㄈㄨˊ 等ㄉㄥˇ 習ㄒㄧˊ 聚ㄐㄩˋ 聰ㄘㄨㄥ 肆ㄙˋ 舉ㄐㄩˇ 茶ㄔㄚˊ 買ㄇㄞˇ 輯ㄐㄧˊ 迎ㄧㄥˊ 退ㄊㄨㄟˋ 邏ㄌㄨㄛˊ 鄰ㄌㄧㄣˊ 頂ㄉㄧㄥˇ 顛ㄉㄧㄢ 類ㄌㄟˋ 鬆ㄙㄨㄥ 鬧ㄋㄠˋ 鮮ㄒㄧㄢ 鼓ㄍㄨˇ 底ㄉㄧˇ 穩ㄨㄣˇ 腳ㄐㄧㄠˇ 印ㄧㄣˋ 景ㄐㄧㄥˇ 朵ㄉㄨㄛˇ 桌ㄓㄨㄛ 深ㄕㄣ 燦ㄘㄢˋ 爛ㄌㄢˋ 足ㄗㄨˊ 陽ㄧㄤˊ 雕ㄉㄧㄠ 代ㄉㄞˋ 古ㄍㄨˇ 婚ㄏㄨㄣ 律ㄌㄩˋ 斤ㄐㄧㄣ 溫ㄨㄣ 牢ㄌㄠˊ 答ㄉㄚˊ 級ㄐㄧˊ 較ㄐㄧㄠˋ 載ㄗㄞˋ 兵ㄅㄧㄥ 士ㄕˋ 廁ㄘㄜˋ 拿ㄋㄚˊ 旗ㄑㄧˊ 杯ㄅㄟ 汁ㄓ 汗ㄏㄢˋ 泡ㄆㄠˋ 泥ㄋㄧˊ 淨ㄐㄧㄥˋ 澡ㄗㄠˇ 熱ㄖㄜˋ 碰ㄆㄥˋ 輛ㄌㄧㄤˋ 鋒ㄈㄥ 君ㄐㄩㄣ 商ㄕㄤ 坐ㄗㄨㄛˋ 店ㄉㄧㄢˋ 排ㄆㄞˊ 末ㄇㄛˋ 貨ㄏㄨㄛˋ 闆ㄅㄢˇ 附ㄈㄨˋ 拍ㄆㄞ 畢ㄅㄧˋ 冬ㄉㄨㄥ 喔ㄛ 暖ㄋㄨㄢˇ 袖ㄒㄧㄡˋ 跨ㄎㄨㄚˋ 鎖ㄙㄨㄛˇ 餅ㄅㄧㄥˇ 騙ㄆㄧㄢˋ 例ㄌㄧˋ 句ㄐㄩˋ 塗ㄊㄨˊ 床ㄔㄨㄤˊ 戴ㄉㄞˋ 搭ㄉㄚ 涼ㄌㄧㄤˊ 燃ㄖㄢˊ 燒ㄕㄠ 皮ㄆㄧˊ 箭ㄐㄧㄢˋ 觸ㄔㄨˋ 陸ㄌㄨˋ 音ㄧㄣ`;
 // 詞語讀音：詞語＋每個字的注音（空白分開）
 const ZYW_RAW=`獲得:ㄏㄨㄛˋ ㄉㄜˊ|得罪:ㄉㄜˊ ㄗㄨㄟˋ|住地:ㄓㄨˋ ˙ㄉㄜ|覆地:ㄈㄨˋ ˙ㄉㄜ|地方:ㄉㄧˋ ˙ㄈㄤ|
 重新:ㄔㄨㄥˊ ㄒㄧㄣ|重播:ㄔㄨㄥˊ ㄅㄛˋ|長得:ㄓㄤˇ ˙ㄉㄜ|相處:ㄒㄧㄤ ㄔㄨˇ|真相:ㄓㄣ ㄒㄧㄤˋ|睡覺:ㄕㄨㄟˋ ㄐㄧㄠˋ|
 爸爸:ㄅㄚˋ ˙ㄅㄚ|媽媽:ㄇㄚ ˙ㄇㄚ|哥哥:ㄍㄜ ˙ㄍㄜ|弟弟:ㄉㄧˋ ˙ㄉㄧ|姊姊:ㄐㄧㄝˇ ˙ㄐㄧㄝ|妹妹:ㄇㄟˋ ˙ㄇㄟ|奶奶:ㄋㄞˇ ˙ㄋㄞ|
 朋友:ㄆㄥˊ ˙ㄧㄡ|消息:ㄒㄧㄠ ˙ㄒㄧ|東西:ㄉㄨㄥ ˙ㄒㄧ|衣服:ㄧ ˙ㄈㄨ|事情:ㄕˋ ˙ㄑㄧㄥ|清楚:ㄑㄧㄥ ˙ㄔㄨ|點兒:ㄉㄧㄢˇ ㄦ|
-認識:ㄖㄣˋ ˙ㄕ|眼睛:ㄧㄢˇ ˙ㄐㄧㄥ|石頭:ㄕˊ ˙ㄊㄡ|頭髮:ㄊㄡˊ ˙ㄈㄚ|爺爺:ㄧㄝˊ ˙ㄧㄝ|寶寶:ㄅㄠˇ ˙ㄅㄠ|尾巴:ㄨㄟˇ ˙ㄅㄚ|捨不得:ㄕㄜˇ ˙ㄅㄨ ˙ㄉㄜ|教我:ㄐㄧㄠ ㄨㄛˇ|教一:ㄐㄧㄠ ㄧ|法子:ㄈㄚˊ ˙ㄗ|操行:ㄘㄠ ㄒㄧㄥˋ|品行:ㄆㄧㄣˇ ㄒㄧㄥˋ|以為:ㄧˇ ㄨㄟˊ|了解:ㄌㄧㄠˇ ㄐㄧㄝˇ|認為:ㄖㄣˋ ㄨㄟˊ|成為:ㄔㄥˊ ㄨㄟˊ|部分:ㄅㄨˋ ㄈㄣˋ|會計:ㄎㄨㄞˋ ㄐㄧˋ|處於:ㄔㄨˇ ㄩˊ|彎曲:ㄨㄢ ㄑㄩ|鑰匙:ㄧㄠˋ ˙ㄕ|地發現:˙ㄉㄜ ㄈㄚ ㄒㄧㄢˋ|行為:ㄒㄧㄥˊ ㄨㄟˊ|漂亮:ㄆㄧㄠˋ ˙ㄌㄧㄤ|呼應:ㄏㄨ ㄧㄥˋ|都市:ㄉㄨ ㄕˋ|安安地:ㄢ ㄢ ˙ㄉㄜ|地討論:˙ㄉㄜ ㄊㄠˇ ㄌㄨㄣˋ|地背誦:˙ㄉㄜ ㄅㄟˋ ㄙㄨㄥˋ|地提供:˙ㄉㄜ ㄊㄧˊ ㄍㄨㄥ|地介紹:˙ㄉㄜ ㄐㄧㄝˋ ㄕㄠˋ|衣裳:ㄧ ˙ㄕㄤ`;
+認識:ㄖㄣˋ ˙ㄕ|眼睛:ㄧㄢˇ ˙ㄐㄧㄥ|石頭:ㄕˊ ˙ㄊㄡ|頭髮:ㄊㄡˊ ˙ㄈㄚ|爺爺:ㄧㄝˊ ˙ㄧㄝ|寶寶:ㄅㄠˇ ˙ㄅㄠ|尾巴:ㄨㄟˇ ˙ㄅㄚ|捨不得:ㄕㄜˇ ˙ㄅㄨ ˙ㄉㄜ|教我:ㄐㄧㄠ ㄨㄛˇ|教一:ㄐㄧㄠ ㄧ|法子:ㄈㄚˊ ˙ㄗ|操行:ㄘㄠ ㄒㄧㄥˋ|品行:ㄆㄧㄣˇ ㄒㄧㄥˋ|以為:ㄧˇ ㄨㄟˊ|了解:ㄌㄧㄠˇ ㄐㄧㄝˇ|認為:ㄖㄣˋ ㄨㄟˊ|成為:ㄔㄥˊ ㄨㄟˊ|部分:ㄅㄨˋ ㄈㄣˋ|會計:ㄎㄨㄞˋ ㄐㄧˋ|處於:ㄔㄨˇ ㄩˊ|彎曲:ㄨㄢ ㄑㄩ|鑰匙:ㄧㄠˋ ˙ㄕ|地發現:˙ㄉㄜ ㄈㄚ ㄒㄧㄢˋ|行為:ㄒㄧㄥˊ ㄨㄟˊ|漂亮:ㄆㄧㄠˋ ˙ㄌㄧㄤ|呼應:ㄏㄨ ㄧㄥˋ|都市:ㄉㄨ ㄕˋ|安安地:ㄢ ㄢ ˙ㄉㄜ`;
 const ZY={};ZY_RAW.split(/\s+/).filter(Boolean).forEach(t=>{ZY[t[0]]=t.slice(1);});
 const ZYW=ZYW_RAW.split('|').map(x=>x.trim()).filter(Boolean).map(x=>{const [w,z]=x.split(':');return [w,z.split(' ')];}).sort((a,b)=>b[0].length-a[0].length);
 
 
 /* ---------- 專名號（人名、地名、國名、族名）---------- */
-const PN=['曹操','曹沖','靜如','真真','雪梨','臺灣','新埔','客家','小明','哪吒','法國','澳洲','越南','日本','美國','黑皮'];
+const PN=['曹操','曹沖','靜如','真真','雪梨','臺灣','新埔','客家','小明','哪吒','法國'];
 const PN_RE=new RegExp(PN.join('|'),'g');
 function pnMarks(a){const m=new Array(a.length).fill(false),s=a.join('');PN_RE.lastIndex=0;let r;
   while((r=PN_RE.exec(s))){const st=[...s.slice(0,r.index)].length,ln=[...r[0]].length;for(let k=0;k<ln;k++)m[st+k]=true;}
@@ -954,25 +1082,25 @@ function zyText(t){let out='',i=0;const a=[...t];const mk=pnMarks(a);
 const zyQuote=q=>q.replace(/「([^」]+)」/g,(m,x)=>'「'+zyText(x)+'」');
 
 /* ---------- 單元三：成語 ---------- */
-const ID={A:'七嘴八舌',B:'聚沙成塔',C:'眉飛色舞',D:'一念之差'};
-const meanings=[['一個念頭的差錯。','D'],['比喻累積少量而得多數。','B'],['形容人數多而意見也多，各有各的說法。','A'],['形容非常喜悅得意的神情。','C']];
+const ID={A:'節外生枝',B:'平分秋色',C:'一見如故',D:'回心轉意'};
+const meanings=[['改變原來的心意和態度。','D'],['比喻在事件外又另外產生事端。','A'],['第一次見面就相處融洽，像老朋友一樣。','C'],['形容兩者一樣出色，分不出高下。','B']];
 const sents=[
- ['只要一提到弟弟拿手的運動項目，他就會（　），講個不停。','C'],
- ['哥哥每天存十元，終於（　），存到買遙控車的錢。','B'],
- ['老師宣布校慶日期之後，大家便（　）的討論班上的表演項目。','A'],
- ['他（　），幾乎就要犯下大錯，幸好大家不斷勸阻，才沒有釀成大禍。','D'],
- ['他因為（　）收下了不該拿的賄款，結果毀了自己原本美好的前程。','D'],
- ['大家對這個活動方案意見不一，在會議上（　）地討論個不停。','A'],
- ['看到自己心儀的球隊順利逆轉奪冠，球迷們個個激動得（　）、手舞足蹈。','C'],
- ['每天存下一點零用錢，只要堅持下去，就能（　）積攢出一筆不小的存款。','B'],
- ['學習語言需要長時間的積累，只要（　）地背誦單字，詞彙量就會非常驚人。','B'],
- ['看到小狗走失，附近的鄰居（　）地提供線索，幫忙尋找牠的下落。','A'],
- ['面對利益誘惑時必須堅守底線，否則（　）就可能釀成無法挽回的大錯。','D'],
- ['他向大家分享旅遊時遇到的奇聞軼事，講得（　），逗得所有人哈哈大笑。','C'],
- ['志工們（　）的力量，讓這次募捐活動籌到了遠超預期的善款。','B'],
- ['幸好他在最後關頭懸崖勒馬，沒有因為（　）做出會讓自己後悔終生的決定。','D'],
- ['事故發生時現場一片混亂，圍觀的人群（　），讓警察難以立刻釐清狀況。','A'],
- ['提到自己最心愛的模型玩具，他立刻變得（　），滔滔不絕地介紹起來。','C'],
+ ['姊姊聽了媽媽的勸告之後，終於（　），認真準備考試。','D'],
+ ['這兩篇文章（　），因此並列第一。','B'],
+ ['他們兩人都喜愛電影，才剛認識就（　），聊個不停。','C'],
+ ['這消息越多人知道，越會（　）。','A'],
+ ['哥哥和弟弟在歌唱比賽中的表現可說是（　），最後雙雙獲得特優獎。','B'],
+ ['事情本來進行得很順利，沒想到突發的變故讓過程（　）。','A'],
+ ['看到大家真誠的邀請，他終於（　），決定重新加入球隊一起訓練。','D'],
+ ['我和新來的轉學生相談甚歡，才剛認識就（　），變成了好朋友。','C'],
+ ['兩家公司的產品在市場上的占有率（　），競爭十分激烈。','B'],
+ ['兩位朋友雖然是初次合作，但由於理念相同，感到（　）。','C'],
+ ['雖然他之前態度堅決，但大家不放棄努力，希望他能（　），參加這個計畫。','D'],
+ ['為了避免（　），我們必須在簽約前把所有細節確認清楚。','A'],
+ ['原本只是個小小的意見不合，經過大家傳播之後卻（　），演變成嚴重的誤會。','A'],
+ ['經過媽媽細心的勸導，原本生氣離家的哥哥終於（　），向大家道歉。','D'],
+ ['他們因為共同的興趣而結識，彼此交流起來（　），聊得停不下來。','C'],
+ ['這兩位選手的實力相當，在決賽中表現得（　），難分高下。','B'],
 ];
 (document.getElementById('idiomChips')||{}).innerHTML=Object.values(ID).map(v=>`<span class="chip">${v}</span>`).join('');
 function build3(){
@@ -986,50 +1114,44 @@ function build3(){
 /* ---------- 單元四：詞語替換 ---------- */
 // [前文, 原詞, 後文, 替換詞, 一樣嗎, 說明]
 const subs=[
- ['黑皮戴著黑色的','面具','。','面罩',true,'「面具」就是偽裝的面罩。'],
- ['飛起來就像美麗的','舞者','。','跳舞的人',true,'「舞者」就是跳舞的人。'],
- ['從寒冷的','北方','，來到溫暖的河口。','北邊',true,'「北方」就是北邊。'],
- ['從寒冷的','北方','，來到溫暖的河口。','南方',false,'「北方」和「南方」方向相反。'],
- ['過了一會兒，大家都吃得好','飽','！','餓',false,'「飽」和「餓」意思相反。'],
- ['黑皮看到身上的大衣有沙子，','著急','的說。','焦慮',true,'「著急」就是焦慮。'],
- ['黑皮看到身上的大衣有沙子，','著急','的說。','冷靜',false,'「著急」和「冷靜」意思相反。'],
- ['我要快點把','衣服','洗乾淨。','衣裳',true,'「衣服」就是衣裳。'],
- ['他','站','在水中，用力的拍動翅膀。','坐',false,'「站」和「坐」是相對的，意思不一樣。'],
- ['河口','充滿','了歡樂的聲音。','裝滿',true,'「充滿」就是裝滿。'],
- ['他們會回到','思念','的故鄉。','想念',true,'「思念」就是想念。'],
+ ['','原本','靜靜的新埔小鎮，變得熱鬧起來。','本來',true,'「原本」和「本來」都是「一開始的時候」。'],
+ ['柿餅節開始了，','因此','小鎮變得熱鬧起來。','所以',true,'「因此」和「所以」都表示事情的結果。'],
+ ['柿餅節開始了，','因此','小鎮變得熱鬧起來。','但是',false,'「但是」表示轉折，和「因此」意思不一樣。'],
+ ['原本靜靜的小鎮，變得','熱鬧','起來。','冷清',false,'「熱鬧」是人很多、很有活力；「冷清」剛好相反。'],
+ ['一個一個紅紅的柿子，真是','可愛','。','討人喜愛',true,'「可愛」就是討人喜愛。'],
+ ['','遠看','一籃一籃的柿子，在陽光下一片金黃色。','近看',false,'「遠看」是從遠的地方看，「近看」是從近的地方看。'],
+ ['秋風和陽光，會把柿子','慢慢','風乾。','快快',false,'「慢慢」和「快快」意思相反。'],
+ ['有很多','遊客','會到新埔玩。','旅客',true,'「遊客」和「旅客」都是出門遊玩、旅行的人。'],
+ ['有很多','遊客','會到新埔玩。','客人',false,'「遊客」是到外地遊玩、參觀的人；「客人」是被請到家裡或來店裡的人，意思不一樣。'],
+ ['有很多','遊客','會到新埔玩。','房客',false,'「房客」是租房子住的人，不是來遊玩的人。'],
+ ['有很多','遊客','會到新埔玩。','顧客',false,'「顧客」是到商店買東西的人，不是來遊玩的人。'],
+ ['因為「柿」和「事」同音，','所以','送柿餅有祝福的意思。','因此',true,'「所以」和「因此」都是用來說結果。'],
+ ['','因為','「柿」和「事」同音，所以送柿餅有祝福的意思。','雖然',false,'「因為」是說原因，「雖然」是轉折，意思不一樣。'],
+ ['秋風和陽光把柿子慢慢風乾，','所以','變成又香又甜的柿餅。','可是',false,'「所以」說結果，「可是」是轉折，意思不一樣。'],
+ ['買柿餅送給','親朋好友','。','親戚朋友',true,'「親朋好友」就是親戚和朋友。'],
+ ['祝大家','事事','如意！','萬事',true,'「事事如意」和「萬事如意」都是每件事都順心。'],
+ ['','走進','小鎮，一陣一陣的柿餅香飄了過來。','走出',false,'「走進」是進去，「走出」是出來，方向相反。'],
+ ['屋前屋後都排了','很多','柿子。','許多',true,'「很多」和「許多」都是數量多。'],
+ ['','一陣一陣','的柿餅香飄了過來。','一陣陣',true,'「一陣陣」是「一陣一陣」的簡單說法。'],
+ ['','每年','九月到十二月，秋風會把柿子慢慢風乾。','今年',false,'「每年」是年年都這樣，「今年」只有這一年。'],
+ ['','秋天','來了，柿餅節的活動開始了。','春天',false,'季節換了，意思就不一樣。'],
+ ['原本','靜靜','的新埔小鎮。','安安靜靜',true,'「靜靜」和「安安靜靜」都是沒有聲音、很安靜。'],
 ];
 // 詞語的意思：[詞語（課文裡的句子）, 問題, 對不對, 說明]
 const means=[
- ['<span class="dot">面具</span>（戴著黑色的面具）','意思是「偽裝的面罩」嗎？',true,'「面具」就是戴在臉上、用來偽裝的面罩。'],
- ['<span class="dot">飛</span>（飛起來就像美麗的舞者）','意思是「騰行於空中」嗎？',true,'「飛」就是在空中移動、騰行於空中。'],
- ['<span class="dot">舞者</span>（美麗的舞者）','意思是「跳舞的人」嗎？',true,'「舞者」就是跳舞的人。'],
- ['<span class="dot">北方</span>（寒冷的北方）','意思是「北邊」嗎？',true,'「北方」就是北邊。'],
- ['<span class="dot">北方</span>（寒冷的北方）','意思是「北面」嗎？',true,'「北方」也可以說成北面。'],
- ['<span class="dot">北方</span>（寒冷的北方）','是和「南方」相對的嗎？',true,'「北方」和「南方」是相對的方向。'],
- ['<span class="dot">北方</span>（寒冷的北方）','意思是「南方」嗎？',false,'「北方」和「南方」方向相反，意思不一樣。'],
- ['<span class="dot">嘴</span>（黑黑扁扁的大嘴）','意思是「鳥口」嗎？',true,'黑皮是鳥，牠的「嘴」就是鳥口。'],
- ['<span class="dot">嘴</span>（黑黑扁扁的大嘴）','可以泛指「人、動物的口」嗎？',true,'「嘴」可以泛指人或動物的口。'],
- ['<span class="dot">伸</span>（把大嘴伸進水中）','意思是「變直或變長」嗎？',true,'「伸」就是讓東西變直或變長，往前探出去。'],
- ['<span class="dot">飽</span>（大家都吃得好飽）','意思是「吃得充足的感覺」嗎？',true,'「飽」就是吃得充足的感覺。'],
- ['<span class="dot">飽</span>（大家都吃得好飽）','是和「飢」相對的嗎？',true,'「飽」和「飢」是相對的。'],
- ['<span class="dot">飽</span>（大家都吃得好飽）','是和「餓」相對的嗎？',true,'「飽」和「餓」是相對的。'],
- ['<span class="dot">飽</span>（大家都吃得好飽）','意思是「餓」嗎？',false,'「飽」是吃得充足，「餓」是肚子空空，意思相反。'],
- ['<span class="dot">沙子</span>（大衣有沙子）','意思是「細小的石粒」嗎？',true,'「沙子」就是細小的石粒。'],
- ['<span class="dot">著急</span>（著急的說）','意思是「焦慮」嗎？',true,'「著急」就是焦慮、心裡很急。'],
- ['<span class="dot">著急</span>（著急的說）','意思是「急躁」嗎？',true,'「著急」也有急躁的意思。'],
- ['<span class="dot">著急</span>（著急的說）','意思是「冷靜」嗎？',false,'「著急」是心裡很急，「冷靜」是不慌不忙，意思相反。'],
- ['<span class="dot">衣服</span>（把衣服洗乾淨）','意思是「衣裳」嗎？',true,'「衣服」就是衣裳。'],
- ['<span class="dot">衣服</span>（把衣服洗乾淨）','意思是「服裝」嗎？',true,'「衣服」也可以說服裝。'],
- ['<span class="dot">站</span>（他站在水中）','意思是「身體直立」嗎？',true,'「站」就是身體直立。'],
- ['<span class="dot">站</span>（他站在水中）','是和「坐」相對的嗎？',true,'「站」和「坐」是相對的。'],
- ['<span class="dot">翅膀</span>（拍動翅膀）','意思是「鳥類或昆蟲的翼」嗎？',true,'「翅膀」就是鳥類或昆蟲用來飛的翼。'],
- ['<span class="dot">充滿</span>（河口充滿了歡樂的聲音）','意思是「填滿」嗎？',true,'「充滿」就是填滿。'],
- ['<span class="dot">充滿</span>（河口充滿了歡樂的聲音）','意思是「裝滿」嗎？',true,'「充滿」也就是裝滿。'],
- ['<span class="dot">思念</span>（思念的故鄉）','意思是「懷想」嗎？',true,'「思念」就是懷想。'],
- ['<span class="dot">思念</span>（思念的故鄉）','意思是「想念」嗎？',true,'「思念」就是想念。'],
- ['<span class="dot">戴</span>（戴著黑色的面具）','意思是「把東西加在頭、面、胸、臂等地方」嗎？',true,'「戴」就是把帽子、面具、手錶等東西加在頭、臉、胸、手臂上。'],
- ['<span class="dot">扁</span>（黑黑扁扁的大嘴）','意思是「形狀寬而薄」嗎？',true,'「扁」就是形狀寬而薄。'],
- ['<span class="dot">扁</span>（黑黑扁扁的大嘴）','意思是「圓滾滾的」嗎？',false,'「扁」是寬而薄，「圓滾滾」是又圓又鼓，意思不一樣。'],
+ ['<span class="dot">因此</span>（因此變得熱鬧起來）','意思是「因而」嗎？',true,'「因此」和「因而」都是「所以」的意思，用來說結果。'],
+ ['<span class="dot">因此</span>（因此變得熱鬧起來）','意思是「但是」嗎？',false,'「因此」是說結果；「但是」是轉折，意思不一樣。'],
+ ['<span class="dot">走進</span>（走進小鎮）','意思是「步行進入」嗎？',true,'「走進」就是用腳走路進去。'],
+ ['<span class="dot">遠</span>（遠看一籃一籃的柿子）','「遠」的相反詞是「近」嗎？',true,'「遠」和「近」是相對的，課文裡也有「遠看」和「近看」。'],
+ ['<span class="dot">遠</span>（遠看一籃一籃的柿子）','「遠」的相反詞是「高」嗎？',false,'「遠」的相反詞是「近」；「高」的相反詞是「矮」或「低」。'],
+ ['<span class="dot">可愛</span>（真是可愛）','意思是「討人喜愛」嗎？',true,'「可愛」就是討人喜愛。'],
+ ['<span class="dot">風乾</span>（把柿子慢慢風乾）','意思是「任風吹乾」嗎？',true,'「風乾」就是讓風把東西吹乾。'],
+ ['<span class="dot">風乾</span>（把柿子慢慢風乾）','意思是「用火烤乾」嗎？',false,'「風乾」是用風吹乾，不是用火烤。'],
+ ['<span class="dot">甜</span>（又香又甜的柿餅）','「甜」的相反詞是「苦」嗎？',true,'「甜」和「苦」是相對的味道。'],
+ ['<span class="dot">買</span>（買柿餅送給親朋好友）','意思是「以金錢購進東西」嗎？',true,'「買」就是以金錢購進東西。'],
+ ['<span class="dot">買</span>（買柿餅送給親朋好友）','意思是「把東西換成錢」嗎？',false,'把東西換成錢是「賣」；「買」是用錢換來東西。'],
+ ['<span class="dot">如意</span>（事事如意）','意思是「稱心」嗎？',true,'「如意」就是稱心，事情都照著心意。'],
+ ['<span class="dot">如意</span>（事事如意）','意思是「符合心中的意願」嗎？',true,'「如意」就是符合心中的意願。'],
 ];
 function build4(){
   const A=document.getElementById('u4a');A.innerHTML='';
@@ -1050,80 +1172,72 @@ function build4(){
 /* ---------- 課文挑戰 ---------- */
 // {的}{得} = 的/得 空格；[、] = 標點空格（括號內是正確答案）
 const LESSON={
-  title:'十一、遠方來的黑皮',
-  genre:'記敘文',
+  title:'六、小鎮的柿餅節',
+  genre:'記敘文',   // 若是「新詩」，會自動多出押韻、分幾節的題目
   paras:[
-    '黑皮穿著白色{的}大衣，戴著黑色{的}面具，飛起來就像美麗{的}舞者。他和同伴們飛過高山[，]越過海洋，從寒冷{的}北方，來到溫暖{的}河口[。]',
-    '這是黑皮第一次飛往南方，他好奇{的}東看西看，說[：][「]這裡真的有好多魚呢[！][」]聽到黑皮{的}話，同伴們忙著從空中飛下來，把黑黑扁扁{的}大嘴伸進水中找魚吃。過了一會兒，大家都吃{得}好飽[！]',
-    '這時黑皮看到身上{的}大衣有沙子，著急{的}說[：]「我要快點把衣服洗乾淨[。]」他站在水中，用力{的}拍動翅膀，想洗去身上{的}沙子，同伴也熱心{的}幫忙。',
-    '在冬天{的}陽光下，黑皮和同伴快樂{的}生活，河口充滿了歡樂{的}聲音。等這裡{的}天氣變{得}更暖時，他們會再次越過海洋[，]飛過高山，回到思念{的}故鄉。',
+    '秋天來了，柿餅節{的}活動開始了，原本靜靜{的}新埔小鎮，因此變{得}熱鬧起來。',
+    '走進小鎮，一陣一陣{的}柿餅香飄了過來。我看到做柿餅{的}人家，屋前屋後都排了很多柿子，遠看一籃一籃{的}柿子，在陽光下一片金黃色[；]近看一個一個紅紅{的}柿子，真是可愛。',
+    '爸爸說，每年九月到十二月，這裡{的}秋風和陽光，會把柿子慢慢風乾，變成又香又甜{的}柿餅。',
+    '每年柿餅節，有很多遊客會到新埔玩，除了吃一吃這裡{的}客家菜，也會買柿餅送給親朋好友，祝大家心想[「]事[」]成[、][「]事事[」]如意[！]',
   ],
+  // 每題：[題目, 選項, 答案, 說明, 'keep'(選項不要打亂)]；單獨一行字串 = 小標題
   questions:[
     '📚 文章的基本認識',
-    ['這一課是什麼文體？',['記敘文','新詩','說明文','應用文（書信）'],'記敘文','課文一段一段的說黑皮從北方飛到河口過冬的故事，是記敘文。','keep'],
-    ['這一課是用第幾人稱寫的？',['第一人稱','第二人稱','第三人稱'],'第三人稱','作者在旁邊說黑皮的故事，用「黑皮」「他」，是第三人稱。（「我要快點把衣服洗乾淨」是黑皮說的話。）','keep'],
-    ['這一課共分成幾段？',['三段','四段','五段','六段'],'四段','每一段開頭都會空兩格，數一數共有四段。','keep'],
+    ['這一課是什麼文體？',['記敘文','新詩','說明文','書信'],'記敘文','課文用一段一段的文字，記下作者在柿餅節看到、聞到、聽到的事，是記敘文。'],
+    ['這一課是用第幾人稱寫的？',['第一人稱','第二人稱','第三人稱'],'第一人稱','課文裡用「我」來說：「我看到做柿餅的人家」，所以是第一人稱。','keep'],
     ['這一課的文旨（主要想告訴我們的事）是什麼？',
-      ['黑皮冬天從寒冷的北方飛到溫暖的河口過冬，天氣變暖再飛回故鄉','黑皮喜歡在河口洗澡','黑皮不想回到故鄉','黑皮是一位會跳舞的舞者'],
-      '黑皮冬天從寒冷的北方飛到溫暖的河口過冬，天氣變暖再飛回故鄉','課文寫黑皮從北方飛來、在河口快樂生活，最後會再飛回思念的故鄉。'],
-    ['黑皮是一種什麼動物？',['鳥','魚','狗','人'],'鳥','黑皮會「飛」、有「翅膀」和「大嘴」，是一種鳥。（黑皮是臺灣冬天常見的候鳥：黑面琵鷺。）','keep'],
-    '🦢 黑皮的樣子：比喻',
-    ['「黑皮穿著白色的大衣」，「白色的大衣」指的是什麼？',['黑皮身上白色的羽毛','黑皮買的新衣服','白色的雪','白色的雲'],'黑皮身上白色的羽毛','黑皮全身是白色的羽毛，作者把羽毛比喻成「白色的大衣」。'],
-    ['「戴著黑色的面具」，「黑色的面具」指的是什麼？',['黑皮黑黑的臉','黑皮戴的玩具面具','黑色的帽子','黑色的眼鏡'],'黑皮黑黑的臉','黑皮的臉和嘴是黑色的，作者把黑黑的臉比喻成「黑色的面具」。'],
-    ['「飛起來就像美麗的舞者」，是把黑皮比喻成什麼？',['舞者','歌手','醫生','老師'],'舞者','黑皮飛起來很優美，好像在跳舞的舞者。'],
-    ['黑皮的嘴巴是什麼樣子？',['黑黑扁扁的大嘴','紅紅尖尖的小嘴','黃黃圓圓的嘴','白白長長的嘴'],'黑黑扁扁的大嘴','課文：「把黑黑扁扁的大嘴伸進水中找魚吃。」','keep'],
+      ['介紹新埔小鎮熱鬧的柿餅節，和柿餅帶給大家的祝福','說明怎麼種出又大又紅的柿子樹','描寫爸爸在小鎮賣柿餅很辛苦','提醒大家柿餅很甜，不能吃太多'],
+      '介紹新埔小鎮熱鬧的柿餅節，和柿餅帶給大家的祝福',''],
+    ['這一課共分成幾段？',['三段','四段','五段','六段'],'四段','每一段開頭都會空兩格，數一數共有四段。','keep'],
     '🔗 想一想「為什麼」（因果關係）',
-    ['黑皮和同伴們為什麼要從北方飛到河口？',
-      ['因為北方很寒冷，河口比較溫暖','因為北方的魚太多了','因為想去河口洗衣服','因為河口有好多高山'],
-      '因為北方很寒冷，河口比較溫暖','課文：「從寒冷的北方，來到溫暖的河口。」冬天北方太冷，所以飛到溫暖的地方過冬。'],
-    ['黑皮為什麼會好奇的東看西看？',
-      ['因為這是他第一次飛往南方','因為他找不到同伴','因為他迷路了','因為他想回家'],
-      '因為這是他第一次飛往南方','課文：「這是黑皮第一次飛往南方，他好奇的東看西看。」第一次來，看什麼都覺得新鮮。'],
-    ['同伴們為什麼忙著從空中飛下來？',
-      ['因為聽到黑皮說這裡有好多魚','因為天空下雨了','因為他們累了想睡覺','因為要洗衣服'],
-      '因為聽到黑皮說這裡有好多魚','課文：「聽到黑皮的話，同伴們忙著從空中飛下來……找魚吃。」'],
-    ['大家為什麼都吃得好飽？',
-      ['因為河口有好多魚','因為黑皮請大家吃大餐','因為大家吃了很多沙子','因為同伴帶了食物'],
-      '因為河口有好多魚','河口的魚很多，大家用大嘴找魚吃，所以吃得好飽。'],
-    ['黑皮為什麼著急的說要把衣服洗乾淨？',
-      ['因為他看到身上的大衣有沙子','因為他要去參加舞會','因為大衣破了','因為天氣太熱'],
-      '因為他看到身上的大衣有沙子','課文：「黑皮看到身上的大衣有沙子，著急的說……」'],
-    ['黑皮和同伴什麼時候會回到故鄉？',
-      ['等這裡的天氣變得更暖時','等魚都吃完時','等黑皮洗好衣服時','等下雪的時候'],
-      '等這裡的天氣變得更暖時','課文：「等這裡的天氣變得更暖時，他們會再次越過海洋，飛過高山，回到思念的故鄉。」'],
-    ['「思念的故鄉」是指哪裡？',['寒冷的北方','溫暖的河口','高山上','海洋裡'],'寒冷的北方','黑皮從北方來，北方是他的故鄉，所以最後要飛回去。'],
-    '📝 課文預習學習單：根據課文回答',
-    ['黑皮的外表有什麼特色？',
-      ['穿著白色的大衣，戴著黑色的面具','穿著黑色的大衣，戴著白色的面具','穿著白色的大衣，戴著白色的面具','穿著黑色的大衣，戴著黑色的面具'],
-      '穿著白色的大衣，戴著黑色的面具','課文第一段：「黑皮穿著白色的大衣，戴著黑色的面具。」（學習單是複選題：白色大衣、黑色面具兩個都要選。）','keep'],
-    ['黑皮為什麼會覺得好奇？',
-      ['他第一次飛往南方','他沒看過這麼多魚'],
-      '他第一次飛往南方','課文：「這是黑皮第一次飛往南方，他好奇的東看西看。」','keep'],
-    ['黑皮看到大衣有沙子，用什麼方法洗乾淨？',
-      ['用力拍動翅膀','潛到水的深處'],
-      '用力拍動翅膀','課文：「他站在水中，用力的拍動翅膀，想洗去身上的沙子。」','keep'],
-    ['黑皮從遠方來，是我們的「客人」。下面哪一句最適合用來歡迎他？',
-      ['黑皮，歡迎你來河口過冬，這裡有好多魚，祝你住得開心！','黑皮，你的大衣好髒，快點走開！','黑皮，這裡不歡迎你。','黑皮，你為什麼不待在北方？'],
-      '黑皮，歡迎你來河口過冬，這裡有好多魚，祝你住得開心！','歡迎客人要說親切、友善的話。','keep'],
-    '🔄 順序和相反',
-    ['黑皮來的時候，是怎麼飛的？',['飛過高山，越過海洋','越過海洋，飛過高山'],'飛過高山，越過海洋','第一段：「飛過高山，越過海洋，從寒冷的北方，來到溫暖的河口。」','keep'],
-    ['黑皮回故鄉的時候，是怎麼飛的？',['越過海洋，飛過高山','飛過高山，越過海洋'],'越過海洋，飛過高山','最後一段：「再次越過海洋，飛過高山，回到思念的故鄉。」回去的路順序剛好倒過來。','keep'],
-    ['「寒冷的北方」和「溫暖的河口」，「寒冷」的相反詞是什麼？',['溫暖','涼快','寒冬','冰冷'],'溫暖','「寒冷」是很冷，「溫暖」是暖和，兩個是相反詞。','keep'],
-    '👀 摹寫',
-    ['「穿著白色的大衣，戴著黑色的面具」是用哪一種感覺寫的？',['視覺（眼睛看到的）','聽覺（耳朵聽到的）','嗅覺（鼻子聞到的）','味覺（嘴巴吃到的）'],'視覺（眼睛看到的）','白色、黑色是眼睛看到的顏色，是視覺摹寫。','keep'],
-    ['「河口充滿了歡樂的聲音」是用哪一種感覺寫的？',['視覺（眼睛看到的）','聽覺（耳朵聽到的）','嗅覺（鼻子聞到的）','觸覺（身體感覺到的）'],'聽覺（耳朵聽到的）','「聲音」是耳朵聽到的，是聽覺摹寫。','keep'],
-    ['「在冬天的陽光下」、「溫暖的河口」，「溫暖」是用哪一種感覺？',['觸覺（身體感覺到的）','聽覺（耳朵聽到的）','嗅覺（鼻子聞到的）','味覺（嘴巴吃到的）'],'觸覺（身體感覺到的）','溫暖是身體感覺到的，是觸覺摹寫。','keep'],
+    ['為什麼原本靜靜的新埔小鎮，到了秋天會變得熱鬧起來？',
+      ['因為柿餅節的活動開始了，很多遊客來新埔玩','因為秋天要開學了','因為秋天下了很多雨','因為秋天大家都要搬家'],
+      '因為柿餅節的活動開始了，很多遊客來新埔玩','課文說「柿餅節的活動開始了……因此變得熱鬧起來」。「因此」前面就是原因。'],
+    ['「柿餅節的活動開始了，原本靜靜的新埔小鎮，因此變得熱鬧起來。」哪一部分是「原因」？',
+      ['柿餅節的活動開始了','原本靜靜的新埔小鎮','變得熱鬧起來'],
+      '柿餅節的活動開始了','「因此」前面說的是原因，後面說的是結果（變得熱鬧起來）。'],
+    ['為什麼柿餅節要在秋天舉辦？',
+      ['因為秋天有秋風和陽光，正好可以把柿子風乾做成柿餅','因為秋天放暑假','因為秋天很冷，柿餅才不會壞掉','因為秋天要過新年'],
+      '因為秋天有秋風和陽光，正好可以把柿子風乾做成柿餅','爸爸說，每年九月到十二月（秋天），秋風和陽光會把柿子慢慢風乾，變成柿餅。所以秋天正是做柿餅的季節。'],
+    ['柿子為什麼會變成又香又甜的柿餅？',
+      ['秋風和陽光把柿子慢慢風乾','把柿子放進冰箱冰起來','把柿子煮成一鍋湯','在柿子上撒很多糖'],
+      '秋風和陽光把柿子慢慢風乾','課文第三段：「秋風和陽光，會把柿子慢慢風乾，變成又香又甜的柿餅。」'],
+    ['為什麼做柿餅的人家，屋前屋後都排了很多柿子？',
+      ['要讓秋風和陽光把柿子風乾','要把柿子賣給遊客當玩具','屋子裡放不下，要把柿子丟掉','要留給小鳥吃'],
+      '要讓秋風和陽光把柿子風乾','柿子要放在外面吹風、曬太陽，才能慢慢風乾變成柿餅。'],
+    ['為什麼遠看一籃一籃的柿子，會是「一片金黃色」？',
+      ['因為柿子在陽光下照得金黃發亮','因為柿子塗上了金色的油漆','因為天黑了看不清楚','因為柿子還沒有長大'],
+      '因為柿子在陽光下照得金黃發亮','課文說「在陽光下一片金黃色」，是陽光照在柿子上的樣子。'],
+    ['為什麼一走進小鎮，就會聞到一陣一陣的柿餅香？',
+      ['因為家家戶戶都在曬柿子、做柿餅','因為小鎮在賣香水','因為剛剛下過雨','因為大家都在煮湯圓'],
+      '因為家家戶戶都在曬柿子、做柿餅','小鎮到處都在做柿餅，所以香味一陣一陣飄過來。'],
+    ['為什麼遊客喜歡買柿餅送給親朋好友？',
+      ['因為「柿」和「事」同音，送柿餅是祝大家心想事成、事事如意','因為柿餅是最便宜的東西','因為柿餅可以拿來當玩具','因為親朋好友都不喜歡吃糖'],
+      '因為「柿」和「事」同音，送柿餅是祝大家心想事成、事事如意','「柿」和「事」念起來一樣，所以柿餅代表好的祝福。'],
+    '👀👃 摹寫：用哪一種感覺來寫？',
+    ['「一陣一陣的柿餅香飄了過來。」是用哪一種感覺來寫的？',
+      ['嗅覺（鼻子聞到的）','視覺（眼睛看到的）','聽覺（耳朵聽到的）','味覺（嘴巴吃到的）'],
+      '嗅覺（鼻子聞到的）','「香」是用鼻子聞到的，這是嗅覺摹寫。','keep'],
+    ['「近看一個一個紅紅的柿子，真是可愛。」是用哪一種感覺來寫的？',
+      ['嗅覺（鼻子聞到的）','視覺（眼睛看到的）','聽覺（耳朵聽到的）','味覺（嘴巴吃到的）'],
+      '視覺（眼睛看到的）','「紅紅的」是眼睛看到的顏色，這是視覺摹寫。','keep'],
+    ['下面哪一句是「視覺摹寫」？',
+      ['遠看一籃一籃的柿子，在陽光下一片金黃色','一陣一陣的柿餅香飄了過來','爸爸說，每年九月到十二月……','祝大家心想「事」成、「事事」如意！'],
+      '遠看一籃一籃的柿子，在陽光下一片金黃色','「金黃色」是眼睛看到的顏色，是視覺摹寫。'],
+    ['下面哪一句是「嗅覺摹寫」？',
+      ['屋前屋後都排了很多柿子','一陣一陣的柿餅香飄了過來','近看一個一個紅紅的柿子','有很多遊客會到新埔玩'],
+      '一陣一陣的柿餅香飄了過來','聞到「柿餅香」，是用鼻子聞的，是嗅覺摹寫。'],
     '🧩 語句的順序',
     ['哪一個語句的順序是正確的？',
-      ['① 黑皮站在水中，用力的拍動翅膀。','② 用力的黑皮站在水中拍動翅膀。','③ 拍動翅膀黑皮站在水中用力的。','④ 站在水中翅膀黑皮用力的拍動。'],
-      '① 黑皮站在水中，用力的拍動翅膀。','先說誰（黑皮）、在哪裡（水中），再說做什麼（用力的拍動翅膀）。','keep'],
+      ['① 一陣一陣的柿餅香飄了過來，走進小鎮。','② 柿餅香飄了過來，一陣一陣的走進小鎮。','③ 走進小鎮，一陣一陣的柿餅香飄了過來。','④ 走進小鎮飄了過來，柿餅香一陣一陣的。'],
+      '③ 走進小鎮，一陣一陣的柿餅香飄了過來。','先「走進小鎮」，才會聞到「一陣一陣的柿餅香飄了過來」，事情發生有先後順序。','keep'],
     ['哪一個語句的順序是正確的？',
-      ['① 同伴們把大嘴伸進水中找魚吃。','② 大嘴同伴們伸進水中把找魚吃。','③ 找魚吃同伴們把水中伸進大嘴。','④ 把水中伸進同伴們大嘴找魚吃。'],
-      '① 同伴們把大嘴伸進水中找魚吃。','先說誰（同伴們），再說把什麼（大嘴）伸進哪裡（水中），做什麼（找魚吃）。','keep'],
+      ['① 原本靜靜的新埔小鎮，因此柿餅節的活動開始了，變得熱鬧起來。','② 柿餅節的活動開始了，原本靜靜的新埔小鎮，因此變得熱鬧起來。','③ 因此變得熱鬧起來，柿餅節的活動開始了，原本靜靜的新埔小鎮。','④ 變得熱鬧起來的新埔小鎮，柿餅節的活動因此開始了。'],
+      '② 柿餅節的活動開始了，原本靜靜的新埔小鎮，因此變得熱鬧起來。','先說原因（柿餅節的活動開始了），再用「因此」說結果（變得熱鬧起來）。','keep'],
   ],
-  poem:null,
+  poem:null, // 新詩用：{rhyme:true/false, rhymeNote:'押ㄤ韻…', stanzas:4}
 };
-const DE_OPTS=['的','得'],PUNCT_OPTS=['，','。','、','；','：','？','！','「','」','『','』','——','……'];
+const DE_OPTS=['的','得'],PUNCT_OPTS=['，','。','、','；','：','？','！','「','」','『','』','——'];
 let cpTarget=null;
 function openCp(btn,opts,title,onPick){
   cpTarget=btn;document.querySelectorAll('.tb.active,.blank.active').forEach(x=>x.classList.remove('active'));btn.classList.add('active');
@@ -1159,8 +1273,7 @@ function build0(){
   });
   L.paras.forEach(p=>{
     const para=document.createElement(L.genre==='新詩'?'div':'p');para.className=L.genre==='新詩'?'stanza':'para';
-    if(p[0]==='<'){para.classList.add('noind');p=p.slice(1);} else if(p[0]==='>'){para.classList.add('right');p=p.slice(1);}
-    let html=p.replace(/\{(.)\}|\[([^\]]+)\]/g,(m,de,pu)=>`<button class="tb ${de?'de':'pu'}${pu==='……'?' el':''}" data-a="${de||pu}">　</button>`).replace(/\n/g,'<br>');
+    let html=p.replace(/\{(.)\}|\[([^\]]+)\]/g,(m,de,pu)=>`<button class="tb ${de?'de':'pu'}" data-a="${de||pu}">　</button>`).replace(/\n/g,'<br>');
     para.innerHTML=html;T.appendChild(para);
   });
   T.querySelectorAll('.tb').forEach((b,bi)=>{
@@ -1182,16 +1295,16 @@ function build0(){
   updStat();
   let qn=1;
   qs.forEach(item=>{
-    if(typeof item==='string'){if(item[0]==='<'){const d=document.createElement('div');d.className='lrule';d.innerHTML=item;Q.appendChild(d);return;}const h=document.createElement('h4');h.className='qhead';h.textContent=item;Q.appendChild(h);return;}
+    if(typeof item==='string'){const h=document.createElement('h4');h.className='qhead';h.textContent=item;Q.appendChild(h);return;}
     const [stem,opts,a,ex,keep]=item;makeQ(Q,qn++,stem,keep?opts:shuffle(opts),a,ex,done);
   });
 }
 
 /* ---------- 獎勵與紀錄 ---------- */
-const UNIT_NAMES={u0:'📖 課文',u1:'① 心智圖',u2s:'✏️ 形近字',u2p:'🔊 多音字',u2c:'🔤 易混淆字音',u3:'③ 成語',u4:'④ 詞語替換'};
+const UNIT_NAMES={g1:'的／得',g2:'在／再',g3:'做／作',g4:'到／道',u1:'易錯字心智圖',g6:'像／相／象',g7:'計／記／紀',g8:'衝／沖',g9:'進／近',g10:'確／卻',g11:'「著」的讀音',g12:'「塞」的讀音',g5:'🌟 更多易錯字'};
 const GAME_EVERY=3;        // 每拿到幾座獎盃，送一次遊戲時間
 const GAME_SECONDS=600;    // 一次 10 分鐘
-const LESSON_ID='L11',LESSON_NAME='第十一課';
+const LESSON_ID='LX',LESSON_NAME='字音字形特訓';
 const K_STARS='zh-stars',K_LOG='zh-log',K_GAME='zh-game';
 (function migrate(){try{ // 舊版（只有第六課）的紀錄搬到共用的紀錄
   if(localStorage.getItem(K_LOG)===null&&localStorage.getItem('l6-log')!==null){
@@ -1559,16 +1672,236 @@ F.lv=Math.min(GAME.flevel||0,FLEVELS.length-1);
 G.lv=Math.min(GAME.level||0,LEVELS.length-1);
 gStartTimer();
 
-const DOTQ=[["h", "✏️ 先認識刪節號"], ["q", ["「和大家一起大掃除、買年貨……。」句子裡的「……」是什麼標點符號？", ["刪節號", "破折號", "頓號", "引號"], "刪節號", "「……」叫做刪節號，表示後面還有很多事沒有全部寫出來。", "keep"]], ["q", ["刪節號「……」要怎麼寫？", ["占兩格，每一格三個點", "占一格，寫三個點", "占兩格，每一格一條線", "占一格，寫六個點"], "占兩格，每一格三個點", "刪節號要占兩格，每一格寫三個點，一共六個點。", "keep"]], ["q", ["「和大家一起大掃除、買年貨……。」用刪節號是什麼意思？", ["要做的事還有很多，沒有全部寫出來", "說話的人很生氣", "句子已經全部說完了", "要說的話換一個話題"], "要做的事還有很多，沒有全部寫出來", "過年前要做的事很多，大掃除、買年貨之外還有很多，所以用刪節號省略。", "keep"]], ["h", "🔍 這個刪節號是哪一種用法？"], ["q", ["這句的刪節號是哪一種用法？<br><span class=\"sent\">書包裡有鉛筆、橡皮擦、尺……。</span>", ["① 列舉省略（東西太多寫不完）", "② 話還沒說完（說到一半停下來）", "③ 說話斷斷續續（結巴、害怕、緊張）"], "① 列舉省略（東西太多寫不完）", "東西太多寫不完，放在最後一個東西後面，是列舉省略。", "keep"]], ["q", ["這句的刪節號是哪一種用法？<br><span class=\"sent\">萬一天氣變差，明天就不能……</span>", ["① 列舉省略（東西太多寫不完）", "② 話還沒說完（說到一半停下來）", "③ 說話斷斷續續（結巴、害怕、緊張）"], "② 話還沒說完（說到一半停下來）", "句子說到一半停下來，是話還沒說完。", "keep"]], ["q", ["這句的刪節號是哪一種用法？<br><span class=\"sent\">他害怕的說：「有……有……有老鼠！」</span>", ["① 列舉省略（東西太多寫不完）", "② 話還沒說完（說到一半停下來）", "③ 說話斷斷續續（結巴、害怕、緊張）"], "③ 說話斷斷續續（結巴、害怕、緊張）", "重複的字後面加刪節號，表示說話斷斷續續。", "keep"]], ["q", ["這句的刪節號是哪一種用法？<br><span class=\"sent\">「我想要……」妹妹話還沒說完就睡著了。</span>", ["① 列舉省略（東西太多寫不完）", "② 話還沒說完（說到一半停下來）", "③ 說話斷斷續續（結巴、害怕、緊張）"], "② 話還沒說完（說到一半停下來）", "句子說到一半停下來，是話還沒說完。", "keep"]], ["q", ["這句的刪節號是哪一種用法？<br><span class=\"sent\">夜市有臭豆腐、肉圓……等小吃。</span>", ["① 列舉省略（東西太多寫不完）", "② 話還沒說完（說到一半停下來）", "③ 說話斷斷續續（結巴、害怕、緊張）"], "① 列舉省略（東西太多寫不完）", "東西太多寫不完，放在最後一個東西後面，是列舉省略。", "keep"]], ["q", ["這句的刪節號是哪一種用法？<br><span class=\"sent\">「對……對不起！」他緊張的說。</span>", ["① 列舉省略（東西太多寫不完）", "② 話還沒說完（說到一半停下來）", "③ 說話斷斷續續（結巴、害怕、緊張）"], "③ 說話斷斷續續（結巴、害怕、緊張）", "重複的字後面加刪節號，表示說話斷斷續續。", "keep"]], ["q", ["這句的刪節號是哪一種用法？<br><span class=\"sent\">「如果星期天的天氣晴朗，我們就可以……」</span>", ["① 列舉省略（東西太多寫不完）", "② 話還沒說完（說到一半停下來）", "③ 說話斷斷續續（結巴、害怕、緊張）"], "② 話還沒說完（說到一半停下來）", "句子說到一半停下來，是話還沒說完。", "keep"]], ["h", "⭕❌ 刪節號用對了嗎？"], ["q", ["這句的刪節號用對了嗎？<br><span class=\"sent\">我的桌上有很多東西，有筆、墊板、書本……。</span>", ["○ 正確", "× 錯誤"], "○ 正確", "列舉東西，刪節號放在最後一個東西後面，正確。", "keep"]], ["q", ["這句的刪節號用對了嗎？<br><span class=\"sent\">操場上的人……很多，有老師、同學、家長。</span>", ["○ 正確", "× 錯誤"], "× 錯誤", "刪節號不能放在「人」和「很多」中間。要寫成：操場上的人很多，有老師、同學、家長……。", "keep"]], ["q", ["這句的刪節號用對了嗎？<br><span class=\"sent\">萬一天氣變差，明天就不能……</span>", ["○ 正確", "× 錯誤"], "○ 正確", "話說到一半停下來，是「話還沒說完」的用法，正確。", "keep"]], ["q", ["這句的刪節號用對了嗎？<br><span class=\"sent\">他害怕的說：「有……有……有老鼠！」</span>", ["○ 正確", "× 錯誤"], "○ 正確", "害怕得說話斷斷續續，刪節號放在重複的字後面，正確。", "keep"]], ["q", ["這句的刪節號用對了嗎？<br><span class=\"sent\">我們去夜市吃了臭豆腐、肉圓……等美味的小吃。</span>", ["○ 正確", "× 錯誤"], "○ 正確", "列舉省略，後面加「等」，正確。", "keep"]], ["q", ["這句的刪節號用對了嗎？<br><span class=\"sent\">他一看到狗，便結巴的大喊：「大家快跑……！」</span>", ["○ 正確", "× 錯誤"], "× 錯誤", "結巴要把卡住的字重複，寫成「大……大家快跑！」才對。", "keep"]], ["q", ["這句的刪節號用對了嗎？<br><span class=\"sent\">「如果星期天的天氣晴朗，我們就可以……」我和哥哥興奮的討論著。</span>", ["○ 正確", "× 錯誤"], "○ 正確", "話還沒說完就停下來，讓人想像後面的計畫，正確。", "keep"]], ["q", ["這句的刪節號用對了嗎？<br><span class=\"sent\">媽媽說：「你再不起床，就要……」</span>", ["○ 正確", "× 錯誤"], "○ 正確", "話說到一半停下來，正確。", "keep"]], ["q", ["這句的刪節號用對了嗎？<br><span class=\"sent\">公園裡有……溜滑梯、盪鞦韆、翹翹板。</span>", ["○ 正確", "× 錯誤"], "× 錯誤", "列舉時刪節號要放在最後面：公園裡有溜滑梯、盪鞦韆、翹翹板……。", "keep"]], ["q", ["這句的刪節號用對了嗎？<br><span class=\"sent\">「我……我……我不是故意的！」弟弟小聲的說。</span>", ["○ 正確", "× 錯誤"], "○ 正確", "緊張得說話斷斷續續，正確。", "keep"]], ["q", ["這句的刪節號用對了嗎？<br><span class=\"sent\">弟弟……喜歡吃蘋果、香蕉、葡萄。</span>", ["○ 正確", "× 錯誤"], "× 錯誤", "刪節號不能放在「弟弟」後面。要寫成：弟弟喜歡吃蘋果、香蕉、葡萄……。", "keep"]], ["q", ["這句的刪節號用對了嗎？<br><span class=\"sent\">要是明天下雨，我們的郊遊就……</span>", ["○ 正確", "× 錯誤"], "○ 正確", "話還沒說完，讓人自己想後面的結果，正確。", "keep"]]];
-function build5(){
-  closeKp&&closeKp();closeCp&&closeCp();
-  const sec=document.getElementById('u5'),Q=document.getElementById('u5q');Q.innerHTML='';
-  const done=scorer(sec,DOTQ.filter(x=>x[0]==='q').length,build5);let i=1,grp=[];
-  const flush=()=>{shuffle(grp).forEach(v=>makeQ(Q,i++,v[0],v[1].slice(),v[2],v[3],done));grp=[];};
-  DOTQ.forEach(([k,v])=>{if(k==='h'){flush();const h=document.createElement('h4');h.className='qhead';h.textContent=v;Q.appendChild(h);}else grp.push(v);});
-  flush();
+// 易錯字特訓：每一組 = 一個分頁
+// items：句子裡的「＿」是空格，後面依序是每個空格的答案（一格出一題）
+// words：詞語選字（格式同形近字）；mc：一般選擇題 [題目, 選項, 答案, 說明]
+const GROUPS=[
+{id:'g1',tab:'的／得',opts:['的','得'],img:'dede.png',
+ rule:`<div class="flowbox"><img class="rimg" src="dede_flow.png" alt="「的、得」的判別方法"><div class="rnote">🧭 跟著箭頭走：從「開始」一步一步檢查，最後走到「的」或「得」！</div></div><div class="rcol"><h4>「得」：記住「得」，其他都用「的」</h4>
+  <p>① 放在<b>動詞後面</b>，說明結果或程度：我吃<b class="k">得</b>好飽、小樹長<b class="k">得</b>更高了。</p>
+  <p>② 放在<b>形容詞後面</b>，說明效果或狀況：我比他快<b class="k">得</b>多、她美<b class="k">得</b>像朵花。</p></div>
+  <div class="rcol"><h4>「的」</h4>
+  <p>① 形容詞後面：聰明<b class="k">的</b>小孩、美麗<b class="k">的</b>花。</p>
+  <p>② 「誰的」：太陽<b class="k">的</b>光芒、我<b class="k">的</b>書。</p>
+  <p>③ 動詞前面（副詞後面）：小鳥高高<b class="k">的</b>飛在天空上。</p>
+  <p>④ 句子最後，表示肯定：你這樣做是不可以<b class="k">的</b>。</p></div>
+  <div class="rtip">🔍 <b>刪除法找動詞</b>：把一個詞刪掉，句子的動作不見了，它就是<b>動詞</b>（他慢慢喝水 → 他慢慢水 ✘，「喝」是動詞）。刪掉後句子還通，只是少了細節，它就是<b>副詞</b>（他慢慢喝水 → 他喝水 ✔，「慢慢」是副詞）。<br>👉 動詞<b>後面</b>接「得」；副詞後面、動詞<b>前面</b>用「的」。</div>`,
+ sections:[
+  {h:'🧭 跟著判別步驟走',mc:[['「我寫（　）字」要在哪一個步驟判斷？',['步驟1：誰＋假動詞＋□＋名詞', '步驟2：……□。（在句子最後）', '步驟3：□前後有動詞', '步驟4：形容詞＋□'],'步驟1：誰＋假動詞＋□＋名詞','「我＋寫＋□＋字」是「誰＋假動詞＋□＋名詞」，走到終點1「的」。'],
+   ['「這枝筆是我（　）。」要在哪一個步驟判斷？',['步驟1：誰＋假動詞＋□＋名詞', '步驟2：……□。（在句子最後）', '步驟3：□前後有動詞', '步驟4：形容詞＋□'],'步驟2：……□。（在句子最後）','□在句子最後，走到終點1「的」。'],
+   ['「他大聲（　）喊」要在哪一個步驟判斷？',['步驟1：誰＋假動詞＋□＋名詞', '步驟2：……□。（在句子最後）', '步驟3：□前後有動詞', '步驟4：形容詞＋□'],'步驟3：□前後有動詞','□後面是動詞「喊」（動詞在後），走到終點1「的」。'],
+   ['「他跑（　）很快」要在哪一個步驟判斷？',['步驟1：誰＋假動詞＋□＋名詞', '步驟2：……□。（在句子最後）', '步驟3：□前後有動詞', '步驟4：形容詞＋□'],'步驟3：□前後有動詞','□前面是動詞「跑」（動詞在前），走到終點2「得」。'],
+   ['「漂亮（　）花」要在哪一個步驟判斷？',['步驟1：誰＋假動詞＋□＋名詞', '步驟2：……□。（在句子最後）', '步驟3：□前後有動詞', '步驟4：形容詞＋□'],'步驟4：形容詞＋□','形容詞「漂亮」後面是名詞「花」，走到終點1「的」。'],
+   ['「她美（　）像朵花」要在哪一個步驟判斷？',['步驟1：誰＋假動詞＋□＋名詞', '步驟2：……□。（在句子最後）', '步驟3：□前後有動詞', '步驟4：形容詞＋□'],'步驟4：形容詞＋□','形容詞「美」後面不是名詞，走到終點2「得」。']]},
+  {h:'📄 的得用法學習單',items:[
+   ['小蝸牛慢慢＿爬到樹葉上。','的'],['小寶寶睡＿真香甜。','得'],['春天來了，樹葉變＿綠油油＿。','得','的'],
+   ['我們開心＿度過今天的校慶。','的'],['他說＿話，讓人覺＿舒服。','的','得'],['那位笑＿很開心＿女生，是我妹妹。','得','的'],
+   ['我今天＿身體狀況很好，應該會跑＿很快。','的','得'],['健康＿身體，需要好好＿保持。','的','的']]},
+  {h:'📄 的得練習小卷一',items:[['他寫＿很快。','得'],['他快快＿寫。','的'],['他寫＿字真好看。','的'],['他寫＿真好看。','得'],['這個字是他寫＿。','的'],['他覺＿字很好看。','得']]},
+  {h:'📄 的得練習小卷二',items:[['他看＿很專心。','得'],['他專心＿看書。','的'],['他看＿書很有趣。','的'],['這本書是他在看＿。','的'],['他覺＿書很好看。','得']]},
+  {h:'📄 動詞副詞判斷',items:[['她輕輕＿攪拌那鍋湯。','的'],['她大聲＿哭出來。','的'],['她焦急＿走來走去。','的'],['她快樂＿唱著歌。','的'],['她說＿話。','的'],['她開＿車。','的']],
+   mc:[['「她輕輕的攪拌那鍋湯。」哪一個是動詞？',['攪拌','輕輕','湯'],'攪拌','刪掉「攪拌」，句子就沒有動作了，所以「攪拌」是動詞。'],
+       ['「她焦急的走來走去。」哪一個是副詞？',['焦急','走來走去','她'],'焦急','刪掉「焦急」，句子還是通順，只少了心情，所以「焦急」是副詞。'],
+       ['「他慢慢喝水。」哪一個是動詞？',['喝','慢慢','水'],'喝','「他慢慢水」少了動作，所以「喝」是動詞。'],
+       ['「小鳥高高的飛在天空上。」「的」放在哪裡？',['副詞後面、動詞前面','動詞後面','句子最後'],'副詞後面、動詞前面','「高高」是副詞，「飛」是動詞，「的」在它們中間。']]},
+ ]},
+{id:'g2',tab:'在／再',opts:['在','再'],
+ rule:`<div class="rcol"><h4>「在」</h4>
+  <p>① 地點：<b class="k">在</b>家、<b class="k">在</b>桌上。</p><p>② 時間：<b class="k">在</b>下課時、<b class="k">在</b>春天。</p><p>③ 正在做：我<b class="k">在</b>吃飯（正在進行）。</p></div>
+  <div class="rcol"><h4>「再」</h4>
+  <p>① 再見（goodbye）。</p><p>② 重複、繼續（again）：<b class="k">再</b>試一次。</p><p>③ 做完一件事之後（then）：先吃飯<b class="k">再</b>看書。</p><p>④ 更加：<b class="k">再</b>多努力一點。</p></div>
+  <div class="rtip">💡 小口訣：問「在哪裡、在什麼時候、正在做什麼」→ 用「在」；「又一次、等一下、更多一點」→ 用「再」。</div>`,
+ sections:[
+  {h:'📄 在再用法和練習',items:[
+   ['星期天的早上，我＿公園玩。','在'],['他＿下課的時候受傷，我先扶他去健康中心，＿跟老師報告。','在','再'],['爸爸正＿廚房煮飯。','在'],
+   ['媽媽＿公司加班。','在'],['我喜歡探索課，希望下次＿來上課。','再'],['他找不到的書就放＿書包裡。','在'],
+   ['他＿暑假拜訪朋友，結束時，捨不得跟對方說＿見。','在','再'],['爺爺聽不清楚，請他＿說一遍。','再'],['你＿做什麼？','在'],['＿高一點，我就可以看到了。','再']]},
+  {h:'🌟 再練一練',items:[['我們明天＿見！','再'],['小貓＿沙發上睡覺。','在'],['先洗手，＿吃點心。','再'],['這一題我不會，請老師＿教一次。','再'],['我＿春天看到很多花。','在'],['妹妹正＿畫畫。','在']]},
+ ]},
+{id:'g3',tab:'做／作',opts:['做','作'],
+ rule:`<div class="rcol"><h4>用手「做」（大多是動詞）</h4>
+  <p>① 做出東西：<b class="k">做</b>飯、<b class="k">做</b>衣服、<b class="k">做</b>勞作、<b class="k">做</b>卡片。</p><p>② 平常做事：<b class="k">做</b>功課、<b class="k">做</b>運動、<b class="k">做</b>事情、<b class="k">做</b>家事、怎麼<b class="k">做</b>。</p><p>③ 當什麼人：<b class="k">做</b>老師、<b class="k">做</b>好人、<b class="k">做</b>朋友。</p></div>
+  <div class="rcol"><h4>文筆「作」（大多是名詞）</h4>
+  <p>① 寫寫畫畫的名詞：<b class="k">作</b>業、<b class="k">作</b>文、<b class="k">作</b>品、畫<b class="k">作</b>、<b class="k">作</b>家。</p><p>② 其他名詞：<b class="k">作</b>用、動<b class="k">作</b>。</p><p>③ 特別的動作：<b class="k">作</b>為、<b class="k">作</b>戰、合<b class="k">作</b>、創<b class="k">作</b>、<b class="k">作</b>畫、<b class="k">作</b>曲、<b class="k">作</b>夢。</p></div>
+  <div class="rtip">💡 看得見、摸得到、用手完成的東西 →「做」；讀書、寫字、想事情、特別的動作 →「作」。</div>`,
+ sections:[
+  {h:'📄 做作分辨學習單',items:[['爸爸＿飯給我吃。','做'],['他是一位＿曲家。','作'],['老師教我們寫＿文。','作'],['要多＿運動才健康。','做'],
+   ['回家後要趕緊＿＿業。','做','作'],['我想跟你＿朋友。','做'],['他在美術教室＿畫。','作'],['吃了過敏藥會產生想睡的副＿用。','作']]},
+  {h:'📌 老師補充',items:[['路過的小馬看見小熊的動＿。','作'],['他跳舞的動＿很好看。','作'],['這一題要怎麼＿？','做'],['我不知道該怎麼＿才好。','做'],['你為什麼要這麼＿呢？','做']]},
+  {h:'🌟 再練一練',items:[['我幫媽媽＿家事。','做'],['這幅畫是哥哥的＿品。','作'],['我們要互相合＿。','作'],['昨天晚上我＿了一個好夢。','作'],['美勞課我們＿了一張卡片。','做'],['長大後我想＿老師。','做']]},
+ ]},
+{id:'g4',tab:'到／道',opts:['到','道'],img:'daodao.png',
+ rule:`<div class="rcol"><h4>「到」：有「達到」的感覺</h4>
+  <p>① 到達某個地方、時間：我<b class="k">到</b>學校、<b class="k">到</b>晚上再回家。</p><p>② 達到某種結果：想<b class="k">到</b>、看<b class="k">到</b>、聽<b class="k">到</b>、嚐<b class="k">到</b>、做<b class="k">到</b>。</p><p>③ 達到某種程度：獨<b class="k">到</b>、周<b class="k">到</b>、精<b class="k">到</b>。</p></div>
+  <div class="rcol"><h4>「道」：要記詞義</h4>
+  <p>① 道路、路：<b class="k">道</b>路、人行<b class="k">道</b>、隧<b class="k">道</b>、坡<b class="k">道</b>。</p><p>② 知道、道理：知<b class="k">道</b>、<b class="k">道</b>理、<b class="k">道</b>德。</p><p>③ 味道、感覺：味<b class="k">道</b>。</p><p>④ 說話、表示：<b class="k">道</b>歉、<b class="k">道</b>喜。</p><p>⑤ 固定詞語：<b class="k">道</b>觀、<b class="k">道</b>家。</p></div>
+  <div class="rtip">💡 一問就對：是「想到、看到、做到、周到、到家」嗎？→ 用「到」；是「道路、知道、道理、味道、道歉」嗎？→ 用「道」。</div>`,
+ sections:[
+  {h:'📄 到道詞語',words:[
+   '早[ㄗㄠˇ](到道)[ㄉㄠˋ]|到','碰[ㄆㄥˋ](到道)[ㄉㄠˋ]|到','(到道)[ㄉㄠˋ]理[ㄌㄧˇ]|道','達[ㄉㄚˊ](到道)[ㄉㄠˋ]|到','想[ㄒㄧㄤˇ](到道)[ㄉㄠˋ]|到',
+   '(到道)[ㄉㄠˋ]路[ㄌㄨˋ]|道','步[ㄅㄨˋ](到道)[ㄉㄠˋ]|道','待[ㄉㄞ](到道)[ㄉㄠˋ]|到','(到道)[ㄉㄠˋ]德[ㄉㄜˊ]|道','(到道)[ㄉㄠˋ]底[ㄉㄧˇ]|到',
+   '(到道)[ㄉㄠˋ]頭[ㄊㄡˊ]|到','知[ㄓ](到道)[ㄉㄠˋ]|道','(到道)[ㄉㄠˋ]處[ㄔㄨˋ]|到','(到道)[ㄉㄠˋ]手[ㄕㄡˇ]|到','人[ㄖㄣˊ](到道)[ㄉㄠˋ]|到',
+   '等[ㄉㄥˇ](到道)[ㄉㄠˋ]|到','坡[ㄆㄛ](到道)[ㄉㄠˋ]|道','獨[ㄉㄨˊ](到道)[ㄉㄠˋ]|到','跑[ㄆㄠˇ](到道)[ㄉㄠˋ]|道','直[ㄓˊ](到道)[ㄉㄠˋ]|到',
+   '味[ㄨㄟˋ](到道)[ㄉㄠˋ]|道','周[ㄓㄡ](到道)[ㄉㄠˋ]|到','遲[ㄔˊ](到道)[ㄉㄠˋ]|到','門[ㄇㄣˊ](到道)[ㄉㄠˋ]|道','遇[ㄩˋ](到道)[ㄉㄠˋ]|到',
+   '車[ㄔㄜ](到道)[ㄉㄠˋ]|道','做[ㄗㄨㄛˋ](到道)[ㄉㄠˋ]|到','感[ㄍㄢˇ](到道)[ㄉㄠˋ]悲[ㄅㄟ]傷[ㄕㄤ]|到','(到道)[ㄉㄠˋ]觀[ㄍㄨㄢˋ]|道','(到道)[ㄉㄠˋ]歉[ㄑㄧㄢˋ]|道',
+   '(到道)[ㄉㄠˋ]時[ㄕˊ]|到','(到道)[ㄉㄠˋ]喜[ㄒㄧˇ]|道','(到道)[ㄉㄠˋ]家[ㄐㄧㄚ]思[ㄙ]想[ㄒㄧㄤˇ]|道','(到道)[ㄉㄠˋ]家[ㄐㄧㄚ]了[ㄌㄜ˙]|到']},
+  {h:'🌟 句子練一練',items:[['我八點就＿學校了。','到'],['這碗湯的味＿很香。','道'],['你知＿明天要考試嗎？','道'],['過馬路要走人行＿。','道'],['弄壞了東西，要跟別人＿歉。','道'],['我想＿一個好方法。','到']]},
+ ]},
+{id:'g6',tab:'像／相／象',opts:['像','相','象'],img:'xiangxiang2.jpg',
+ rule:`<div class="rcol"><h4>「像」：像不像？表示相似、比擬、圖像</h4>
+  <p>① 表示相似：好<b class="k">像</b>、很<b class="k">像</b>、相<b class="k">像</b>。<br>　例：妹妹笑起來<b class="k">像</b>太陽一樣燦爛。</p>
+  <p>② 表示舉例：<b class="k">像</b>是、例如。<br>　例：我喜歡運動，<b class="k">像</b>是足球、籃球和桌球。</p>
+  <p>③ 圖像或人物再現：圖<b class="k">像</b>、人<b class="k">像</b>、肖<b class="k">像</b>、雕<b class="k">像</b>。</p></div>
+  <div class="rcol"><h4>「相」：相片、相機與照相</h4>
+  <p>① 照相、相片與相機：<b class="k">相</b>片、<b class="k">相</b>機、照<b class="k">相</b>、照<b class="k">相</b>機。<br>　例：用<b class="k">相</b>機拍張好<b class="k">相</b>片！</p>
+  <p>② 互相、彼此互動：互<b class="k">相</b>、<b class="k">相</b>處、<b class="k">相</b>親<b class="k">相</b>愛。<br>　例：我們要互<b class="k">相</b>幫忙、好好<b class="k">相</b>處！</p></div>
+  <div class="rcol"><h4>「象」：象什麼？表示現象、抽象意義</h4>
+  <p>① 現象或狀態：現<b class="k">象</b>、氣<b class="k">象</b>、景<b class="k">象</b>、天<b class="k">象</b>。</p>
+  <p>② 抽象意義：印<b class="k">象</b>、<b class="k">象</b>徵、意<b class="k">象</b>、形<b class="k">象</b>。</p>
+  <p>③ 對象（目標、對話或拍照的人）：拍照對<b class="k">象</b>、說話對<b class="k">象</b>。</p>
+  <p>④ 文字形體：<b class="k">象</b>形（<b class="k">象</b>形文字）。⑤ 動物：大<b class="k">象</b>、<b class="k">象</b>牙；<b class="k">象</b>棋。</p></div>
+  <div class="rtip">📣 口訣：<b class="k">像</b>：相似、比擬、圖像｜<b class="k">相</b>：相片、相機、照相、互相｜<b class="k">象</b>：現象、印象、對象、象形文字<br>📌 先到「🧠 易錯字心智圖」選「像／相／象」背一背，再來做題目！</div>`,
+ sections:[
+  {h:'📄 像相象詞語',words:[
+   '好[ㄏㄠˇ](像相象)[]|像','很[ㄏㄣˇ](像相象)[]|像','相[ㄒㄧㄤ](像相象)[]|像','(像相象)[]是[ㄕˋ]|像','圖[ㄊㄨˊ](像相象)[]|像','人[ㄖㄣˊ](像相象)[]|像','肖[ㄒㄧㄠˋ](像相象)[]|像','雕[ㄉㄧㄠ](像相象)[]|像',
+   '(像相象)[]片[ㄆㄧㄢˋ]|相','(像相象)[]機[ㄐㄧ]|相','照[ㄓㄠˋ](像相象)[]|相','照[ㄓㄠˋ](像相象)[]機[ㄐㄧ]|相','互[ㄏㄨˋ](像相象)[]|相','(像相象)[]處[ㄔㄨˇ]|相','(像相象)[]反[ㄈㄢˇ]|相',
+   '現[ㄒㄧㄢˋ](像相象)[]|象','氣[ㄑㄧˋ](像相象)[]|象','景[ㄐㄧㄥˇ](像相象)[]|象','印[ㄧㄣˋ](像相象)[]|象','(像相象)[]徵[ㄓㄥ]|象','形[ㄒㄧㄥˊ](像相象)[]|象','對[ㄉㄨㄟˋ](像相象)[]|象','(像相象)[]形[ㄒㄧㄥˊ]文[ㄨㄣˊ]字[ㄗˋ]|象','大[ㄉㄚˋ](像相象)[]|象','(像相象)[]棋[ㄑㄧˊ]|象']},
+  {h:'🌟 句子練一練',items:[
+   ['妹妹笑起來＿太陽一樣燦爛。','像'],['天上的雲朵＿一隻小狗。','像'],['我喜歡運動，＿是足球、籃球和桌球。','像'],['妹妹長得很＿媽媽。','像'],['公園裡有一座爺爺的雕＿。','像'],
+   ['用相機拍張好＿片！','相'],['爸爸拿出＿機，幫我們拍照。','相'],['畢業那天，全班一起照＿。','相'],['同學之間要互＿幫忙。','相'],['和好朋友要好好＿處。','相'],
+   ['今天的景＿真美！','象'],['這是我最深刻的印＿。','象'],['這是＿形文字。','象'],['明天的氣＿報告說會下雨。','象'],['他是我的拍照對＿。','象'],['動物園裡有一隻大＿。','象']]},
+ ]},
+{id:'g7',tab:'計／記／紀',opts:['計','記','紀'],img:'jijiji.png',
+ rule:`<div class="rcol"><h4>「計」：動腦筋，算一算！</h4>
+  <p>關鍵：想方法、計算數量</p>
+  <p><b class="k">計</b>算：算出答案。<br><b class="k">計</b>畫：事先想好怎麼做。<br>設<b class="k">計</b>：動腦筋想出方法。<br>統<b class="k">計</b>：計算數量。<br>體溫<b class="k">計</b>：測量體溫的工具。<br><b class="k">計</b>較：計算得失、在意得失。</p></div>
+  <div class="rcol"><h4>「記」：記在心裡，寫下來！</h4>
+  <p>關鍵：把事情留在腦袋或紙上</p>
+  <p><b class="k">記</b>憶：留在腦海裡。<br>筆<b class="k">記</b>：把重點寫下來。<br>日<b class="k">記</b>：記錄每天發生的事。<br>忘<b class="k">記</b>：沒有記住。<br>牢<b class="k">記</b>：牢牢記在心裡。<br><b class="k">記</b>錄、<b class="k">記</b>載：把事情寫下來。</p></div>
+  <div class="rcol"><h4>「紀」：看年代，守規矩！</h4>
+  <p>關鍵：時間的順序，或規範</p>
+  <p>世<b class="k">紀</b>：一百年的時間。<br>年<b class="k">紀</b>：年齡。<br><b class="k">紀</b>念日：值得紀念的特定日子。<br><b class="k">紀</b>念：對人事物表達懷念。<br><b class="k">紀</b>律：大家共同遵守的規矩。<br>校<b class="k">紀</b>：學校的規範。</p></div>
+  <div class="rtip">📣 三句口訣：<b class="k">計</b>：動腦筋，算一算！　<b class="k">記</b>：寫下來，記心裡！　<b class="k">紀</b>：看年代，守規矩！<br>📌 先到「🧠 易錯字心智圖」選「計／記／紀」背一背，再來做題目！</div>`,
+ sections:[
+  {h:'📄 計記紀詞語',words:[
+   '(計記紀)[ㄐㄧˋ]算[ㄙㄨㄢˋ]|計','(計記紀)[ㄐㄧˋ]畫[ㄏㄨㄚˋ]|計','設[ㄕㄜˋ](計記紀)[ㄐㄧˋ]|計','統[ㄊㄨㄥˇ](計記紀)[ㄐㄧˋ]|計','體[ㄊㄧˇ]溫[ㄨㄣ](計記紀)[ㄐㄧˋ]|計','(計記紀)[ㄐㄧˋ]較[ㄐㄧㄠˋ]|計',
+   '(計記紀)[ㄐㄧˋ]憶[ㄧˋ]|記','筆[ㄅㄧˇ](計記紀)[ㄐㄧˋ]|記','日[ㄖˋ](計記紀)[ㄐㄧˋ]|記','忘[ㄨㄤˋ](計記紀)[ㄐㄧˋ]|記','牢[ㄌㄠˊ](計記紀)[ㄐㄧˋ]|記','(計記紀)[ㄐㄧˋ]載[ㄗㄞˋ]|記','(計記紀)[ㄐㄧˋ]住[ㄓㄨˋ]|記','(計記紀)[ㄐㄧˋ]錄[ㄌㄨˋ]下[ㄒㄧㄚˋ]來[ㄌㄞˊ]|記',
+   '世[ㄕˋ](計記紀)[ㄐㄧˋ]|紀','年[ㄋㄧㄢˊ](計記紀)[ㄐㄧˋ]|紀','(計記紀)[ㄐㄧˋ]念[ㄋㄧㄢˋ]日[ㄖˋ]|紀','(計記紀)[ㄐㄧˋ]律[ㄌㄩˋ]|紀','校[ㄒㄧㄠˋ](計記紀)[ㄐㄧˋ]|紀','(計記紀)[ㄐㄧˋ]念[ㄋㄧㄢˋ]|紀']},
+  {h:'🌟 句子練一練',items:[
+   ['數學課要＿算出答案。','計'],['暑假前，我們先做好旅行的＿畫。','計'],['醫生用體溫＿幫我量體溫。','計'],['朋友之間不要太斤斤＿較。','計'],['姊姊很會設＿漂亮的卡片。','計'],
+   ['我每天睡前都會寫日＿。','記'],['上課時要把重點寫在筆＿本上。','記'],['出門別忘＿帶鑰匙。','記'],['老師說的話，我要牢＿在心裡。','記'],['這本書＿載了很多古代的故事。','記'],
+   ['爺爺的年＿很大了。','紀'],['今天是爸爸媽媽的結婚＿念日。','紀'],['上課要遵守班級的＿律。','紀'],['我們生活在二十一世＿。','紀'],['大家都要遵守校＿。','紀']]},
+ ]},
+{id:'g8',tab:'衝／沖',opts:['衝','沖'],img:'chongchong.png',
+ rule:`<div class="rcol"><h4>「衝」：人往前，跑得快！</h4>
+  <p>關鍵：往前衝、快速前進與力量感</p>
+  <p><b class="k">衝</b>刺：用全力快速往前跑。<br><b class="k">衝</b>鋒：拿著旗子、往前衝向敵人。<br><b class="k">衝</b>撞：用力撞上去。<br><b class="k">衝</b>動：沒想清楚就急著去做。<br><b class="k">衝</b>突：意見不合，吵起來或打起來。</p>
+  <p>解釋：代表快速向前、充滿力量與撞擊！</p></div>
+  <div class="rcol"><h4>「沖」：水流動，洗一洗！</h4>
+  <p>關鍵：水流、清洗與沖泡（左邊是「氵」，和水有關）</p>
+  <p><b class="k">沖</b>洗：用水把東西洗乾淨。<br><b class="k">沖</b>澡：用水洗身體。<br><b class="k">沖</b>茶：用熱水泡茶。<br><b class="k">沖</b>泡：用水把牛奶、咖啡泡開。<br><b class="k">沖</b>淡：加水讓味道變淡。</p>
+  <p>解釋：代表用水流動來清洗、浸泡或稀釋！</p></div>
+  <div class="rtip">📣 記住口訣：有力量往前「<b class="k">衝</b>」，用水流來「<b class="k">沖</b>」！<br>📌 先到「🧠 易錯字心智圖」選「衝／沖」背一背，再來做題目！</div>`,
+ sections:[
+  {h:'📄 衝沖詞語',words:[
+   '(衝沖)[ㄔㄨㄥ]刺[ㄘˋ]|衝','(衝沖)[ㄔㄨㄥ]鋒[ㄈㄥ]|衝','(衝沖)[ㄔㄨㄥ]撞[ㄓㄨㄤˋ]|衝','(衝沖)[ㄔㄨㄥ]動[ㄉㄨㄥˋ]|衝','(衝沖)[ㄔㄨㄥ]突[ㄊㄨˊ]|衝','往[ㄨㄤˇ]前[ㄑㄧㄢˊ](衝沖)[ㄔㄨㄥ]|衝','(衝沖)[ㄔㄨㄥ]浪[ㄌㄤˋ]|衝',
+   '(衝沖)[ㄔㄨㄥ]洗[ㄒㄧˇ]|沖','(衝沖)[ㄔㄨㄥ]澡[ㄗㄠˇ]|沖','(衝沖)[ㄔㄨㄥ]茶[ㄔㄚˊ]|沖','(衝沖)[ㄔㄨㄥ]泡[ㄆㄠˋ]|沖','(衝沖)[ㄔㄨㄥ]淡[ㄉㄢˋ]|沖','(衝沖)[ㄔㄨㄥ]水[ㄕㄨㄟˇ]|沖']},
+  {h:'🌟 句子練一練',items:[
+   ['比賽快結束了，他用力往終點＿刺。','衝'],['小狗一看到我，就＿過來找我。','衝'],['兩輛碰碰車＿撞在一起了。','衝'],['做事不要太＿動，要先想一想。','衝'],['他們兩個人意見不合，起了＿突。','衝'],['士兵們拿著旗子往前＿鋒。','衝'],
+   ['玩完泥巴，要用水把手＿洗乾淨。','沖'],['運動完流了好多汗，我去＿澡。','沖'],['爺爺用熱水＿茶。','沖'],['媽媽幫我＿泡一杯熱牛奶。','沖'],['果汁太甜了，加點水＿淡一點。','沖'],['上完廁所要記得＿水。','沖']]},
+ ]},
+{id:'g9',tab:'進／近',opts:['進','近'],img:'jinjin.png',
+ rule:`<div class="rcol"><h4>「進」（動作／方向／收入）</h4>
+  <p>① 往裡面或往前走：<b class="k">進</b>入、<b class="k">進</b>來、前<b class="k">進</b>、<b class="k">進</b>教室。</p>
+  <p>② 向上發展，跟「退」相對：<b class="k">進</b>步、上<b class="k">進</b>、<b class="k">進</b>取。</p>
+  <p>③ 吃喝、收入、呈獻：<b class="k">進</b>食、<b class="k">進</b>帳、<b class="k">進</b>貨、<b class="k">進</b>貢。</p></div>
+  <div class="rcol"><h4>「近」（距離／時間／關係）</h4>
+  <p>① 空間距離短，跟「遠」相對：附<b class="k">近</b>、<b class="k">近</b>郊、<b class="k">近</b>視、靠得很<b class="k">近</b>。</p>
+  <p>② 時間不長：最<b class="k">近</b>、<b class="k">近</b>來、<b class="k">近</b>期、<b class="k">近</b>代。</p>
+  <p>③ 關係或程度相近：親<b class="k">近</b>、<b class="k">近</b>親、接<b class="k">近</b>、相<b class="k">近</b>、淺<b class="k">近</b>。</p></div>
+  <div class="rtip">💡 語境別搞混：「<b class="k">近</b>來」指最近這段時間，「<b class="k">進</b>來」是叫人走進屋裡；「勸君更<b class="k">進</b>一杯酒」的「進」是再喝一杯的動作，不能換成「近」。<br>📣 口訣：往裡走是「<b class="k">進</b>」，離不遠是「<b class="k">近</b>」。<br>📌 先到「🧠 易錯字心智圖」選「進／近」背一背，再來做題目！</div>`,
+ sections:[
+  {h:'📄 進近詞語',words:[
+   '(進近)[]入[ㄖㄨˋ]|進','前[ㄑㄧㄢˊ](進近)[]|進','(進近)[]教[ㄐㄧㄠˋ]室[ㄕˋ]|進','走[ㄗㄡˇ](進近)[]來[ㄌㄞˊ]|進','(進近)[]步[ㄅㄨˋ]|進','上[ㄕㄤˋ](進近)[]|進','(進近)[]取[ㄑㄩˇ]|進',
+   '(進近)[]食[ㄕˊ]|進','(進近)[]帳[ㄓㄤˋ]|進','(進近)[]貨[ㄏㄨㄛˋ]|進','(進近)[]貢[ㄍㄨㄥˋ]|進',
+   '附[ㄈㄨˋ](進近)[]|近','(進近)[]郊[ㄐㄧㄠ]|近','(進近)[]視[ㄕˋ]|近','最[ㄗㄨㄟˋ](進近)[]|近','(進近)[]期[ㄑㄧˊ]|近','(進近)[]代[ㄉㄞˋ]|近',
+   '親[ㄑㄧㄣ](進近)[]|近','接[ㄐㄧㄝ](進近)[]|近','相[ㄒㄧㄤ](進近)[]|近','淺[ㄑㄧㄢˇ](進近)[]|近']},
+  {h:'🌟 句子練一練',items:[
+   ['下課後，同學們排隊走＿教室。','進'],['外面很冷，快＿來坐一坐。','進'],['他每天認真練習，功課＿步很多。','進'],['我們要一直往前＿。','進'],['商店老闆去＿貨了。','進'],['勸君更＿一杯酒。','進'],
+   ['我家附＿有一座公園。','近'],['＿來天氣變冷了，要多穿衣服。','近'],['弟弟太愛看電視，眼睛＿視了。','近'],['小狗跟我很親＿。','近'],['學校離我家很＿，走路就到了。','近'],['期末考快要接＿了。','近']]},
+ ]},
+{id:'g10',tab:'確／卻',opts:['確','卻'],img:'quequ.jpg',
+ rule:`<div class="rcol"><h4>「確」（石部）：堅固、真實、沒錯、確定</h4>
+  <p>石頭又硬又穩當，所以「確」表示真實、沒有錯誤、牢靠。</p>
+  <p>常見詞語：<b class="k">確</b>定、正<b class="k">確</b>、的<b class="k">確</b>、<b class="k">確</b>實、<b class="k">確</b>認。</p>
+  <p>例：這題答案很<b class="k">確</b>定！這部電影的<b class="k">確</b>好看！</p></div>
+  <div class="rcol"><h4>「卻」（卩部）：反倒、但是、退後、推辭</h4>
+  <p>「卻」常用在句子中間，把話拐個彎。</p>
+  <p>常見詞語：<b class="k">卻</b>是、冷<b class="k">卻</b>、退<b class="k">卻</b>、推<b class="k">卻</b>、忘<b class="k">卻</b>。</p>
+  <p>例：天氣很冷，他<b class="k">卻</b>只穿短袖！烤完要先冷<b class="k">卻</b>喔！</p></div>
+  <div class="rtip">💡 怎麼記不容易錯？<br>看偏旁：石頭硬、穩當，所以「<b class="k">確</b>」跟實在、沒錯有關；「<b class="k">卻</b>」常用在句中把話拐個彎。<br>替換測試：能換成「真的／沒錯」多半是<b class="k">確</b>；能換成「但是／反倒」，或跟「退、推、冷」搭在一起，多半是<b class="k">卻</b>。<br>📌 先到「🧠 易錯字心智圖」選「確／卻」背一背，再來做題目！</div>`,
+ sections:[
+  {h:'📄 確卻詞語',words:[
+   '(確卻)[ㄑㄩㄝˋ]定[ㄉㄧㄥˋ]|確','正[ㄓㄥˋ](確卻)[ㄑㄩㄝˋ]|確','的[ㄉㄧˊ](確卻)[ㄑㄩㄝˋ]|確','(確卻)[ㄑㄩㄝˋ]實[ㄕˊ]|確','(確卻)[ㄑㄩㄝˋ]認[ㄖㄣˋ]|確','明[ㄇㄧㄥˊ](確卻)[ㄑㄩㄝˋ]|確',
+   '冷[ㄌㄥˇ](確卻)[ㄑㄩㄝˋ]|卻','退[ㄊㄨㄟˋ](確卻)[ㄑㄩㄝˋ]|卻','推[ㄊㄨㄟ](確卻)[ㄑㄩㄝˋ]|卻','忘[ㄨㄤˋ](確卻)[ㄑㄩㄝˋ]|卻']},
+  {h:'🌟 句子練一練',items:[
+   ['這題的答案很＿定。','確'],['這部電影的＿好看！','確'],['老師說我的答案是正＿的。','確'],['他說的話＿是真的，沒有騙人。','確'],['出門前要＿認門有沒有鎖好。','確'],
+   ['天氣很冷，他＿只穿短袖！','卻'],['烤完的餅乾要先冷＿喔！','卻'],['外面很冷，教室裡＿是暖暖的。','卻'],['遇到困難，他沒有退＿。','卻'],['他很想去，＿沒有時間。','卻'],['明明是跨年夜，＿不是冷冷的冬天。','卻']]},
+ ]},
+{id:'g11',tab:'「著」的讀音',opts:[],img:'zhu5.png',
+ rule:`<div class="rcol"><h4>「著」有五個讀音</h4>
+  <p><b class="k">ㄓㄨˋ</b>：寫書、明顯、作品 → 著作、著名、顯著、名著、著稱</p>
+  <p><b class="k">ㄓㄨㄛˊ</b>：穿戴、接觸、塗色、下棋走一步 → 衣著、著陸、著色、沉著、棋高一著</p>
+  <p><b class="k">ㄓㄠˊ</b>：燃燒、入睡、接觸到 → 著火、睡著、著迷、著想</p>
+  <p><b class="k">ㄓㄠ</b>：受到、發生、計策 → 著急、著涼、著慌、著風、三十六著</p>
+  <p><b class="k">˙ㄓㄜ</b>（輕聲）：動作、狀態一直持續 → 看著、走著、笑著、拿著</p></div>
+  <div class="rtip">📣 口訣（依教育部《國語辭典簡編本》）：寫書唸「ㄓㄨˋ」、穿衣唸「ㄓㄨㄛˊ」、著火唸「ㄓㄠˊ」、著涼著急唸「ㄓㄠ」、動作持續唸「˙ㄓㄜ」！<br>📌 題目裡的「著」不標注音，要自己判斷喔！</div>`,
+ sections:[
+  {h:'🔤 先記規則：哪一種讀音？',zhu:[["「著」念ㄓㄨˋ的時候，大多和什麼有關？", ["寫書、明顯、作品", "穿戴、接觸、塗色", "燃燒、入睡", "動作一直持續"], "寫書、明顯、作品", "例如：著作、著名、顯著、名著。"], ["「著」念ㄓㄨㄛˊ的時候，大多和什麼有關？", ["穿戴、接觸、塗色", "寫書、作品", "受到、發生", "動作一直持續"], "穿戴、接觸、塗色", "例如：衣著、著陸、著色、沉著。"], ["「著」念ㄓㄠˊ的時候，大多和什麼有關？", ["燃燒、入睡、接觸到", "寫書、作品", "穿戴、塗色", "動作一直持續"], "燃燒、入睡、接觸到", "例如：著火、睡著、著迷。"], ["「著」念ㄓㄠ的時候，大多和什麼有關？", ["受到、發生（著涼、著急）", "寫書、作品", "燃燒、入睡", "穿戴、塗色"], "受到、發生（著涼、著急）", "例如：著急、著涼。"], ["「著」念輕聲˙ㄓㄜ的時候，表示什麼？", ["動作或狀態一直持續", "寫書、作品", "燃燒、入睡", "穿戴、塗色"], "動作或狀態一直持續", "例如：看著、走著、笑著、拿著。"], ["哪一個「著」念ㄓㄠˊ？", ["睡著", "著急", "著名", "看著"], "睡著", "睡著ㄓㄠˊ、著急ㄓㄠ、著名ㄓㄨˋ、看著˙ㄓㄜ。"], ["哪一個「著」念ㄓㄠ？", ["著涼", "著火", "著陸", "走著"], "著涼", "著涼ㄓㄠ、著火ㄓㄠˊ、著陸ㄓㄨㄛˊ、走著˙ㄓㄜ。"], ["哪一個「著」念ㄓㄨˋ？", ["顯著", "沉著", "著迷", "笑著"], "顯著", "顯著ㄓㄨˋ、沉著ㄓㄨㄛˊ、著迷ㄓㄠˊ、笑著˙ㄓㄜ。"], ["哪一個「著」念ㄓㄨㄛˊ？", ["著色", "著作", "睡著", "拿著"], "著色", "著色ㄓㄨㄛˊ、著作ㄓㄨˋ、睡著ㄓㄠˊ、拿著˙ㄓㄜ。"]]},
+  {h:'📄 詞語裡的「著」念什麼？',zhu:[["「著作」的「著」念什麼？", ["ㄓㄨˋ", "ㄓㄨㄛˊ", "ㄓㄠˊ", "ㄓㄠ", "˙ㄓㄜ"], "ㄓㄨˋ", "寫書、明顯、作品的「著」念ㄓㄨˋ。"], ["「著名」的「著」念什麼？", ["ㄓㄨˋ", "ㄓㄨㄛˊ", "ㄓㄠˊ", "ㄓㄠ", "˙ㄓㄜ"], "ㄓㄨˋ", "寫書、明顯、作品的「著」念ㄓㄨˋ。"], ["「顯著」的「著」念什麼？", ["ㄓㄨˋ", "ㄓㄨㄛˊ", "ㄓㄠˊ", "ㄓㄠ", "˙ㄓㄜ"], "ㄓㄨˋ", "寫書、明顯、作品的「著」念ㄓㄨˋ。"], ["「名著」的「著」念什麼？", ["ㄓㄨˋ", "ㄓㄨㄛˊ", "ㄓㄠˊ", "ㄓㄠ", "˙ㄓㄜ"], "ㄓㄨˋ", "寫書、明顯、作品的「著」念ㄓㄨˋ。"], ["「著稱」的「著」念什麼？", ["ㄓㄨˋ", "ㄓㄨㄛˊ", "ㄓㄠˊ", "ㄓㄠ", "˙ㄓㄜ"], "ㄓㄨˋ", "寫書、明顯、作品的「著」念ㄓㄨˋ。"], ["「衣著」的「著」念什麼？", ["ㄓㄨˋ", "ㄓㄨㄛˊ", "ㄓㄠˊ", "ㄓㄠ", "˙ㄓㄜ"], "ㄓㄨㄛˊ", "穿戴、接觸、塗色的「著」念ㄓㄨㄛˊ。"], ["「著陸」的「著」念什麼？", ["ㄓㄨˋ", "ㄓㄨㄛˊ", "ㄓㄠˊ", "ㄓㄠ", "˙ㄓㄜ"], "ㄓㄨㄛˊ", "穿戴、接觸、塗色的「著」念ㄓㄨㄛˊ。"], ["「著色」的「著」念什麼？", ["ㄓㄨˋ", "ㄓㄨㄛˊ", "ㄓㄠˊ", "ㄓㄠ", "˙ㄓㄜ"], "ㄓㄨㄛˊ", "穿戴、接觸、塗色的「著」念ㄓㄨㄛˊ。"], ["「沉著」的「著」念什麼？", ["ㄓㄨˋ", "ㄓㄨㄛˊ", "ㄓㄠˊ", "ㄓㄠ", "˙ㄓㄜ"], "ㄓㄨㄛˊ", "穿戴、接觸、塗色的「著」念ㄓㄨㄛˊ。"], ["「著火」的「著」念什麼？", ["ㄓㄨˋ", "ㄓㄨㄛˊ", "ㄓㄠˊ", "ㄓㄠ", "˙ㄓㄜ"], "ㄓㄠˊ", "燃燒、入睡、接觸到的「著」念ㄓㄠˊ。"], ["「睡著」的「著」念什麼？", ["ㄓㄨˋ", "ㄓㄨㄛˊ", "ㄓㄠˊ", "ㄓㄠ", "˙ㄓㄜ"], "ㄓㄠˊ", "燃燒、入睡、接觸到的「著」念ㄓㄠˊ。"], ["「著迷」的「著」念什麼？", ["ㄓㄨˋ", "ㄓㄨㄛˊ", "ㄓㄠˊ", "ㄓㄠ", "˙ㄓㄜ"], "ㄓㄠˊ", "燃燒、入睡、接觸到的「著」念ㄓㄠˊ。"], ["「著想」的「著」念什麼？", ["ㄓㄨˋ", "ㄓㄨㄛˊ", "ㄓㄠˊ", "ㄓㄠ", "˙ㄓㄜ"], "ㄓㄠˊ", "燃燒、入睡、接觸到的「著」念ㄓㄠˊ。"], ["「著急」的「著」念什麼？", ["ㄓㄨˋ", "ㄓㄨㄛˊ", "ㄓㄠˊ", "ㄓㄠ", "˙ㄓㄜ"], "ㄓㄠ", "受到、發生（著涼、著急）的「著」念ㄓㄠ。"], ["「著涼」的「著」念什麼？", ["ㄓㄨˋ", "ㄓㄨㄛˊ", "ㄓㄠˊ", "ㄓㄠ", "˙ㄓㄜ"], "ㄓㄠ", "受到、發生（著涼、著急）的「著」念ㄓㄠ。"], ["「看著」的「著」念什麼？", ["ㄓㄨˋ", "ㄓㄨㄛˊ", "ㄓㄠˊ", "ㄓㄠ", "˙ㄓㄜ"], "˙ㄓㄜ", "動作或狀態一直持續（看著、走著）的「著」念輕聲˙ㄓㄜ。"], ["「走著」的「著」念什麼？", ["ㄓㄨˋ", "ㄓㄨㄛˊ", "ㄓㄠˊ", "ㄓㄠ", "˙ㄓㄜ"], "˙ㄓㄜ", "動作或狀態一直持續（看著、走著）的「著」念輕聲˙ㄓㄜ。"], ["「笑著」的「著」念什麼？", ["ㄓㄨˋ", "ㄓㄨㄛˊ", "ㄓㄠˊ", "ㄓㄠ", "˙ㄓㄜ"], "˙ㄓㄜ", "動作或狀態一直持續（看著、走著）的「著」念輕聲˙ㄓㄜ。"], ["「拿著」的「著」念什麼？", ["ㄓㄨˋ", "ㄓㄨㄛˊ", "ㄓㄠˊ", "ㄓㄠ", "˙ㄓㄜ"], "˙ㄓㄜ", "動作或狀態一直持續（看著、走著）的「著」念輕聲˙ㄓㄜ。"], ["「棋高一著」的「著」念什麼？", ["ㄓㄨˋ", "ㄓㄨㄛˊ", "ㄓㄠˊ", "ㄓㄠ", "˙ㄓㄜ"], "ㄓㄨㄛˊ", "下棋走一步叫「一著」，念ㄓㄨㄛˊ（教育部《國語辭典簡編本》）。"], ["「著慌」的「著」念什麼？", ["ㄓㄨˋ", "ㄓㄨㄛˊ", "ㄓㄠˊ", "ㄓㄠ", "˙ㄓㄜ"], "ㄓㄠ", "受到、發生（著慌、著急、著涼）的「著」念ㄓㄠ。"], ["「著風」的「著」念什麼？", ["ㄓㄨˋ", "ㄓㄨㄛˊ", "ㄓㄠˊ", "ㄓㄠ", "˙ㄓㄜ"], "ㄓㄠ", "「著風」是受到風吹，「著」念ㄓㄠ。"]]},
+  {h:'🌟 句子裡的「著」念什麼？',zhu:[["「這是一本很有名的著作。」的「著」念什麼？", ["ㄓㄨˋ", "ㄓㄨㄛˊ", "ㄓㄠˊ", "ㄓㄠ", "˙ㄓㄜ"], "ㄓㄨˋ", "寫書、明顯、作品的「著」念ㄓㄨˋ。"], ["「太空人搭的火箭順利著陸了。」的「著」念什麼？", ["ㄓㄨˋ", "ㄓㄨㄛˊ", "ㄓㄠˊ", "ㄓㄠ", "˙ㄓㄜ"], "ㄓㄨㄛˊ", "穿戴、接觸、塗色的「著」念ㄓㄨㄛˊ。"], ["「遇到危險要沉著，不要慌張。」的「著」念什麼？", ["ㄓㄨˋ", "ㄓㄨㄛˊ", "ㄓㄠˊ", "ㄓㄠ", "˙ㄓㄜ"], "ㄓㄨㄛˊ", "穿戴、接觸、塗色的「著」念ㄓㄨㄛˊ。"], ["「弟弟一上床就睡著了。」的「著」念什麼？", ["ㄓㄨˋ", "ㄓㄨㄛˊ", "ㄓㄠˊ", "ㄓㄠ", "˙ㄓㄜ"], "ㄓㄠˊ", "燃燒、入睡、接觸到的「著」念ㄓㄠˊ。"], ["「他看故事書看得很著迷。」的「著」念什麼？", ["ㄓㄨˋ", "ㄓㄨㄛˊ", "ㄓㄠˊ", "ㄓㄠ", "˙ㄓㄜ"], "ㄓㄠˊ", "燃燒、入睡、接觸到的「著」念ㄓㄠˊ。"], ["「小心！廚房著火了！」的「著」念什麼？", ["ㄓㄨˋ", "ㄓㄨㄛˊ", "ㄓㄠˊ", "ㄓㄠ", "˙ㄓㄜ"], "ㄓㄠˊ", "燃燒、入睡、接觸到的「著」念ㄓㄠˊ。"], ["「黑皮看到大衣有沙子，著急的說。」的「著」念什麼？", ["ㄓㄨˋ", "ㄓㄨㄛˊ", "ㄓㄠˊ", "ㄓㄠ", "˙ㄓㄜ"], "ㄓㄠ", "受到、發生（著涼、著急）的「著」念ㄓㄠ。"], ["「天氣變冷了，小心著涼。」的「著」念什麼？", ["ㄓㄨˋ", "ㄓㄨㄛˊ", "ㄓㄠˊ", "ㄓㄠ", "˙ㄓㄜ"], "ㄓㄠ", "受到、發生（著涼、著急）的「著」念ㄓㄠ。"], ["「黑皮戴著黑色的面具。」的「著」念什麼？", ["ㄓㄨˋ", "ㄓㄨㄛˊ", "ㄓㄠˊ", "ㄓㄠ", "˙ㄓㄜ"], "˙ㄓㄜ", "動作或狀態一直持續（看著、走著）的「著」念輕聲˙ㄓㄜ。"], ["「妹妹拿著氣球，笑著跑過來。」句子裡的「著」念什麼？", ["ㄓㄨˋ", "ㄓㄨㄛˊ", "ㄓㄠˊ", "ㄓㄠ", "˙ㄓㄜ"], "˙ㄓㄜ", "動作或狀態一直持續（看著、走著）的「著」念輕聲˙ㄓㄜ。"]]},
+ ]},
+{"id": "g12", "tab": "「塞」的讀音", "opts": [], "img": "se.jpg", "zc": "塞", "rule": "<div class=\"rcol\"><h4>「塞」有三個讀音</h4><p><b class=\"k\">ㄙㄞ</b>：把東西放進去、填滿 → 塞進、塞車、塞滿、瓶塞</p><p><b class=\"k\">ㄙㄜˋ</b>：堵住、不通暢 → 阻塞、閉塞、語塞、堵塞</p><p><b class=\"k\">ㄙㄞˋ</b>：邊界、邊防要地 → 邊塞、要塞、塞翁失馬</p></div><div class=\"rtip\">📣 口訣：東西往裡塞（ㄙㄞ）、道路被堵塞（ㄙㄜˋ）、古代邊疆的關塞（ㄙㄞˋ）！<br>⚠️「塞車」念ㄙㄞ，「堵塞」念ㄙㄜˋ，不要搞混。<br>📌 題目裡的「塞」不標注音，請自己判斷。</div>", "sections": [{"h": "🔤 先記規則：哪一種意思？", "zhu": [["「塞」念ㄙㄞ的時候，是什麼意思？", ["把東西放進去、填滿", "堵住、不通暢", "邊界、邊防要地"], "把東西放進去、填滿", "例如：塞進、塞車、塞滿。"], ["「塞」念ㄙㄜˋ的時候，是什麼意思？", ["把東西放進去、填滿", "堵住、不通暢", "邊界、邊防要地"], "堵住、不通暢", "例如：阻塞、閉塞、語塞。"], ["「塞」念ㄙㄞˋ的時候，是什麼意思？", ["把東西放進去、填滿", "堵住、不通暢", "邊界、邊防要地"], "邊界、邊防要地", "例如：邊塞、要塞、塞翁失馬。"], ["「塞車」和「堵塞」的「塞」，讀音一樣嗎？", ["不一樣：塞車念ㄙㄞ，堵塞念ㄙㄜˋ", "一樣，都念ㄙㄞ", "一樣，都念ㄙㄜˋ"], "不一樣：塞車念ㄙㄞ，堵塞念ㄙㄜˋ", "意思很像，但「塞車」念ㄙㄞ，「堵塞」念ㄙㄜˋ。"]]}, {"h": "📄 詞語裡的「塞」念什麼？", "zhu": [["「塞進」的「塞」念什麼？", ["ㄙㄞ", "ㄙㄜˋ", "ㄙㄞˋ"], "ㄙㄞ", "把東西放進去、填滿的「塞」念ㄙㄞ。"], ["「塞車」的「塞」念什麼？", ["ㄙㄞ", "ㄙㄜˋ", "ㄙㄞˋ"], "ㄙㄞ", "把東西放進去、填滿的「塞」念ㄙㄞ。"], ["「瓶塞」的「塞」念什麼？", ["ㄙㄞ", "ㄙㄜˋ", "ㄙㄞˋ"], "ㄙㄞ", "把東西放進去、填滿的「塞」念ㄙㄞ。"], ["「阻塞」的「塞」念什麼？", ["ㄙㄞ", "ㄙㄜˋ", "ㄙㄞˋ"], "ㄙㄜˋ", "堵住、不通暢的「塞」念ㄙㄜˋ。"], ["「語塞」的「塞」念什麼？", ["ㄙㄞ", "ㄙㄜˋ", "ㄙㄞˋ"], "ㄙㄜˋ", "堵住、不通暢的「塞」念ㄙㄜˋ。"], ["「堵塞」的「塞」念什麼？", ["ㄙㄞ", "ㄙㄜˋ", "ㄙㄞˋ"], "ㄙㄜˋ", "堵住、不通暢的「塞」念ㄙㄜˋ。"], ["「邊塞」的「塞」念什麼？", ["ㄙㄞ", "ㄙㄜˋ", "ㄙㄞˋ"], "ㄙㄞˋ", "邊界、邊防要地的「塞」念ㄙㄞˋ。"], ["「要塞」的「塞」念什麼？", ["ㄙㄞ", "ㄙㄜˋ", "ㄙㄞˋ"], "ㄙㄞˋ", "邊界、邊防要地的「塞」念ㄙㄞˋ。"], ["「塞翁失馬」的「塞」念什麼？", ["ㄙㄞ", "ㄙㄜˋ", "ㄙㄞˋ"], "ㄙㄞˋ", "邊界、邊防要地的「塞」念ㄙㄞˋ。"]]}, {"h": "🌟 句子裡的「塞」念什麼？", "zhu": [["「書包裡塞滿了課本。」這句的「塞」念什麼？", ["ㄙㄞ", "ㄙㄜˋ", "ㄙㄞˋ"], "ㄙㄞ", "把東西放進去、填滿的「塞」念ㄙㄞ。"], ["「下班時間，馬路上大塞車。」這句的「塞」念什麼？", ["ㄙㄞ", "ㄙㄜˋ", "ㄙㄞˋ"], "ㄙㄞ", "把東西放進去、填滿的「塞」念ㄙㄞ。"], ["「媽媽把玩具塞進箱子裡。」這句的「塞」念什麼？", ["ㄙㄞ", "ㄙㄜˋ", "ㄙㄞˋ"], "ㄙㄞ", "把東西放進去、填滿的「塞」念ㄙㄞ。"], ["「水管被落葉堵塞了，水流不出去。」這句的「塞」念什麼？", ["ㄙㄞ", "ㄙㄜˋ", "ㄙㄞˋ"], "ㄙㄜˋ", "堵住、不通暢的「塞」念ㄙㄜˋ。"], ["「老師問他問題，他一時語塞，說不出話來。」這句的「塞」念什麼？", ["ㄙㄞ", "ㄙㄜˋ", "ㄙㄞˋ"], "ㄙㄜˋ", "堵住、不通暢的「塞」念ㄙㄜˋ。"], ["「山上的落石阻塞了道路。」這句的「塞」念什麼？", ["ㄙㄞ", "ㄙㄜˋ", "ㄙㄞˋ"], "ㄙㄜˋ", "堵住、不通暢的「塞」念ㄙㄜˋ。"], ["「古時候，士兵在邊塞守衛國家。」這句的「塞」念什麼？", ["ㄙㄞ", "ㄙㄜˋ", "ㄙㄞˋ"], "ㄙㄞˋ", "邊界、邊防要地的「塞」念ㄙㄞˋ。"], ["「塞翁失馬的故事告訴我們，壞事也可能變成好事。」這句的「塞」念什麼？", ["ㄙㄞ", "ㄙㄜˋ", "ㄙㄞˋ"], "ㄙㄞˋ", "邊界、邊防要地的「塞」念ㄙㄞˋ。"], ["「那是一座很重要的要塞。」這句的「塞」念什麼？", ["ㄙㄞ", "ㄙㄜˋ", "ㄙㄞˋ"], "ㄙㄞˋ", "邊界、邊防要地的「塞」念ㄙㄞˋ。"]]}]},
+{id:'g5',tab:'🌟 更多易錯字',
+ rule:`<p class="rtip" style="margin-top:0">這一頁是另外補充的常見易錯字，每一組先看小口訣，再做題目！</p>`,
+ sections:[
+  {h:'已／以',opts:['已','以'],note:'「已」是已經做過了（過去）；「以」用在以後、以前、可以、所以。',
+   items:[['我＿經寫完功課了。','已'],['下課＿後，我們去打球。','以'],['你可＿幫我一個忙嗎？','以'],['天黑了，所＿我們要回家。','以'],['電影＿經開始了。','已'],['我＿前住在臺中。','以']]},
+  {h:'那／哪',opts:['那','哪'],note:'問問題（不知道）用「哪」：哪裡？哪一個？指出來（知道）用「那」：那裡、那個。',
+   items:[['你要去＿裡？','哪'],['＿個穿紅衣服的人是我哥哥。','那'],['你喜歡＿一本書？','哪'],['我的書包放在＿裡。','那'],['＿天下雨，我們沒有出去玩。','那'],['你是＿一班的學生？','哪']]},
+  {h:'帶／戴',opts:['帶','戴'],note:'放在頭上、臉上、手上、身上的用「戴」：戴帽子、戴眼鏡、戴手錶；拿著、領著用「帶」：帶書包、帶路、帶弟弟。',
+   items:[['出門要記得＿帽子。','戴'],['上學要＿書包。','帶'],['爺爺＿著眼鏡看報紙。','戴'],['姊姊＿我去公園玩。','帶'],['媽媽手上＿著一支手錶。','戴'],['下雨了，要記得＿雨傘。','帶']]},
+  {h:'坐／座',opts:['坐','座'],note:'「坐」是動作（坐下來）；「座」是位子或量詞：座位、一座山、一座橋。',
+   items:[['請大家＿下來。','坐'],['這是我的＿位。','座'],['遠方有一＿高山。','座'],['我們＿公車去動物園。','坐'],['河上有一＿小橋。','座'],['小朋友＿在草地上聽故事。','坐']]},
+  {h:'他／她／牠／它',opts:['他','她','牠','它'],note:'男生用「他」，女生用「她」，動物用「牠」，東西用「它」。',
+   items:[['爸爸說＿今天會晚一點回家。','他'],['姊姊很喜歡唱歌，＿的歌聲很好聽。','她'],['小狗搖著尾巴，＿好可愛。','牠'],['這是我的新鉛筆，＿是紅色的。','它'],['小貓餓了，＿一直喵喵叫。','牠'],['奶奶每天早上都去散步，＿身體很好。','她']]},
+ ]},
+];
+
+function buildGroup(G){
+  closeKp();closeCp();
+  const sec=document.getElementById(G.id),Q=document.getElementById(G.id+'q');Q.innerHTML='';
+  document.getElementById(G.id+'r').innerHTML=G.rule+(G.img?`<img class="rimg" src="${G.img}" alt="${G.tab}的分辨方法">`:'');
+  let total=0;G.sections.forEach(S=>{(S.items||[]).forEach(it=>total+=it.length-1);total+=(S.words||[]).length+(S.mc||[]).length+(S.zhu||[]).length;});
+  const done=scorer(sec,total,()=>buildGroup(G));let i=1;
+  G.sections.forEach(S=>{
+    const h=document.createElement('h4');h.className='qhead';h.textContent=S.h;Q.appendChild(h);
+    if(S.note){const d=document.createElement('div');d.className='rnote';d.innerHTML='💡 '+S.note;Q.appendChild(d);}
+    const opts=S.opts||G.opts;
+    const qs=[];
+    (S.items||[]).forEach(it=>{const sen=it[0],ans=it.slice(1);
+      ans.forEach((a,k)=>qs.push(()=>{let n=0;
+        const parts=sen.split('＿');let html=zyText(parts[0]);
+        for(let p=1;p<parts.length;p++){const idx=p-1;
+          html+=(idx===k?'<span class="hole">　</span>':`<span class="filled">${ans[idx]}</span>`)+zyText(parts[p]);}
+        makeQ(Q,i++,html,opts,a,'',done);}));});
+    (S.words||[]).forEach(w=>qs.push(()=>makeWordQ(Q,i++,w,done)));
+    (S.mc||[]).forEach(([st,o,a,ex])=>qs.push(()=>makeQ(Q,i++,zyText(st),o,a,ex,done)));
+    (S.zhu||[]).forEach(([st,o,a,ex])=>qs.push(()=>makeQ(Q,i++,st.split(G.zc||'著').map(zyText).join(`<b class="zno">${G.zc||'著'}</b>`),shuffle(o.slice()),a,ex,done)));
+    shuffle(qs).forEach(f=>f());
+  });
 }
-setMapMode('p');build0();build2();build3();build4();
+setMapMode('p');GROUPS.forEach(buildGroup);
 updNbTab();
 welcomeBack();
 </script>
